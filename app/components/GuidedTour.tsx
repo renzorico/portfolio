@@ -19,16 +19,18 @@ export default function GuidedTour() {
   const current = stops[currentStop];
   const roomProject = projects.find((project) => project.id === current.id) ?? null;
   const isLast = currentStop === stops.length - 1;
+  const isFirst = currentStop === 0;
 
   return (
     <AnimatePresence>
       {(tourActive || walkMode) && (
+        <>
         <motion.div
           initial={{ opacity: 0, y: 12 }}
           animate={{ opacity: 1, y: 0 }}
           exit={{ opacity: 0, y: 12 }}
           transition={{ duration: 0.28 }}
-          className="fixed bottom-6 right-6 z-50"
+          className="fixed bottom-6 right-6 z-50 hidden md:block"
           style={{ width: "304px" }}
           role="region"
           aria-label="Museum wayfinding panel"
@@ -113,11 +115,17 @@ export default function GuidedTour() {
             <div className="flex items-center justify-between">
               <button
                 onClick={prevStop}
-                disabled={currentStop === 0}
+                disabled={isFirst}
                 className="font-['Geist_Mono',monospace] text-[9px] tracking-[0.15em] uppercase text-[#2a2a2a] hover:text-[#4a4030] disabled:opacity-25 transition-colors disabled:cursor-not-allowed"
               >
                 ← PREV
               </button>
+              <a
+                href="#floor-plan"
+                className="font-['Geist_Mono',monospace] text-[8px] tracking-[0.16em] uppercase text-[#5f503c] hover:text-[#c49a52] transition-colors"
+              >
+                MAP
+              </a>
               <button
                 onClick={isLast ? (tourActive ? stopTour : toggleWalkMode) : nextStop}
                 className="font-['Geist_Mono',monospace] text-[9px] tracking-[0.15em] uppercase text-[#c49a52] hover:text-[#f0ebe0] transition-colors"
@@ -127,6 +135,65 @@ export default function GuidedTour() {
             </div>
           </div>
         </motion.div>
+        <motion.div
+          initial={{ opacity: 0, y: 16 }}
+          animate={{ opacity: 1, y: 0 }}
+          exit={{ opacity: 0, y: 16 }}
+          transition={{ duration: 0.24 }}
+          className="fixed inset-x-4 bottom-4 z-50 md:hidden"
+          role="region"
+          aria-label="Mobile museum controls"
+        >
+          <div className="rounded-2xl border border-[#2a241b] bg-[linear-gradient(180deg,rgba(15,14,12,0.98)_0%,rgba(10,10,10,0.96)_100%)] px-4 py-3 shadow-[0_18px_60px_rgba(0,0,0,0.6)]">
+            <div className="mb-2 flex items-center justify-between gap-3">
+              <div className="min-w-0">
+                <p className="font-['Geist_Mono',monospace] text-[8px] tracking-[0.28em] uppercase text-[#c49a52]/55">
+                  {walkMode ? "Walk mode" : "Guided tour"}
+                </p>
+                <p className="truncate font-['Geist_Mono',monospace] text-[10px] uppercase tracking-[0.15em] text-[#e0dbd0]">
+                  {current.label}
+                </p>
+              </div>
+              <button
+                onClick={tourActive ? stopTour : toggleWalkMode}
+                className="font-['Geist_Mono',monospace] text-[8px] uppercase tracking-[0.16em] text-[#665848]"
+              >
+                {tourActive ? "Exit" : "Close"}
+              </button>
+            </div>
+            <div className="mb-3 flex gap-1">
+              {stops.map((_, i) => (
+                <div
+                  key={i}
+                  className="h-0.5 flex-1 rounded-full"
+                  style={{ background: i <= currentStop ? "#c49a52" : "#1a1a1a" }}
+                />
+              ))}
+            </div>
+            <div className="grid grid-cols-3 gap-2">
+              <button
+                onClick={prevStop}
+                disabled={isFirst}
+                className="rounded-xl border border-[#1d1914] px-3 py-2 font-['Geist_Mono',monospace] text-[9px] uppercase tracking-[0.15em] text-[#746655] disabled:opacity-30"
+              >
+                Prev
+              </button>
+              <a
+                href="#floor-plan"
+                className="rounded-xl border border-[#1d1914] px-3 py-2 text-center font-['Geist_Mono',monospace] text-[9px] uppercase tracking-[0.15em] text-[#c49a52]"
+              >
+                Map
+              </a>
+              <button
+                onClick={isLast ? (tourActive ? stopTour : toggleWalkMode) : nextStop}
+                className="rounded-xl border border-[#2c2317] px-3 py-2 font-['Geist_Mono',monospace] text-[9px] uppercase tracking-[0.15em] text-[#c49a52]"
+              >
+                {isLast ? "Finish" : "Next"}
+              </button>
+            </div>
+          </div>
+        </motion.div>
+        </>
       )}
     </AnimatePresence>
   );

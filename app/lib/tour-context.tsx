@@ -22,6 +22,7 @@ interface TourContextValue {
   startTour: () => void;
   stopTour: () => void;
   toggleWalkMode: () => void;
+  startWalkAt: (id: string) => void;
   nextStop: () => void;
   prevStop: () => void;
   setCurrentStopById: (id: string) => void;
@@ -61,6 +62,15 @@ export function TourProvider({ children }: { children: React.ReactNode }) {
 
   function toggleWalkMode() {
     setWalkMode((active) => !active);
+  }
+
+  function startWalkAt(id: string) {
+    const index = stops.findIndex((stop) => stop.id === id);
+    if (index < 0) return;
+    setCurrentStop(index);
+    setWalkMode(true);
+    setTourActive(false);
+    scrollToStop(stops[index].id);
   }
 
   function nextStop() {
@@ -122,6 +132,7 @@ export function TourProvider({ children }: { children: React.ReactNode }) {
         startTour,
         stopTour,
         toggleWalkMode,
+        startWalkAt,
         nextStop,
         prevStop,
         setCurrentStopById,

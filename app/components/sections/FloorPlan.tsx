@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import { motion } from "framer-motion";
 import { useInView } from "@/app/lib/hooks";
 import { projects } from "@/app/data/portfolio-projects";
+import { useTour } from "@/app/lib/tour-context";
 
 // Plot positions: [x, y] as 0–1 fractions
 // X-axis: Personal scale (0) → Societal scale (1)
@@ -44,6 +45,8 @@ export default function FloorPlan({
 }: FloorPlanProps) {
   const { ref, inView } = useInView({ threshold: 0.1 });
   const [hovered, setHovered] = useState<string | null>(null);
+  const [routeBeaconId, setRouteBeaconId] = useState<string | null>(null);
+  const { walkMode, startWalkAt } = useTour();
 
   function scrollToRoom(projectId: string) {
     const idx = projects.findIndex((p) => p.id === projectId);
@@ -56,10 +59,24 @@ export default function FloorPlan({
   const focusedProject = focusedProjectId
     ? projects.find((p) => p.id === focusedProjectId) ?? null
     : null;
+  const beaconProject = routeBeaconId
+    ? projects.find((project) => project.id === routeBeaconId) ?? null
+    : null;
 
   useEffect(() => {
     if (inView) onActive?.();
   }, [inView, onActive]);
+
+  useEffect(() => {
+    if (!routeBeaconId) return;
+    const timeout = window.setTimeout(() => setRouteBeaconId(null), 1400);
+    return () => window.clearTimeout(timeout);
+  }, [routeBeaconId]);
+
+  function beginRoute(projectId: string) {
+    setRouteBeaconId(projectId);
+    startWalkAt(projectId);
+  }
 
   return (
     <section
@@ -206,7 +223,7 @@ export default function FloorPlan({
                   <g
                     key={project.id}
                     style={{ cursor: "pointer" }}
-                    onClick={() => scrollToRoom(project.id)}
+                    onClick={() => (walkMode ? beginRoute(project.id) : scrollToRoom(project.id))}
                     onMouseEnter={() => setHovered(project.id)}
                     onMouseLeave={() => setHovered(null)}
                     role="button"
@@ -266,6 +283,52 @@ export default function FloorPlan({
                   </g>
                 );
               })}
+
+              {beaconProject ? (() => {
+                const pos = POSITIONS[beaconProject.id];
+                if (!pos) return null;
+                const startX = PL + pos[0] * PLOT_W;
+                const startY = PT + pos[1] * PLOT_H;
+                const endX = W - 26;
+                const endY = H - 26;
+
+                return (
+                  <g aria-hidden="true">
+                    <line
+                      x1={startX}
+                      y1={startY}
+                      x2={endX}
+                      y2={endY}
+                      stroke="#c49a52"
+                      strokeWidth="1.5"
+                      strokeDasharray="6 5"
+                      opacity="0.45"
+                    >
+                      <animate
+                        attributeName="stroke-dashoffset"
+                        from="28"
+                        to="0"
+                        dur="0.7s"
+                        repeatCount="indefinite"
+                      />
+                    </line>
+                    <circle cx={endX} cy={endY} r="4" fill="#c49a52" opacity="0.9" />
+                    <text
+                      x={endX - 10}
+                      y={endY - 10}
+                      textAnchor="end"
+                      style={{
+                        fontFamily: "'Geist Mono', monospace",
+                        fontSize: "7px",
+                        fill: "#c49a52",
+                        letterSpacing: "0.16em",
+                      }}
+                    >
+                      ROUTE LOCKED
+                    </text>
+                  </g>
+                );
+              })() : null}
             </svg>
           </motion.div>
 
@@ -309,6 +372,12 @@ export default function FloorPlan({
                 >
                   Enter room →
                 </button>
+                <button
+                  onClick={() => beginRoute(focusedProject.id)}
+                  className="mt-3 block font-['Geist_Mono',monospace] text-[9px] tracking-[0.2em] uppercase text-[#7e6c55] hover:text-[#c49a52] transition-colors"
+                >
+                  Walk from this wing
+                </button>
               </motion.div>
             ) : (
               <div className="rounded border border-[#141414] p-5 space-y-3">
@@ -321,6 +390,9 @@ export default function FloorPlan({
                 <p className="font-['Geist_Mono',monospace] text-[9px] text-[#222222] tracking-wide leading-relaxed">
                   Hover a dot to preview.
                   <br />Click to enter the room.
+                </p>
+                <p className="font-['Geist_Mono',monospace] text-[9px] text-[#2e261d] tracking-wide leading-relaxed">
+                  Start walk mode from any wing.
                 </p>
               </div>
             )}
