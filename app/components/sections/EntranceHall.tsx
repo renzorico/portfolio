@@ -1,0 +1,158 @@
+"use client";
+
+import { motion } from "framer-motion";
+import { usePersona } from "@/app/lib/hooks";
+import CollectionInstallation from "../CollectionInstallation";
+
+const PERSONA_LINES: Record<string, string> = {
+  recruiter: "Renzo Rico · Data Scientist · London · Available",
+  engineer:  "Python · NLP · Agentic systems · Open data",
+};
+
+export default function EntranceHall() {
+  const { persona } = usePersona();
+
+  return (
+    <section
+      id="entrance"
+      className="relative min-h-screen flex items-center overflow-hidden bg-[#080808]"
+    >
+      {/* Museum grid backdrop */}
+      <div
+        className="absolute inset-0 opacity-[0.022]"
+        style={{
+          backgroundImage:
+            "linear-gradient(#f0ebe0 1px, transparent 1px), linear-gradient(90deg, #f0ebe0 1px, transparent 1px)",
+          backgroundSize: "60px 60px",
+        }}
+      />
+
+      {/* Institution mark */}
+      <motion.div
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        transition={{ duration: 1.2, delay: 0.2 }}
+        className="absolute top-20 left-1/2 -translate-x-1/2 flex items-center gap-3"
+      >
+        <div className="h-px w-8 bg-[#c49a52]/20" />
+        <span className="font-['Geist_Mono',monospace] text-[8px] tracking-[0.45em] uppercase text-[#c49a52]/40">
+          LDM
+        </span>
+        <div className="h-px w-8 bg-[#c49a52]/20" />
+      </motion.div>
+
+      <div className="relative z-10 w-full max-w-7xl mx-auto px-6 md:px-10 pt-32 pb-28">
+        <div className="flex flex-col lg:flex-row lg:items-center lg:gap-20">
+
+          {/* Left: Entrance title */}
+          <div className="flex-1 max-w-lg">
+            <motion.p
+              initial={{ opacity: 0, y: 6 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.6, delay: 0.35 }}
+              className="font-['Geist_Mono',monospace] text-[9px] tracking-[0.35em] uppercase text-[#5a5040] mb-8"
+            >
+              PERMANENT COLLECTION · 2023–2024
+            </motion.p>
+
+            <motion.h1
+              initial={{ opacity: 0, y: 24 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.9, delay: 0.45 }}
+              className="font-['Geist_Sans',sans-serif] font-semibold leading-[0.93] tracking-[-0.04em] mb-8"
+            >
+              <span className="block text-5xl md:text-6xl lg:text-7xl text-[#f0ebe0]">
+                Living
+              </span>
+              <span className="block text-5xl md:text-6xl lg:text-7xl text-[#f0ebe0]">
+                Data
+              </span>
+              <span className="block text-5xl md:text-6xl lg:text-7xl text-[#c49a52]">
+                Museum
+              </span>
+            </motion.h1>
+
+            <motion.div
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              transition={{ duration: 0.7, delay: 0.75 }}
+              className="flex items-start gap-4 mb-10"
+            >
+              <div className="w-px h-12 bg-[#1e1e1e] mt-0.5 flex-shrink-0" />
+              <div>
+                <p className="font-['Geist_Sans',sans-serif] text-sm text-[#8a8070] leading-relaxed">
+                  Four data systems. Each built to solve a real problem.
+                  This is the collection.
+                </p>
+                <motion.p
+                  key={persona}
+                  initial={{ opacity: 0 }}
+                  animate={{ opacity: 1 }}
+                  transition={{ duration: 0.3 }}
+                  className="font-['Geist_Mono',monospace] text-[10px] text-[#5a5040] mt-2 tracking-wide"
+                >
+                  {PERSONA_LINES[persona]}
+                </motion.p>
+              </div>
+            </motion.div>
+
+            <motion.div
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              transition={{ duration: 0.6, delay: 1.0 }}
+              className="flex items-center gap-5"
+            >
+              <a
+                href="#floor-plan"
+                className="font-['Geist_Mono',monospace] text-xs tracking-[0.15em] uppercase text-[#c49a52] border border-[#c49a52]/30 rounded px-4 py-2 hover:border-[#c49a52] hover:bg-[#c49a52]/5 transition-all duration-200"
+              >
+                View floor plan
+              </a>
+              <a
+                href="#room-01"
+                className="font-['Geist_Mono',monospace] text-xs tracking-[0.15em] uppercase text-[#4a4030] hover:text-[#7a7060] transition-colors duration-200"
+              >
+                Enter collection ↓
+              </a>
+            </motion.div>
+          </div>
+
+          {/* Right: Collection vitrine */}
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.9, delay: 0.65 }}
+            className="flex-1 mt-16 lg:mt-0 flex items-center justify-center"
+          >
+            <CollectionInstallation />
+          </motion.div>
+        </div>
+      </div>
+
+      {/* Wayfinding strip */}
+      <motion.div
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        transition={{ duration: 0.6, delay: 1.3 }}
+        className="absolute bottom-8 left-0 right-0 px-6 md:px-10 flex items-center justify-between"
+      >
+        <div className="flex items-center gap-4">
+          <div className="h-px w-8 bg-[#1a1a1a]" />
+          <span className="font-['Geist_Mono',monospace] text-[8px] tracking-[0.25em] uppercase text-[#252525]">
+            GROUND FLOOR · 4 EXHIBITS
+          </span>
+        </div>
+        <div className="flex flex-col items-end gap-1.5">
+          <span className="font-['Geist_Mono',monospace] text-[8px] tracking-[0.2em] uppercase text-[#252525]">
+            SCROLL
+          </span>
+          <motion.div
+            animate={{ y: [0, 5, 0] }}
+            transition={{ repeat: Infinity, duration: 2, ease: "easeInOut" }}
+            className="w-px h-5 bg-gradient-to-b from-[#2a2a2a] to-transparent"
+          />
+        </div>
+      </motion.div>
+    </section>
+  );
+}

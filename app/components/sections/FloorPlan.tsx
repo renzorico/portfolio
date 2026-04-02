@@ -1,0 +1,294 @@
+"use client";
+
+import { useState } from "react";
+import { motion } from "framer-motion";
+import { useInView } from "@/app/lib/hooks";
+import { projects } from "@/app/data/portfolio-projects";
+
+// Plot positions: [x, y] as 0–1 fractions
+// X-axis: Personal scale (0) → Societal scale (1)
+// Y-axis: Automated (0, top) → Exploratory (1, bottom)
+const POSITIONS: Record<string, [number, number]> = {
+  "ds-radar":         [0.13, 0.12],
+  "un-speeches":      [0.82, 0.85],
+  "no-botes-tu-voto": [0.72, 0.50],
+  "london-bible":     [0.46, 0.80],
+};
+
+const WINGS: Record<string, string> = {
+  "ds-radar":         "AUTOMATION WING",
+  "un-speeches":      "LANGUAGE WING",
+  "no-botes-tu-voto": "CIVIC WING",
+  "london-bible":     "GEOGRAPHY WING",
+};
+
+const W = 520;
+const H = 340;
+const PL = 52; // left padding (for y-axis label)
+const PR = 20;
+const PT = 20;
+const PB = 44; // bottom padding (for x-axis label)
+const PLOT_W = W - PL - PR;
+const PLOT_H = H - PT - PB;
+
+export default function FloorPlan() {
+  const { ref, inView } = useInView({ threshold: 0.1 });
+  const [hovered, setHovered] = useState<string | null>(null);
+
+  function scrollToRoom(projectId: string) {
+    const idx = projects.findIndex((p) => p.id === projectId);
+    if (idx < 0) return;
+    const el = document.getElementById(`room-0${idx + 1}`);
+    if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
+  }
+
+  const hoveredProject = hovered ? projects.find((p) => p.id === hovered) : null;
+
+  return (
+    <section
+      id="floor-plan"
+      className="bg-[#080808] py-24 px-6 md:px-10"
+      style={{ borderTop: "1px solid #0e0e0e" }}
+    >
+      <div className="max-w-7xl mx-auto">
+
+        {/* Section label */}
+        <div className="mb-10" ref={ref}>
+          <div className="flex items-center gap-3 mb-3">
+            <div className="h-px w-5 bg-[#c49a52]/30" />
+            <p className="font-['Geist_Mono',monospace] text-[9px] tracking-[0.35em] uppercase text-[#c49a52]/60">
+              GROUND FLOOR · COLLECTION MAP
+            </p>
+          </div>
+          <h2 className="font-['Geist_Sans',sans-serif] text-xl md:text-2xl font-semibold text-[#f0ebe0] tracking-[-0.02em]">
+            Floor Plan
+          </h2>
+          <p className="font-['Geist_Sans',sans-serif] text-sm text-[#4a4030] mt-1.5">
+            Projects positioned by scale and method. Click any room to navigate.
+          </p>
+        </div>
+
+        <div className="flex flex-col lg:flex-row lg:items-start gap-10">
+
+          {/* SVG map */}
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={inView ? { opacity: 1 } : { opacity: 0 }}
+            transition={{ duration: 0.9, delay: 0.15 }}
+            className="flex-1 min-w-0"
+          >
+            <svg
+              viewBox={`0 0 ${W} ${H}`}
+              width="100%"
+              className="block"
+              aria-label="Collection floor plan — projects positioned by scale and method"
+            >
+              {/* Y-axis label (rotated) */}
+              <text
+                transform={`translate(12, ${PT + PLOT_H / 2}) rotate(-90)`}
+                textAnchor="middle"
+                style={{
+                  fontFamily: "'Geist Mono', monospace",
+                  fontSize: "8px",
+                  fill: "#2a2a2a",
+                  letterSpacing: "0.15em",
+                }}
+              >
+                AUTOMATED ↑ · ↓ EXPLORATORY
+              </text>
+
+              {/* Plot border */}
+              <rect
+                x={PL}
+                y={PT}
+                width={PLOT_W}
+                height={PLOT_H}
+                fill="none"
+                stroke="#1a1a1a"
+                strokeWidth="1"
+              />
+
+              {/* Grid lines */}
+              {[0.33, 0.67].map((t) => (
+                <g key={t}>
+                  <line
+                    x1={PL + t * PLOT_W} y1={PT}
+                    x2={PL + t * PLOT_W} y2={PT + PLOT_H}
+                    stroke="#111111" strokeWidth="1"
+                  />
+                  <line
+                    x1={PL} y1={PT + t * PLOT_H}
+                    x2={PL + PLOT_W} y2={PT + t * PLOT_H}
+                    stroke="#111111" strokeWidth="1"
+                  />
+                </g>
+              ))}
+
+              {/* X-axis labels */}
+              <text
+                x={PL + 4}
+                y={H - 8}
+                style={{
+                  fontFamily: "'Geist Mono', monospace",
+                  fontSize: "8px",
+                  fill: "#2a2a2a",
+                  letterSpacing: "0.12em",
+                }}
+              >
+                ← PERSONAL
+              </text>
+              <text
+                x={PL + PLOT_W - 4}
+                y={H - 8}
+                textAnchor="end"
+                style={{
+                  fontFamily: "'Geist Mono', monospace",
+                  fontSize: "8px",
+                  fill: "#2a2a2a",
+                  letterSpacing: "0.12em",
+                }}
+              >
+                SOCIETAL →
+              </text>
+
+              {/* Project dots */}
+              {projects.map((project) => {
+                const pos = POSITIONS[project.id];
+                if (!pos) return null;
+                const cx = PL + pos[0] * PLOT_W;
+                const cy = PT + pos[1] * PLOT_H;
+                const isHovered = hovered === project.id;
+
+                // Label placement: avoid edges
+                const labelX = cx + (pos[0] > 0.65 ? -12 : 14);
+                const labelAnchor = pos[0] > 0.65 ? "end" : "start";
+                const labelY = cy + (pos[1] > 0.7 ? -14 : -12);
+
+                return (
+                  <g
+                    key={project.id}
+                    style={{ cursor: "pointer" }}
+                    onClick={() => scrollToRoom(project.id)}
+                    onMouseEnter={() => setHovered(project.id)}
+                    onMouseLeave={() => setHovered(null)}
+                    role="button"
+                    aria-label={`Navigate to ${project.title}`}
+                  >
+                    {/* Hover ring */}
+                    <circle
+                      cx={cx}
+                      cy={cy}
+                      r={18}
+                      fill="none"
+                      stroke="#c49a52"
+                      strokeWidth="1"
+                      opacity={isHovered ? 0.25 : 0}
+                      style={{ transition: "opacity 0.2s" }}
+                    />
+                    {/* Dot */}
+                    <circle
+                      cx={cx}
+                      cy={cy}
+                      r={isHovered ? 7 : 4.5}
+                      fill={isHovered ? "#c49a52" : "#2a2010"}
+                      stroke={isHovered ? "#c49a52" : "#3a3020"}
+                      strokeWidth="1"
+                      style={{ transition: "all 0.18s ease" }}
+                    />
+                    {/* Room number */}
+                    <text
+                      x={labelX}
+                      y={labelY}
+                      textAnchor={labelAnchor}
+                      style={{
+                        fontFamily: "'Geist Mono', monospace",
+                        fontSize: "7.5px",
+                        fill: isHovered ? "#c49a52" : "#2a2a2a",
+                        letterSpacing: "0.18em",
+                        transition: "fill 0.18s",
+                      }}
+                    >
+                      ROOM {project.index}
+                    </text>
+                    {/* Project title */}
+                    <text
+                      x={labelX}
+                      y={labelY + 11}
+                      textAnchor={labelAnchor}
+                      style={{
+                        fontFamily: "'Geist Mono', monospace",
+                        fontSize: "9px",
+                        fill: isHovered ? "#e0dbd0" : "#3a3020",
+                        letterSpacing: "0.06em",
+                        transition: "fill 0.18s",
+                      }}
+                    >
+                      {project.title.toUpperCase()}
+                    </text>
+                  </g>
+                );
+              })}
+            </svg>
+          </motion.div>
+
+          {/* Sidebar: hover card or legend */}
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={inView ? { opacity: 1 } : { opacity: 0 }}
+            transition={{ duration: 0.7, delay: 0.3 }}
+            className="flex-shrink-0 w-full lg:w-60"
+          >
+            {hoveredProject ? (
+              <motion.div
+                key={hoveredProject.id}
+                initial={{ opacity: 0, y: 4 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.18 }}
+                className="rounded border border-[#1e1e1e] bg-[#0c0c0c] p-5"
+              >
+                <p className="font-['Geist_Mono',monospace] text-[8px] tracking-[0.3em] uppercase text-[#c49a52]/60 mb-1">
+                  {WINGS[hoveredProject.id]}
+                </p>
+                <p className="font-['Geist_Mono',monospace] text-sm text-[#f0ebe0] mb-2 tracking-tight">
+                  {hoveredProject.title}
+                </p>
+                <p className="font-['Geist_Sans',sans-serif] text-xs text-[#5a5040] leading-relaxed mb-4">
+                  {hoveredProject.tagline}
+                </p>
+                <div className="flex flex-wrap gap-1.5 mb-4">
+                  {hoveredProject.tags.map((tag) => (
+                    <span
+                      key={tag}
+                      className="font-['Geist_Mono',monospace] text-[8px] tracking-wider uppercase px-2 py-0.5 border border-[#1e1e1e] text-[#3a3020] rounded"
+                    >
+                      {tag}
+                    </span>
+                  ))}
+                </div>
+                <button
+                  onClick={() => scrollToRoom(hoveredProject.id)}
+                  className="font-['Geist_Mono',monospace] text-[9px] tracking-[0.2em] uppercase text-[#c49a52] hover:text-[#f0ebe0] transition-colors"
+                >
+                  Enter room →
+                </button>
+              </motion.div>
+            ) : (
+              <div className="rounded border border-[#141414] p-5 space-y-3">
+                <p className="font-['Geist_Mono',monospace] text-[8px] tracking-[0.25em] uppercase text-[#252525]">
+                  HOW TO READ THIS MAP
+                </p>
+                <p className="font-['Geist_Sans',sans-serif] text-xs text-[#3a3020] leading-relaxed">
+                  Each dot is a project. Position reflects who it affects (left–right) and how it works (top–bottom).
+                </p>
+                <p className="font-['Geist_Mono',monospace] text-[9px] text-[#222222] tracking-wide leading-relaxed">
+                  Hover a dot to preview.
+                  <br />Click to enter the room.
+                </p>
+              </div>
+            )}
+          </motion.div>
+        </div>
+      </div>
+    </section>
+  );
+}
