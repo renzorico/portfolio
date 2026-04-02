@@ -1,41 +1,75 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { motion } from "framer-motion";
+import { motion, useReducedMotion } from "framer-motion";
 import { useInView } from "@/app/lib/hooks";
 import { projects } from "@/app/data/portfolio-projects";
 import { useTour } from "@/app/lib/tour-context";
 
-// Plot positions: [x, y] as 0–1 fractions
-// X-axis: Personal scale (0) → Societal scale (1)
-// Y-axis: Automated (0, top) → Exploratory (1, bottom)
 const POSITIONS: Record<string, [number, number]> = {
-  "ds-radar":         [0.13, 0.12],
-  "un-speeches":      [0.82, 0.85],
-  "no-botes-tu-voto": [0.72, 0.50],
-  "london-bible":     [0.46, 0.80],
+  "ds-radar": [0.12, 0.18],
+  "un-speeches": [0.8, 0.72],
+  "no-botes-tu-voto": [0.66, 0.46],
+  "london-bible": [0.38, 0.78],
 };
 
 const WINGS: Record<string, string> = {
-  "ds-radar":         "AUTOMATION WING",
-  "un-speeches":      "LANGUAGE WING",
-  "no-botes-tu-voto": "CIVIC WING",
-  "london-bible":     "GEOGRAPHY WING",
+  "ds-radar": "AUTOMATION WING",
+  "un-speeches": "LANGUAGE WING",
+  "no-botes-tu-voto": "CIVIC GALLERY",
+  "london-bible": "CITY ARCHIVE",
 };
 
-const W = 520;
-const H = 340;
-const PL = 52; // left padding (for y-axis label)
-const PR = 20;
-const PT = 20;
-const PB = 44; // bottom padding (for x-axis label)
+const ROUTE_LABELS: Record<string, string> = {
+  "ds-radar": "Start in Automation Wing",
+  "un-speeches": "Start in Language Wing",
+  "no-botes-tu-voto": "Start in Civic Gallery",
+  "london-bible": "Start in City Archive",
+};
+
+const PROJECT_META: Record<
+  string,
+  { z: number; labelDx: number; labelDy: number; routeHint: string }
+> = {
+  "ds-radar": { z: 0.84, labelDx: 22, labelDy: -24, routeHint: "Begin tour" },
+  "un-speeches": { z: 0.62, labelDx: -18, labelDy: -12, routeHint: "Begin tour" },
+  "no-botes-tu-voto": { z: 0.46, labelDx: 20, labelDy: 0, routeHint: "Begin tour" },
+  "london-bible": { z: 0.7, labelDx: -8, labelDy: -26, routeHint: "Begin tour" },
+};
+
+const W = 470;
+const H = 300;
+const PL = 46;
+const PR = 22;
+const PT = 22;
+const PB = 42;
 const PLOT_W = W - PL - PR;
 const PLOT_H = H - PT - PB;
+
+type LabelAnchor = "start" | "end";
 
 interface FloorPlanProps {
   activeRoomId: string | null;
   isActive?: boolean;
   onActive?: () => void;
+}
+
+function projectToSpace(projectId: string) {
+  const pos = POSITIONS[projectId];
+  const meta = PROJECT_META[projectId];
+  const floorX = PL + pos[0] * PLOT_W + meta.z * 14;
+  const floorY = PT + pos[1] * PLOT_H - meta.z * 8;
+  const lift = 18 + meta.z * 22;
+
+  return {
+    floorX,
+    floorY,
+    x: floorX,
+    y: floorY - lift,
+    labelX: floorX + meta.labelDx,
+    labelY: floorY - lift + meta.labelDy,
+    labelAnchor: (meta.labelDx < 0 ? "end" : "start") as LabelAnchor,
+  };
 }
 
 export default function FloorPlan({
@@ -46,7 +80,8 @@ export default function FloorPlan({
   const { ref, inView } = useInView({ threshold: 0.1 });
   const [hovered, setHovered] = useState<string | null>(null);
   const [routeBeaconId, setRouteBeaconId] = useState<string | null>(null);
-  const { walkMode, startWalkAt } = useTour();
+  const { startWalkAt } = useTour();
+  const reduceMotion = useReducedMotion();
 
   function scrollToRoom(projectId: string) {
     const idx = projects.findIndex((p) => p.id === projectId);
@@ -96,17 +131,15 @@ export default function FloorPlan({
       />
       <div
         aria-hidden="true"
-        className="absolute inset-x-[8%] bottom-0 h-[32%] opacity-[0.08]"
+        className="absolute inset-x-[10%] bottom-0 h-[28%] opacity-[0.07]"
         style={{
           backgroundImage:
             "linear-gradient(90deg, rgba(240,235,224,0.03) 1px, transparent 1px), linear-gradient(rgba(240,235,224,0.03) 1px, transparent 1px)",
-          backgroundSize: "48px 22px",
-          clipPath: "polygon(10% 0%, 90% 0%, 100% 100%, 0% 100%)",
+          backgroundSize: "42px 20px",
+          clipPath: "polygon(12% 0%, 88% 0%, 100% 100%, 0% 100%)",
         }}
       />
       <div className="max-w-7xl mx-auto">
-
-        {/* Section label */}
         <div className="mb-10" ref={ref}>
           <div className="flex items-center gap-3 mb-3">
             <div className="h-px w-5 bg-[#c49a52]/30" />
@@ -117,75 +150,82 @@ export default function FloorPlan({
           <h2 className="font-['Geist_Sans',sans-serif] text-xl md:text-2xl font-semibold text-[#f0ebe0] tracking-[-0.02em]">
             Floor Plan
           </h2>
-          <p className="font-['Geist_Sans',sans-serif] text-sm text-[#4a4030] mt-1.5">
-            Projects positioned by scale and method. Click any room to navigate.
+          <p className="font-['Geist_Sans',sans-serif] text-sm text-[#685e51] mt-1.5">
+            Choose a wing, begin a route, or browse freely through the collection.
           </p>
         </div>
 
         <div className="flex flex-col lg:flex-row lg:items-start gap-10">
-
-          {/* SVG map */}
           <motion.div
             initial={{ opacity: 0 }}
             animate={inView ? { opacity: 1 } : { opacity: 0 }}
             transition={{ duration: 0.9, delay: 0.15 }}
-            className="flex-1 min-w-0"
+            className="flex-1 min-w-0 lg:max-w-[560px]"
           >
             <svg
               viewBox={`0 0 ${W} ${H}`}
               width="100%"
               className="block"
-              aria-label="Collection floor plan — projects positioned by scale and method"
+              aria-label="Collection floor plan — projects positioned by scale, method, and exhibit depth"
             >
-              {/* Y-axis label (rotated) */}
+              <polygon
+                points={`${PL + 24},${PT + 26} ${PL + PLOT_W - 16},${PT} ${PL + PLOT_W},${PT + PLOT_H - 18} ${PL},${PT + PLOT_H}`}
+                fill="rgba(240,235,224,0.015)"
+                stroke="#191817"
+                strokeWidth="1"
+              />
+
               <text
                 transform={`translate(12, ${PT + PLOT_H / 2}) rotate(-90)`}
                 textAnchor="middle"
                 style={{
                   fontFamily: "'Geist Mono', monospace",
                   fontSize: "8px",
-                  fill: "#2a2a2a",
+                  fill: "#3d362d",
                   letterSpacing: "0.15em",
                 }}
               >
                 AUTOMATED ↑ · ↓ EXPLORATORY
               </text>
 
-              {/* Plot border */}
               <rect
                 x={PL}
                 y={PT}
                 width={PLOT_W}
                 height={PLOT_H}
                 fill="none"
-                stroke="#1a1a1a"
+                stroke="#262220"
                 strokeWidth="1"
               />
 
-              {/* Grid lines */}
               {[0.33, 0.67].map((t) => (
                 <g key={t}>
                   <line
-                    x1={PL + t * PLOT_W} y1={PT}
-                    x2={PL + t * PLOT_W} y2={PT + PLOT_H}
-                    stroke="#111111" strokeWidth="1"
+                    x1={PL + t * PLOT_W + t * 12}
+                    y1={PT + t * 8}
+                    x2={PL + t * PLOT_W}
+                    y2={PT + PLOT_H}
+                    stroke="#1a1a1a"
+                    strokeWidth="1"
                   />
                   <line
-                    x1={PL} y1={PT + t * PLOT_H}
-                    x2={PL + PLOT_W} y2={PT + t * PLOT_H}
-                    stroke="#111111" strokeWidth="1"
+                    x1={PL}
+                    y1={PT + t * PLOT_H}
+                    x2={PL + PLOT_W}
+                    y2={PT + t * PLOT_H - t * 10}
+                    stroke="#1a1a1a"
+                    strokeWidth="1"
                   />
                 </g>
               ))}
 
-              {/* X-axis labels */}
               <text
                 x={PL + 4}
                 y={H - 8}
                 style={{
                   fontFamily: "'Geist Mono', monospace",
                   fontSize: "8px",
-                  fill: "#2a2a2a",
+                  fill: "#3b342c",
                   letterSpacing: "0.12em",
                 }}
               >
@@ -198,105 +238,140 @@ export default function FloorPlan({
                 style={{
                   fontFamily: "'Geist Mono', monospace",
                   fontSize: "8px",
-                  fill: "#2a2a2a",
+                  fill: "#3b342c",
                   letterSpacing: "0.12em",
                 }}
               >
                 SOCIETAL →
               </text>
+              <text
+                x={PL + PLOT_W - 2}
+                y={PT + 10}
+                textAnchor="end"
+                style={{
+                  fontFamily: "'Geist Mono', monospace",
+                  fontSize: "7.2px",
+                  fill: "#3b342c",
+                  letterSpacing: "0.12em",
+                }}
+              >
+                DEPTH ↗
+              </text>
 
-              {/* Project dots */}
               {projects.map((project) => {
-                const pos = POSITIONS[project.id];
-                if (!pos) return null;
-                const cx = PL + pos[0] * PLOT_W;
-                const cy = PT + pos[1] * PLOT_H;
+                const space = projectToSpace(project.id);
                 const isHovered = hovered === project.id;
                 const isActive = focusedProjectId === project.id;
-
-                // Label placement: avoid edges
-                const labelX = cx + (pos[0] > 0.65 ? -12 : 14);
-                const labelAnchor = pos[0] > 0.65 ? "end" : "start";
-                const labelY = cy + (pos[1] > 0.7 ? -14 : -12);
+                const meta = PROJECT_META[project.id];
 
                 return (
-                  <g
+                  <motion.g
                     key={project.id}
                     style={{ cursor: "pointer" }}
-                    onClick={() => (walkMode ? beginRoute(project.id) : scrollToRoom(project.id))}
+                    onClick={() => beginRoute(project.id)}
                     onMouseEnter={() => setHovered(project.id)}
                     onMouseLeave={() => setHovered(null)}
                     role="button"
-                    aria-label={`Navigate to ${project.title}`}
+                    aria-label={`${ROUTE_LABELS[project.id]}`}
+                    animate={
+                      reduceMotion
+                        ? undefined
+                        : {
+                            x: [0, 1.4, 0],
+                            y: [0, -1.6, 0],
+                          }
+                    }
+                    transition={
+                      reduceMotion
+                        ? undefined
+                        : {
+                            duration: 4.4 + meta.z,
+                            ease: "easeInOut",
+                            repeat: Infinity,
+                            delay: meta.z,
+                          }
+                    }
                   >
-                    {/* Hover ring */}
+                    <ellipse
+                      cx={space.floorX}
+                      cy={space.floorY}
+                      rx={14}
+                      ry={5}
+                      fill="rgba(196,154,82,0.08)"
+                    />
+                    <line
+                      x1={space.floorX}
+                      y1={space.floorY}
+                      x2={space.x}
+                      y2={space.y}
+                      stroke="#6d5738"
+                      strokeWidth="1.1"
+                      opacity={0.68}
+                    />
                     <circle
-                      cx={cx}
-                      cy={cy}
+                      cx={space.x}
+                      cy={space.y}
                       r={18}
                       fill="none"
                       stroke="#c49a52"
                       strokeWidth="1"
                       opacity={isHovered || isActive ? 0.25 : 0}
-                      style={{ transition: "opacity 0.2s" }}
                     />
-                    {/* Dot */}
                     <circle
-                      cx={cx}
-                      cy={cy}
-                      r={isHovered ? 7 : isActive ? 6 : 4.5}
+                      cx={space.x}
+                      cy={space.y}
+                      r={isHovered ? 9 : isActive ? 8 : 6.5}
                       fill={isHovered || isActive ? "#c49a52" : "#2a2010"}
                       stroke={isHovered || isActive ? "#c49a52" : "#3a3020"}
-                      strokeWidth="1"
-                      style={{ transition: "all 0.18s ease" }}
+                      strokeWidth="1.4"
                     />
-                    {/* Room number */}
+                    <circle
+                      cx={space.x}
+                      cy={space.y}
+                      r={isHovered || isActive ? 3 : 2}
+                      fill="#f3e7d2"
+                      opacity={0.9}
+                    />
                     <text
-                      x={labelX}
-                      y={labelY}
-                      textAnchor={labelAnchor}
+                      x={space.labelX}
+                      y={space.labelY}
+                      textAnchor={space.labelAnchor}
                       style={{
                         fontFamily: "'Geist Mono', monospace",
                         fontSize: "7.5px",
-                        fill: isHovered || isActive ? "#c49a52" : "#2a2a2a",
+                        fill: isHovered || isActive ? "#c49a52" : "#4f473d",
                         letterSpacing: "0.18em",
-                        transition: "fill 0.18s",
                       }}
                     >
                       ROOM {project.index}
                     </text>
-                    {/* Project title */}
                     <text
-                      x={labelX}
-                      y={labelY + 11}
-                      textAnchor={labelAnchor}
+                      x={space.labelX}
+                      y={space.labelY + 11}
+                      textAnchor={space.labelAnchor}
                       style={{
                         fontFamily: "'Geist Mono', monospace",
                         fontSize: "9px",
-                        fill: isHovered || isActive ? "#e0dbd0" : "#3a3020",
+                        fill: isHovered || isActive ? "#f0ebe0" : "#766958",
                         letterSpacing: "0.06em",
-                        transition: "fill 0.18s",
                       }}
                     >
                       {project.title.toUpperCase()}
                     </text>
-                  </g>
+                  </motion.g>
                 );
               })}
 
               {beaconProject ? (() => {
-                const pos = POSITIONS[beaconProject.id];
-                if (!pos) return null;
-                const startX = PL + pos[0] * PLOT_W;
-                const startY = PT + pos[1] * PLOT_H;
+                const space = projectToSpace(beaconProject.id);
                 const endX = W - 26;
                 const endY = H - 26;
 
                 return (
                   <g aria-hidden="true">
                     <line
-                      x1={startX}
-                      y1={startY}
+                      x1={space.x}
+                      y1={space.y}
                       x2={endX}
                       y2={endY}
                       stroke="#c49a52"
@@ -332,12 +407,11 @@ export default function FloorPlan({
             </svg>
           </motion.div>
 
-          {/* Sidebar: hover card or legend */}
           <motion.div
             initial={{ opacity: 0 }}
             animate={inView ? { opacity: 1 } : { opacity: 0 }}
             transition={{ duration: 0.7, delay: 0.3 }}
-            className="flex-shrink-0 w-full lg:w-60"
+            className="flex-shrink-0 w-full lg:w-[280px]"
           >
             {focusedProject ? (
               <motion.div
@@ -353,7 +427,7 @@ export default function FloorPlan({
                 <p className="font-['Geist_Mono',monospace] text-sm text-[#f0ebe0] mb-2 tracking-tight">
                   {focusedProject.title}
                 </p>
-                <p className="font-['Geist_Sans',sans-serif] text-xs text-[#5a5040] leading-relaxed mb-4">
+                <p className="font-['Geist_Sans',sans-serif] text-xs text-[#7a7060] leading-relaxed mb-4">
                   {focusedProject.tagline}
                 </p>
                 <div className="flex flex-wrap gap-1.5 mb-4">
@@ -376,26 +450,37 @@ export default function FloorPlan({
                   onClick={() => beginRoute(focusedProject.id)}
                   className="mt-3 block font-['Geist_Mono',monospace] text-[9px] tracking-[0.2em] uppercase text-[#7e6c55] hover:text-[#c49a52] transition-colors"
                 >
-                  Walk from this wing
+                  Continue through collection
                 </button>
               </motion.div>
             ) : (
               <div className="rounded border border-[#141414] p-5 space-y-3">
                 <p className="font-['Geist_Mono',monospace] text-[8px] tracking-[0.25em] uppercase text-[#252525]">
-                  HOW TO READ THIS MAP
+                  DIRECTORY NOTES
                 </p>
-                <p className="font-['Geist_Sans',sans-serif] text-xs text-[#3a3020] leading-relaxed">
-                  Each dot is a project. Position reflects who it affects (left–right) and how it works (top–bottom).
-                </p>
-                <p className="font-['Geist_Mono',monospace] text-[9px] text-[#222222] tracking-wide leading-relaxed">
-                  Hover a dot to preview.
-                  <br />Click to enter the room.
-                </p>
-                <p className="font-['Geist_Mono',monospace] text-[9px] text-[#2e261d] tracking-wide leading-relaxed">
-                  Start walk mode from any wing.
+                <p className="font-['Geist_Sans',sans-serif] text-xs text-[#4f473c] leading-relaxed">
+                  Each point marks a wing. Height suggests exhibit depth. Select a wing to begin a route or enter freely.
                 </p>
               </div>
             )}
+
+            <div className="mt-5 space-y-2 rounded border border-[#171513] bg-[#090909]/92 p-4">
+              {projects.map((project) => (
+                <button
+                  key={project.id}
+                  type="button"
+                  onClick={() => beginRoute(project.id)}
+                  className="flex w-full items-center justify-between rounded-md border border-transparent px-2 py-2 text-left transition-colors hover:border-[#2b241a] hover:bg-[#0d0d0d]"
+                >
+                  <span className="font-['Geist_Mono',monospace] text-[9px] uppercase tracking-[0.18em] text-[#8d7b62]">
+                    {ROUTE_LABELS[project.id]}
+                  </span>
+                  <span className="font-['Geist_Mono',monospace] text-[9px] uppercase tracking-[0.18em] text-[#4f4332]">
+                    {PROJECT_META[project.id].routeHint}
+                  </span>
+                </button>
+              ))}
+            </div>
           </motion.div>
         </div>
       </div>
