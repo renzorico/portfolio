@@ -32,9 +32,10 @@ function getNode(id: string) {
 interface SignalFlowProps {
   className?: string;
   hero?: boolean;
+  large?: boolean;
 }
 
-export default function SignalFlow({ className = "", hero = false }: SignalFlowProps) {
+export default function SignalFlow({ className = "", hero = false, large = false }: SignalFlowProps) {
   const [activeIndex, setActiveIndex] = useState(0);
 
   useEffect(() => {
@@ -45,8 +46,8 @@ export default function SignalFlow({ className = "", hero = false }: SignalFlowP
   }, []);
 
   const activeNode = CYCLE[activeIndex];
-  const W = hero ? 460 : 420;
-  const H = hero ? 180 : 160;
+  const W = large ? 680 : hero ? 460 : 420;
+  const H = large ? 230 : hero ? 180 : 160;
 
   return (
     <svg
