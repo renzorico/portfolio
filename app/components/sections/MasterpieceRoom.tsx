@@ -1,11 +1,11 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import Link from "next/link";
 import { motion, useReducedMotion } from "framer-motion";
 import type { Project } from "@/app/data/portfolio-projects";
 import { usePersona, useInView } from "@/app/lib/hooks";
-import SignalFlow from "../teasers/SignalFlow";
+import GrandInstallation from "../GrandInstallation";
+import ExhibitionLink from "../ExhibitionLink";
 
 const WING = "AUTOMATION WING";
 
@@ -86,8 +86,8 @@ export default function MasterpieceRoom({
               <p className="font-['Geist_Mono',monospace] text-[8px] uppercase tracking-[0.34em] text-[#c49a52]/55">
                 Masterpiece threshold
               </p>
-              <p className="mt-2 font-['Geist_Sans',sans-serif] text-sm leading-relaxed text-[#736858]">
-                This room opens wider than the others, but it still passes through a defined threshold before the central piece is revealed.
+              <p className="mt-2 max-w-xl font-['Geist_Sans',sans-serif] text-sm leading-relaxed text-[#9e907b]">
+                The hall narrows, the floor lights rise, and the central system comes into view as a single continuous piece.
               </p>
             </div>
             <div className="grid grid-cols-2 gap-4 text-right">
@@ -96,15 +96,15 @@ export default function MasterpieceRoom({
                   Room
                 </p>
                 <p className="mt-1 font-['Geist_Mono',monospace] text-[10px] uppercase tracking-[0.14em] text-[#8b7b64]">
-                  Large gallery
+                  Main gallery
                 </p>
               </div>
               <div>
                 <p className="font-['Geist_Mono',monospace] text-[8px] uppercase tracking-[0.18em] text-[#3a3020]">
-                  Pace
+                  Reveal
                 </p>
                 <p className="mt-1 font-['Geist_Mono',monospace] text-[10px] uppercase tracking-[0.14em] text-[#8b7b64]">
-                  Slow read
+                  Central piece
                 </p>
               </div>
             </div>
@@ -149,7 +149,7 @@ export default function MasterpieceRoom({
               <h2 className="mb-4 font-['Geist_Sans',sans-serif] text-4xl font-semibold leading-[1.02] tracking-[-0.04em] text-[#f0ebe0] md:text-5xl">
                 {project.title}
               </h2>
-              <p className="mb-5 max-w-2xl font-['Geist_Sans',sans-serif] text-base leading-relaxed text-[#8a8070]">
+              <p className="mb-5 max-w-2xl font-['Geist_Sans',sans-serif] text-[17px] leading-relaxed text-[#b4a58f]">
                 {project.tagline}
               </p>
               <p className="font-['Geist_Mono',monospace] text-[10px] leading-relaxed tracking-wide text-[#5a5040]">
@@ -157,7 +157,7 @@ export default function MasterpieceRoom({
               </p>
             </div>
 
-            <div className="overflow-hidden rounded-xl border border-[#21180d] bg-[#090909]/95 shadow-[0_0_0_1px_rgba(196,154,82,0.04)]">
+            <div className="overflow-hidden rounded-[28px] border border-[#21180d] bg-[#090909]/95 shadow-[0_0_0_1px_rgba(196,154,82,0.04),0_40px_120px_rgba(0,0,0,0.35)]">
               <div className="flex items-center justify-between border-b border-[#17120b] px-5 py-4">
                 <div>
                   <p className="font-['Geist_Mono',monospace] text-[8px] tracking-[0.22em] uppercase text-[#c49a52]/55">
@@ -178,35 +178,30 @@ export default function MasterpieceRoom({
                 </button>
               </div>
 
-              <div className="px-4 py-5 md:px-6 md:py-6">
-                <SignalFlow large className="h-[260px] w-full md:h-[320px]" />
-              </div>
-
-              <div className="grid gap-4 border-t border-[#14110d] px-5 py-4 md:grid-cols-3">
-                <div>
-                  <p className="mb-1 font-['Geist_Mono',monospace] text-[8px] tracking-[0.22em] uppercase text-[#c49a52]/50">
-                    Intake
-                  </p>
-                  <p className="font-['Geist_Sans',sans-serif] text-xs leading-relaxed text-[#645a4d]">
-                    Nightly crawlers scan ATS boards and remove low-signal roles before they ever reach review.
-                  </p>
-                </div>
-                <div>
-                  <p className="mb-1 font-['Geist_Mono',monospace] text-[8px] tracking-[0.22em] uppercase text-[#c49a52]/50">
-                    Evaluation
-                  </p>
-                  <p className="font-['Geist_Sans',sans-serif] text-xs leading-relaxed text-[#645a4d]">
-                    Claude scores fit across domain, seniority, sponsorship, and stack to surface only viable applications.
-                  </p>
-                </div>
-                <div>
-                  <p className="mb-1 font-['Geist_Mono',monospace] text-[8px] tracking-[0.22em] uppercase text-[#c49a52]/50">
-                    Execution
-                  </p>
-                  <p className="font-['Geist_Sans',sans-serif] text-xs leading-relaxed text-[#645a4d]">
-                    High-grade roles trigger tailored CV generation and application drafting with a portable TSV state layer.
-                  </p>
-                </div>
+              <div className="relative overflow-hidden px-3 py-4 md:px-5 md:py-5">
+                <div
+                  aria-hidden="true"
+                  className="absolute inset-x-[8%] top-0 h-full opacity-[0.12]"
+                  style={{
+                    background:
+                      "linear-gradient(180deg, rgba(240,235,224,0.08), transparent 22%, transparent 78%, rgba(240,235,224,0.04))",
+                    clipPath: "polygon(12% 0%, 88% 0%, 100% 100%, 0% 100%)",
+                  }}
+                />
+                <div
+                  aria-hidden="true"
+                  className="absolute inset-x-[10%] bottom-0 h-[22%] opacity-[0.14]"
+                  style={{
+                    backgroundImage:
+                      "linear-gradient(90deg, rgba(240,235,224,0.04) 1px, transparent 1px), linear-gradient(rgba(240,235,224,0.03) 1px, transparent 1px)",
+                    backgroundSize: "46px 24px",
+                    clipPath: "polygon(8% 0%, 92% 0%, 100% 100%, 0% 100%)",
+                  }}
+                />
+                <GrandInstallation
+                  focusZone="automation"
+                  className="h-[360px] w-full md:h-[440px] lg:h-[500px]"
+                />
               </div>
 
               <motion.div
@@ -225,9 +220,33 @@ export default function MasterpieceRoom({
                 <div className="grid gap-4 px-5 py-4 md:grid-cols-3">
                   <div>
                     <p className="mb-1 font-['Geist_Mono',monospace] text-[8px] tracking-[0.22em] uppercase text-[#c49a52]/50">
+                      Intake
+                    </p>
+                    <p className="font-['Geist_Sans',sans-serif] text-xs leading-relaxed text-[#7a6d5d]">
+                      Nightly crawlers scan ATS boards and remove low-signal roles before they ever reach review.
+                    </p>
+                  </div>
+                  <div>
+                    <p className="mb-1 font-['Geist_Mono',monospace] text-[8px] tracking-[0.22em] uppercase text-[#c49a52]/50">
+                      Evaluation
+                    </p>
+                    <p className="font-['Geist_Sans',sans-serif] text-xs leading-relaxed text-[#7a6d5d]">
+                      Claude scores fit across domain, seniority, sponsorship, and stack to surface only viable applications.
+                    </p>
+                  </div>
+                  <div>
+                    <p className="mb-1 font-['Geist_Mono',monospace] text-[8px] tracking-[0.22em] uppercase text-[#c49a52]/50">
+                      Execution
+                    </p>
+                    <p className="font-['Geist_Sans',sans-serif] text-xs leading-relaxed text-[#7a6d5d]">
+                      High-grade roles trigger tailored CV generation and application drafting with a portable TSV state layer.
+                    </p>
+                  </div>
+                  <div>
+                    <p className="mb-1 font-['Geist_Mono',monospace] text-[8px] tracking-[0.22em] uppercase text-[#c49a52]/50">
                       Trigger
                     </p>
-                    <p className="font-['Geist_Sans',sans-serif] text-xs leading-relaxed text-[#645a4d]">
+                    <p className="font-['Geist_Sans',sans-serif] text-xs leading-relaxed text-[#7a6d5d]">
                       Built to remove repetitive job-search triage and reserve human judgment for genuinely strong opportunities.
                     </p>
                   </div>
@@ -235,7 +254,7 @@ export default function MasterpieceRoom({
                     <p className="mb-1 font-['Geist_Mono',monospace] text-[8px] tracking-[0.22em] uppercase text-[#c49a52]/50">
                       Constraint
                     </p>
-                    <p className="font-['Geist_Sans',sans-serif] text-xs leading-relaxed text-[#645a4d]">
+                    <p className="font-['Geist_Sans',sans-serif] text-xs leading-relaxed text-[#7a6d5d]">
                       Needed to stay cheap, inspectable, and resilient, so the orchestration logic lives in Python with flat-file state.
                     </p>
                   </div>
@@ -243,7 +262,7 @@ export default function MasterpieceRoom({
                     <p className="mb-1 font-['Geist_Mono',monospace] text-[8px] tracking-[0.22em] uppercase text-[#c49a52]/50">
                       Outcome
                     </p>
-                    <p className="font-['Geist_Sans',sans-serif] text-xs leading-relaxed text-[#645a4d]">
+                    <p className="font-['Geist_Sans',sans-serif] text-xs leading-relaxed text-[#7a6d5d]">
                       The installation now reads like a finished artifact rather than a teaser card, which is what this room needed.
                     </p>
                   </div>
@@ -351,13 +370,13 @@ export default function MasterpieceRoom({
               </motion.div>
             </div>
 
-            <Link
+            <ExhibitionLink
               href={project.href}
               className="inline-flex items-center gap-3 rounded border border-[#c49a52]/25 px-5 py-2.5 font-['Geist_Mono',monospace] text-xs uppercase tracking-[0.15em] text-[#c49a52] transition-all duration-200 hover:border-[#c49a52]/70 hover:bg-[#c49a52]/5"
             >
               <span>Enter Exhibition</span>
               <span>→</span>
-            </Link>
+            </ExhibitionLink>
           </motion.aside>
         </div>
       </div>

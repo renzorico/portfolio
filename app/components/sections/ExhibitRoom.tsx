@@ -1,12 +1,12 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import Link from "next/link";
 import { motion, useReducedMotion } from "framer-motion";
 import clsx from "clsx";
 import { usePersona, useInView } from "@/app/lib/hooks";
 import type { Project } from "@/app/data/portfolio-projects";
 import dynamic from "next/dynamic";
+import ExhibitionLink from "../ExhibitionLink";
 
 const SignalFlow = dynamic(() => import("../teasers/SignalFlow"), { ssr: false });
 const TextFlow   = dynamic(() => import("../teasers/TextFlow"),   { ssr: false });
@@ -38,6 +38,36 @@ const CURATOR_NOTES: Record<string, string> = {
     "Built in the weeks before the 2023 Spanish election. The question wasn't who to vote for — it was whether voters could see past the noise of party tribalism to the actual policy positions beneath.",
   "london-bible":
     "Fifteen open datasets. Thirty-three boroughs. One interface. The project argues that moving to a city shouldn't require reading a dozen government spreadsheets — it should feel like opening a guidebook.",
+};
+
+const ROOM_COPY: Partial<
+  Record<
+    string,
+    {
+      threshold: string;
+      roomTone: string;
+      teaserLabel: string;
+      teaserHeight: string;
+      taglineClassName: string;
+      noteClassName: string;
+      curatorClassName: string;
+      plaqueRoleClassName: string;
+    }
+  >
+> = {
+  "un-speeches": {
+    threshold:
+      "A language gallery should tighten the walls before the text begins, so this entry narrows the room and lets the rhetoric glow first.",
+    roomTone: "archival rhetoric",
+    teaserLabel: "Speech field",
+    teaserHeight: "h-64 md:h-72",
+    taglineClassName: "text-[17px] text-[#c4b8a2] leading-relaxed",
+    noteClassName:
+      "font-['Geist_Mono',monospace] text-[10px] text-[#7b6d5c] tracking-wide mb-6 leading-relaxed",
+    curatorClassName:
+      "font-['Geist_Sans',sans-serif] text-[13px] text-[#7d7161] leading-relaxed italic",
+    plaqueRoleClassName: "text-[#5c5142]",
+  },
 };
 
 interface ExhibitRoomProps {
@@ -93,6 +123,7 @@ export default function ExhibitRoom({ project, index, isActive = false, onActive
   const wing = WINGS[project.id] ?? "";
   const curatorNote = CURATOR_NOTES[project.id] ?? "";
   const atmosphere = ATMOSPHERES[project.id];
+  const roomCopy = ROOM_COPY[project.id];
 
   useEffect(() => {
     if (inView) onActive?.(project.id);
@@ -156,8 +187,9 @@ export default function ExhibitRoom({ project, index, isActive = false, onActive
               <p className="font-['Geist_Mono',monospace] text-[8px] uppercase tracking-[0.34em] text-[#c49a52]/55">
                 Threshold marker
               </p>
-              <p className="mt-2 font-['Geist_Sans',sans-serif] text-sm leading-relaxed text-[#736858]">
-                A contained reveal before the room opens fully. The goal is to make entry feel intentional, not instantaneous.
+              <p className="mt-2 max-w-xl font-['Geist_Sans',sans-serif] text-sm leading-relaxed text-[#9e907b]">
+                {roomCopy?.threshold ??
+                  "A contained reveal before the room opens fully. The gallery narrows first so the exhibit arrives with a clearer sense of entry."}
               </p>
             </div>
             <div className="grid grid-cols-2 gap-4 text-right md:min-w-[240px]">
@@ -174,7 +206,7 @@ export default function ExhibitRoom({ project, index, isActive = false, onActive
                   Room tone
                 </p>
                 <p className="mt-1 font-['Geist_Mono',monospace] text-[10px] uppercase tracking-[0.14em] text-[#8b7b64]">
-                  {project.id.replaceAll("-", " ")}
+                  {roomCopy?.roomTone ?? project.id.replaceAll("-", " ")}
                 </p>
               </div>
             </div>
@@ -223,7 +255,12 @@ export default function ExhibitRoom({ project, index, isActive = false, onActive
               {project.title}
             </h2>
 
-            <p className="font-['Geist_Sans',sans-serif] text-base text-[#8a8070] leading-relaxed mb-6">
+            <p
+              className={clsx(
+                "mb-6 font-['Geist_Sans',sans-serif] text-base leading-relaxed text-[#a89a85]",
+                roomCopy?.taglineClassName
+              )}
+            >
               {project.tagline}
             </p>
 
@@ -235,7 +272,10 @@ export default function ExhibitRoom({ project, index, isActive = false, onActive
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               transition={{ duration: 0.25 }}
-              className="font-['Geist_Mono',monospace] text-[10px] text-[#5a5040] tracking-wide mb-6 leading-relaxed"
+              className={clsx(
+                "font-['Geist_Mono',monospace] text-[10px] text-[#665948] tracking-wide mb-6 leading-relaxed",
+                roomCopy?.noteClassName
+              )}
             >
               {note}
             </motion.p>
@@ -257,7 +297,12 @@ export default function ExhibitRoom({ project, index, isActive = false, onActive
               <p className="font-['Geist_Mono',monospace] text-[8px] tracking-[0.25em] uppercase text-[#c49a52]/40 mb-2">
                 CURATOR&apos;S NOTE
               </p>
-              <p className="font-['Geist_Sans',sans-serif] text-xs text-[#4a4030] leading-relaxed italic">
+              <p
+                className={clsx(
+                  "font-['Geist_Sans',sans-serif] text-xs text-[#615445] leading-relaxed italic",
+                  roomCopy?.curatorClassName
+                )}
+              >
                 {curatorNote}
               </p>
             </div>
@@ -319,7 +364,7 @@ export default function ExhibitRoom({ project, index, isActive = false, onActive
             </div>
 
             {/* CTA */}
-            <Link
+            <ExhibitionLink
               href={project.href}
               className="inline-flex items-center gap-3 font-['Geist_Mono',monospace] text-xs tracking-[0.15em] uppercase text-[#c49a52] border border-[#c49a52]/25 rounded px-5 py-2.5 hover:border-[#c49a52]/70 hover:bg-[#c49a52]/5 transition-all duration-200 group"
             >
@@ -327,7 +372,7 @@ export default function ExhibitRoom({ project, index, isActive = false, onActive
               <span className="transition-transform duration-200 group-hover:translate-x-1">
                 →
               </span>
-            </Link>
+            </ExhibitionLink>
           </motion.div>
 
           {/* Teaser column */}
@@ -358,7 +403,22 @@ export default function ExhibitRoom({ project, index, isActive = false, onActive
                 }}
               />
               {/* Teaser visualization */}
-              <div className="h-56 md:h-64 flex items-center justify-center p-6 relative">
+              <div
+                className={clsx(
+                  "relative flex items-center justify-center p-6",
+                  roomCopy?.teaserHeight ?? "h-56 md:h-64"
+                )}
+              >
+                {project.id === "un-speeches" ? (
+                  <div
+                    aria-hidden="true"
+                    className="absolute inset-x-8 top-4 h-16 rounded-full opacity-80 blur-2xl"
+                    style={{
+                      background:
+                        "radial-gradient(circle, rgba(196,154,82,0.18) 0%, rgba(196,154,82,0) 72%)",
+                    }}
+                  />
+                ) : null}
                 <div className="w-full h-full">
                   <Teaser type={project.teaser} hovered={hovered} />
                 </div>
@@ -369,10 +429,15 @@ export default function ExhibitRoom({ project, index, isActive = false, onActive
                 className="px-4 py-3 flex items-center justify-between"
                 style={{ borderTop: "1px solid #131313" }}
               >
-                <span className="font-['Geist_Mono',monospace] text-[8px] tracking-[0.2em] uppercase text-[#222222]">
-                  {project.id} · {project.detail.year}
+                <span className="font-['Geist_Mono',monospace] text-[8px] tracking-[0.2em] uppercase text-[#5a4b38]">
+                  {roomCopy?.teaserLabel ?? project.id} · {project.detail.year}
                 </span>
-                <span className="font-['Geist_Mono',monospace] text-[8px] tracking-[0.2em] uppercase text-[#222222]">
+                <span
+                  className={clsx(
+                    "font-['Geist_Mono',monospace] text-[8px] tracking-[0.2em] uppercase text-[#3f372e]",
+                    roomCopy?.plaqueRoleClassName
+                  )}
+                >
                   {project.detail.role}
                 </span>
               </div>
