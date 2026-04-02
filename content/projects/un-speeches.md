@@ -25,7 +25,7 @@ UN speeches are publicly available but rarely explored interactively. The corpus
 ## Stack
 - Python (pandas, scikit-learn, NLTK or spaCy)
 - Streamlit
-- [Data source: UN General Assembly official records / Kaggle dataset — verify]
+- Data: UN General Debate corpus (UNGD dataset, 1970–present)
 - Plotly or Altair for charts
 
 ## What I'd do differently

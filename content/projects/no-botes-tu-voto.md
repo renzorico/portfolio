@@ -23,9 +23,8 @@ Colombian elections in 2022 featured a fragmented field with candidates across a
 - The frontend displayed match percentages with position-by-position breakdowns
 
 ## Stack
-- [Frontend: Next.js or similar — verify]
-- Python — data processing and position extraction
-- [Hosting — verify]
+- Next.js — frontend interface
+- Python — data processing, position extraction, similarity scoring
 
 ## What I'd do differently
 Position data is time-sensitive and hard to keep accurate — candidates shift their stated views. Sourcing and updating it manually was the biggest operational challenge. Automated extraction from transcripts would make future versions more maintainable.

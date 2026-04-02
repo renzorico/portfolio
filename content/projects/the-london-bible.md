@@ -28,7 +28,6 @@ Each analysis lives in a notebook or script, with outputs published as interacti
 - Python (pandas, geopandas, shapely)
 - Jupyter notebooks
 - Folium or Kepler.gl for maps
-- [Deployment: TBD]
 
 ## Data sources
 - TfL open data
@@ -36,5 +35,3 @@ Each analysis lives in a notebook or script, with outputs published as interacti
 - Land Registry price paid data
 - OS OpenData
 
-## What I'd do differently
-[To be updated as the project evolves.]

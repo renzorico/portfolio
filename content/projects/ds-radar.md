@@ -25,9 +25,6 @@ The pipeline has roughly these stages:
 
 ## Stack
 - Python — orchestration and scraping
-- LLM via API — scoring agent
-- [Scheduler: Prefect / cron — TBD]
-- [Storage: SQLite / Notion API — TBD]
-
-## What I'd do differently
-[To be filled in once the project reaches a stable state.]
+- LLM API — scoring agent
+- Prefect or cron — scheduling (evaluating)
+- SQLite or Notion API — output storage (evaluating)
