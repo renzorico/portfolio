@@ -25,7 +25,7 @@ export default function TransitionPassage({
     <section
       id={id}
       aria-label={title}
-      className="relative overflow-hidden border-y border-[#0f0f0f] bg-[#070707] px-6 py-14 md:px-10 md:py-16"
+      className="relative overflow-hidden border-y border-[#0f0f0f] bg-[#060606] px-6 py-12 md:px-10 md:py-14"
     >
       <div
         aria-hidden="true"
@@ -37,12 +37,19 @@ export default function TransitionPassage({
       />
       <div
         aria-hidden="true"
-        className="absolute inset-x-[10%] top-0 h-full"
+        className="absolute inset-x-[16%] top-0 h-full"
         style={{
           background:
-            "linear-gradient(180deg, rgba(240,235,224,0.025), rgba(240,235,224,0.01) 12%, transparent 12%), linear-gradient(90deg, rgba(240,235,224,0.04) 0, transparent 2%, transparent 98%, rgba(240,235,224,0.04) 100%)",
-          clipPath: "polygon(6% 0%, 94% 0%, 100% 100%, 0% 100%)",
-          opacity: 0.45,
+            "linear-gradient(180deg, rgba(240,235,224,0.02), rgba(240,235,224,0.005) 18%, transparent 18%), linear-gradient(90deg, rgba(240,235,224,0.04) 0, transparent 2%, transparent 98%, rgba(240,235,224,0.04) 100%)",
+          clipPath: "polygon(10% 0%, 90% 0%, 100% 100%, 0% 100%)",
+          opacity: 0.5,
+        }}
+      />
+      <div
+        aria-hidden="true"
+        className="absolute left-1/2 top-1/2 h-[90px] w-[180px] -translate-x-1/2 -translate-y-1/2 rounded-[28px] border border-[#2c2418]"
+        style={{
+          boxShadow: "0 0 60px rgba(196,154,82,0.08), inset 0 0 40px rgba(240,235,224,0.02)",
         }}
       />
       <div className="relative mx-auto max-w-5xl">
@@ -53,17 +60,17 @@ export default function TransitionPassage({
               {label}
             </span>
           </div>
-          <span className="font-['Geist_Mono',monospace] text-[8px] uppercase tracking-[0.2em] text-[#2d2a25]">
+          <span className="font-['Geist_Mono',monospace] text-[8px] uppercase tracking-[0.2em] text-[#38342d]">
             {from} → {to}
           </span>
         </div>
 
-        <div className="grid gap-8 lg:grid-cols-[minmax(0,1fr)_220px] lg:items-end">
+        <div className="grid gap-5 lg:grid-cols-[minmax(0,1fr)_200px] lg:items-end">
           <div>
-            <h2 className="font-['Geist_Sans',sans-serif] text-2xl font-semibold tracking-[-0.03em] text-[#e6dfd2] md:text-3xl">
+            <h2 className="font-['Geist_Sans',sans-serif] text-xl font-semibold tracking-[-0.03em] text-[#e6dfd2] md:text-2xl">
               {title}
             </h2>
-            <p className="mt-3 max-w-2xl font-['Geist_Sans',sans-serif] text-sm leading-relaxed text-[#756a5d]">
+            <p className="mt-2 max-w-xl font-['Geist_Sans',sans-serif] text-sm leading-relaxed text-[#7d7366]">
               {note}
             </p>
           </div>
@@ -73,13 +80,13 @@ export default function TransitionPassage({
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true, amount: 0.5 }}
             transition={reduceMotion ? { duration: 0 } : { duration: 0.45 }}
-            className="rounded-lg border border-[#161514] bg-[#080808]/95 px-4 py-4"
+            className="rounded-lg border border-[#161514] bg-[#080808]/95 px-4 py-3"
           >
-            <p className="font-['Geist_Mono',monospace] text-[8px] uppercase tracking-[0.18em] text-[#3a3023]">
-              Wall text
+            <p className="font-['Geist_Mono',monospace] text-[8px] uppercase tracking-[0.18em] text-[#4a3f30]">
+              Direction
             </p>
-            <p className="mt-2 font-['Geist_Sans',sans-serif] text-xs leading-relaxed text-[#665a4a]">
-              Follow the sightline, then enter the next wing. The structure changes, but the collection stays consistent.
+            <p className="mt-2 font-['Geist_Sans',sans-serif] text-xs leading-relaxed text-[#6f6354]">
+              Follow the lit frame into the next room.
             </p>
           </motion.div>
         </div>

@@ -166,14 +166,11 @@ export default function EntranceHall({ isActive = false, onActive }: EntranceHal
                 Enter collection ↓
               </a>
             </motion.div>
-
-            <div className="mt-10 max-w-sm rounded-lg border border-[#171512] bg-[#090909]/88 px-4 py-4">
-              <p className="font-['Geist_Mono',monospace] text-[8px] tracking-[0.25em] uppercase text-[#3a3020]">
-                Arrival threshold
-              </p>
-              <p className="mt-2 font-['Geist_Sans',sans-serif] text-xs leading-relaxed text-[#655b4d]">
-                Start in the hall, orient on the map, then move through each wing as if the collection has real circulation.
-              </p>
+            <div className="mt-10 flex max-w-sm items-center gap-3">
+              <div className="h-px flex-1 bg-[#181410]" />
+              <span className="font-['Geist_Mono',monospace] text-[8px] tracking-[0.22em] uppercase text-[#5b4b36]">
+                Begin at the collection map
+              </span>
             </div>
           </div>
 

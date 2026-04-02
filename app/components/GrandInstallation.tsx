@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import clsx from "clsx";
 
 // ─── Zone 1: Pipeline ──────────────────────────────────────────────────────
 const PIPE_NODES = [
@@ -18,8 +18,6 @@ const PIPE_EDGES = [
   ["scan","filt"], ["scan","eval"], ["filt","grade"], ["eval","grade"],
   ["grade","cv"], ["grade","apply"], ["cv","track"], ["apply","track"],
 ] as const;
-
-const PIPE_CYCLE = ["scan","filt","eval","grade","cv","apply","track"];
 
 function getNode(id: string) {
   return PIPE_NODES.find(n => n.id === id)!;
@@ -64,36 +62,54 @@ const URBAN_DOTS = Array.from({ length: URB_ROWS * URB_COLS }, (_, i) => {
 // ─── CSS animations (injected once) ───────────────────────────────────────
 const KEYFRAMES = `
   @keyframes gi-dash { from { stroke-dashoffset: 20 } to { stroke-dashoffset: 0 } }
-  @keyframes gi-bob  { 0%,100% { transform: translateY(0)   opacity: 0.45 }
-                       50%     { transform: translateY(-5px) opacity: 0.85 } }
-  @keyframes gi-pulse { 0%,100% { opacity: 0.13 } 50% { opacity: 0.48 } }
+  @keyframes gi-bob  { 0%,100% { transform: translateY(0); opacity: 0.5 }
+                       50%     { transform: translateY(-4px); opacity: 0.88 } }
+  @keyframes gi-pulse { 0%,100% { opacity: 0.28; transform: scale(1) } 50% { opacity: 0.82; transform: scale(1.08) } }
+  @keyframes gi-node  { 0%,100% { opacity: 0.72 } 50% { opacity: 1 } }
   @keyframes gi-scan  { 0% { transform: translateY(-4px) opacity: 0 }
                         5% { opacity: 0.06 }
                         95% { opacity: 0.06 }
                         100% { transform: translateY(284px) opacity: 0 } }
+  @keyframes gi-orbit { 0%,100% { transform: translate(0px, 0px) } 50% { transform: translate(1.5px, -1.5px) } }
 `;
 
-export default function GrandInstallation() {
-  const [pipeActive, setPipeActive] = useState(0);
+interface GrandInstallationProps {
+  className?: string;
+  focusZone?: "automation" | "language" | "civic" | "geography" | null;
+}
 
-  useEffect(() => {
-    const t = setInterval(
-      () => setPipeActive(i => (i + 1) % PIPE_CYCLE.length),
-      900
-    );
-    return () => clearInterval(t);
-  }, []);
+const ZONE_OPACITY: Record<NonNullable<GrandInstallationProps["focusZone"]>, number> = {
+  automation: 1,
+  language: 0.46,
+  civic: 0.44,
+  geography: 0.42,
+};
 
-  const activeNode = PIPE_CYCLE[pipeActive];
+function getZoneOpacity(
+  focusZone: GrandInstallationProps["focusZone"],
+  zone: NonNullable<GrandInstallationProps["focusZone"]>
+) {
+  if (!focusZone) return 1;
+  return focusZone === zone ? 1 : ZONE_OPACITY[zone];
+}
+
+export default function GrandInstallation({
+  className,
+  focusZone = null,
+}: GrandInstallationProps) {
+  const automationOpacity = getZoneOpacity(focusZone, "automation");
+  const languageOpacity = getZoneOpacity(focusZone, "language");
+  const civicOpacity = getZoneOpacity(focusZone, "civic");
+  const geographyOpacity = getZoneOpacity(focusZone, "geography");
 
   return (
-    <div className="relative w-full" style={{ maxWidth: 780 }}>
+    <div className={clsx("relative w-full", className)} style={{ maxWidth: 780 }}>
       {/* Left + right vignette to blend into bg */}
       <div
         className="absolute inset-0 pointer-events-none z-10"
         style={{
           background:
-            "linear-gradient(to right, #080808 0%, transparent 6%, transparent 94%, #080808 100%)",
+            "linear-gradient(to right, #080808 0%, transparent 7%, transparent 93%, #080808 100%)",
         }}
       />
 
@@ -110,43 +126,49 @@ export default function GrandInstallation() {
         {/* Scan line — barely visible, gives "data being read" feeling */}
         <rect
           x={0} y={0} width={760} height={1.5}
-          fill="#f0ebe0"
+          fill="#c49a52"
           style={{ animation: "gi-scan 9s linear 1.5s infinite" }}
         />
 
         {/* ═══ ZONE 1: Pipeline (x 0–260) ════════════════════════════════ */}
-        <g>
+        <g opacity={automationOpacity}>
+          <rect x={12} y={44} width={236} height={148} rx={18} fill="rgba(196,154,82,0.035)" />
           {/* Edges */}
-          {PIPE_EDGES.map(([from, to]) => {
+          {PIPE_EDGES.map(([from, to], edgeIndex) => {
             const f = getNode(from);
             const t2 = getNode(to);
-            const isActive = from === activeNode || to === activeNode;
             return (
               <line
                 key={`${from}-${to}`}
                 x1={f.nx + NW} y1={f.ny + NH / 2}
                 x2={t2.nx}     y2={t2.ny + NH / 2}
                 style={{
-                  stroke: isActive ? "#c49a52" : "#2a2010",
-                  strokeWidth: 1,
+                  stroke: "#c49a52",
+                  strokeOpacity: 0.55,
+                  strokeWidth: 1.25,
                   fill: "none",
                   strokeDasharray: "4 3",
-                  animation: `gi-dash ${isActive ? "0.32s" : "0.7s"} linear infinite`,
+                  animation: `gi-dash ${0.42 + edgeIndex * 0.05}s linear infinite`,
                 }}
               />
             );
           })}
 
           {/* Nodes */}
-          {PIPE_NODES.map(node => {
-            const isActive = node.id === activeNode;
+          {PIPE_NODES.map((node, nodeIndex) => {
             return (
-              <g key={node.id}>
+              <g
+                key={node.id}
+                style={{
+                  animation: `gi-node ${1.8 + nodeIndex * 0.12}s ease-in-out infinite`,
+                  transformOrigin: `${node.nx + NW / 2}px ${node.ny + NH / 2}px`,
+                }}
+              >
                 <rect
                   x={node.nx} y={node.ny} width={NW} height={NH} rx={3}
                   style={{
-                    fill: isActive ? "#130b00" : "#0d0d0d",
-                    stroke: isActive ? "#c49a52" : "#222",
+                    fill: "rgba(20, 15, 8, 0.92)",
+                    stroke: "#c49a52",
                     strokeWidth: 1,
                   }}
                 />
@@ -155,7 +177,7 @@ export default function GrandInstallation() {
                   style={{
                     fontFamily: "'Geist Mono', monospace",
                     fontSize: "7px",
-                    fill: isActive ? "#c49a52" : "#4a4030",
+                    fill: "#d4b887",
                     textAnchor: "middle",
                     dominantBaseline: "middle",
                     letterSpacing: "0.07em",
@@ -172,8 +194,8 @@ export default function GrandInstallation() {
             x={132} y={272}
             style={{
               fontFamily: "'Geist Mono', monospace",
-              fontSize: "7px",
-              fill: "#1e1e1e",
+              fontSize: "7.2px",
+              fill: "#5f503a",
               textAnchor: "middle",
               letterSpacing: "0.22em",
             }}
@@ -186,15 +208,16 @@ export default function GrandInstallation() {
         <line x1={265} y1={16} x2={265} y2={262} stroke="#151515" strokeWidth="1" strokeDasharray="3 5" />
 
         {/* ═══ ZONE 2: Text field (x 273–462) ════════════════════════════ */}
-        <g>
+        <g opacity={languageOpacity}>
+          <rect x={284} y={42} width={160} height={188} rx={18} fill="rgba(196,154,82,0.03)" />
           {TEXT_WORDS.map(word => (
             <text
               key={word.text}
               x={word.tx} y={word.ty}
               style={{
                 fontFamily: "'Geist Mono', monospace",
-                fontSize: "8px",
-                fill: "#2e2820",
+                fontSize: "8.4px",
+                fill: "#b99766",
                 letterSpacing: "0.1em",
                 animation: `gi-bob ${word.dur} ease-in-out ${word.del} infinite`,
               }}
@@ -208,8 +231,8 @@ export default function GrandInstallation() {
             x={370} y={272}
             style={{
               fontFamily: "'Geist Mono', monospace",
-              fontSize: "7px",
-              fill: "#1e1e1e",
+              fontSize: "7.2px",
+              fill: "#5f503a",
               textAnchor: "middle",
               letterSpacing: "0.22em",
             }}
@@ -222,13 +245,14 @@ export default function GrandInstallation() {
         <line x1={468} y1={16} x2={468} y2={262} stroke="#151515" strokeWidth="1" strokeDasharray="3 5" />
 
         {/* ═══ ZONE 3: Policy grid (x 476–608) ═══════════════════════════ */}
-        <g>
+        <g opacity={civicOpacity}>
+          <rect x={484} y={78} width={116} height={100} rx={18} fill="rgba(196,154,82,0.028)" />
           {POLICY_DOTS.map((dot, i) => (
             <circle
               key={i}
               cx={dot.x} cy={dot.y} r={2.5}
               style={{
-                fill: "#3a3020",
+                fill: "#c49a52",
                 animation: `gi-pulse 2.6s ease-in-out ${dot.delay} infinite`,
               }}
             />
@@ -239,8 +263,8 @@ export default function GrandInstallation() {
             x={544} y={272}
             style={{
               fontFamily: "'Geist Mono', monospace",
-              fontSize: "7px",
-              fill: "#1e1e1e",
+              fontSize: "7.2px",
+              fill: "#5f503a",
               textAnchor: "middle",
               letterSpacing: "0.22em",
             }}
@@ -253,14 +277,15 @@ export default function GrandInstallation() {
         <line x1={618} y1={16} x2={618} y2={262} stroke="#151515" strokeWidth="1" strokeDasharray="3 5" />
 
         {/* ═══ ZONE 4: Urban field (x 626–758) ═══════════════════════════ */}
-        <g>
+        <g opacity={geographyOpacity}>
+          <rect x={632} y={68} width={116} height={138} rx={18} fill="rgba(196,154,82,0.024)" />
           {URBAN_DOTS.map((dot, i) => (
             <circle
               key={i}
               cx={dot.x} cy={dot.y} r={2}
               style={{
-                fill: "#2a2820",
-                animation: `gi-pulse 3.4s ease-in-out ${dot.delay} infinite`,
+                fill: "#c49a52",
+                animation: `gi-pulse 3.4s ease-in-out ${dot.delay} infinite, gi-orbit 6.5s ease-in-out ${dot.delay} infinite`,
               }}
             />
           ))}
@@ -270,8 +295,8 @@ export default function GrandInstallation() {
             x={696} y={272}
             style={{
               fontFamily: "'Geist Mono', monospace",
-              fontSize: "7px",
-              fill: "#1e1e1e",
+              fontSize: "7.2px",
+              fill: "#5f503a",
               textAnchor: "middle",
               letterSpacing: "0.22em",
             }}
