@@ -2,7 +2,7 @@
 
 import { motion } from "framer-motion";
 import { usePersona } from "@/app/lib/hooks";
-import CollectionInstallation from "../CollectionInstallation";
+import GrandInstallation from "../GrandInstallation";
 
 const PERSONA_LINES: Record<string, string> = {
   recruiter: "Renzo Rico · Data Scientist · London · Available",
@@ -124,7 +124,36 @@ export default function EntranceHall() {
             transition={{ duration: 0.9, delay: 0.65 }}
             className="flex-1 mt-16 lg:mt-0 flex items-center justify-center"
           >
-            <CollectionInstallation />
+            <div className="w-full max-w-[840px]">
+              <div className="mb-2.5 flex items-center justify-between">
+                <span className="font-['Geist_Mono',monospace] text-[9px] tracking-[0.3em] uppercase text-[#3a3020]">
+                  GRAND EXHIBITION OVERVIEW
+                </span>
+                <span className="font-['Geist_Mono',monospace] text-[8px] tracking-[0.22em] uppercase text-[#27211a]">
+                  4 ZONES · 1 COLLECTION
+                </span>
+              </div>
+              <div
+                className="overflow-hidden rounded-lg bg-[#090909]"
+                style={{ border: "1px solid #1e1e1e" }}
+              >
+                <div className="px-4 py-3" style={{ borderBottom: "1px solid #141414" }}>
+                  <p className="font-['Geist_Mono',monospace] text-[8px] tracking-[0.18em] uppercase text-[#2f261b]">
+                    Entrance installation
+                  </p>
+                </div>
+                <div className="px-4 py-5 md:px-5">
+                  <GrandInstallation />
+                </div>
+              </div>
+              <div className="mt-2.5 flex items-center gap-2">
+                <div className="h-px flex-1 bg-[#141414]" />
+                <span className="font-['Geist_Mono',monospace] text-[8px] tracking-[0.25em] uppercase text-[#1e1e1e]">
+                  PERMANENT COLLECTION
+                </span>
+                <div className="h-px flex-1 bg-[#141414]" />
+              </div>
+            </div>
           </motion.div>
         </div>
       </div>
