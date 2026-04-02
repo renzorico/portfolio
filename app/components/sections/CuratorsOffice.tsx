@@ -1,5 +1,6 @@
 "use client";
 
+import { useEffect } from "react";
 import Link from "next/link";
 import { motion } from "framer-motion";
 import { useInView } from "@/app/lib/hooks";
@@ -11,16 +12,48 @@ const LINKS = [
   { label: "Email",    href: "mailto:renzo.rico@proton.me",         external: false },
 ];
 
-export default function CuratorsOffice() {
+interface CuratorsOfficeProps {
+  isActive?: boolean;
+  onActive?: () => void;
+}
+
+export default function CuratorsOffice({
+  isActive = false,
+  onActive,
+}: CuratorsOfficeProps) {
   const { ref, inView } = useInView({ threshold: 0.08 });
+
+  useEffect(() => {
+    if (inView) onActive?.();
+  }, [inView, onActive]);
 
   return (
     <section
       id="curators-office"
       ref={ref}
-      className="py-24 px-6 md:px-10 bg-[#080808]"
+      className="relative overflow-hidden py-24 px-6 md:px-10 bg-[#080808]"
       style={{ borderTop: "1px solid #0e0e0e" }}
     >
+      <div
+        aria-hidden="true"
+        className="absolute inset-0"
+        style={{
+          background:
+            "linear-gradient(180deg, rgba(196,154,82,0.03), transparent 28%, transparent 72%, rgba(240,235,224,0.02)), radial-gradient(circle at 84% 18%, rgba(196,154,82,0.05), transparent 0 20%)",
+          opacity: isActive ? 1 : 0.76,
+          transition: "opacity 220ms ease",
+        }}
+      />
+      <div
+        aria-hidden="true"
+        className="absolute inset-x-[12%] bottom-0 h-[28%] opacity-[0.06]"
+        style={{
+          backgroundImage:
+            "linear-gradient(90deg, rgba(240,235,224,0.03) 1px, transparent 1px), linear-gradient(rgba(240,235,224,0.028) 1px, transparent 1px)",
+          backgroundSize: "44px 22px",
+          clipPath: "polygon(12% 0%, 88% 0%, 100% 100%, 0% 100%)",
+        }}
+      />
       <div className="max-w-7xl mx-auto">
 
         {/* Section plaque */}

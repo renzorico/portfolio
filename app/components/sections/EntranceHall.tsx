@@ -1,5 +1,6 @@
 "use client";
 
+import { useEffect } from "react";
 import { motion } from "framer-motion";
 import { usePersona } from "@/app/lib/hooks";
 import GrandInstallation from "../GrandInstallation";
@@ -9,8 +10,28 @@ const PERSONA_LINES: Record<string, string> = {
   engineer:  "Python · NLP · Agentic systems · Open data",
 };
 
-export default function EntranceHall() {
+interface EntranceHallProps {
+  isActive?: boolean;
+  onActive?: () => void;
+}
+
+export default function EntranceHall({ isActive = false, onActive }: EntranceHallProps) {
   const { persona } = usePersona();
+
+  useEffect(() => {
+    const element = document.getElementById("entrance");
+    if (!element) return;
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) onActive?.();
+      },
+      { threshold: 0.45 }
+    );
+
+    observer.observe(element);
+    return () => observer.disconnect();
+  }, [onActive]);
 
   return (
     <section
@@ -25,6 +46,36 @@ export default function EntranceHall() {
             "linear-gradient(#f0ebe0 1px, transparent 1px), linear-gradient(90deg, #f0ebe0 1px, transparent 1px)",
           backgroundSize: "60px 60px",
         }}
+      />
+
+      <div
+        aria-hidden="true"
+        className="absolute inset-x-[8%] bottom-0 h-[28%]"
+        style={{
+          background:
+            "linear-gradient(180deg, transparent 0%, rgba(12,12,12,0.1) 18%, rgba(196,154,82,0.08) 100%)",
+          clipPath: "polygon(18% 0%, 82% 0%, 100% 100%, 0% 100%)",
+          opacity: isActive ? 1 : 0.72,
+          transition: "opacity 220ms ease",
+        }}
+      />
+      <div
+        aria-hidden="true"
+        className="absolute inset-x-[12%] bottom-0 h-[30%] opacity-[0.08]"
+        style={{
+          backgroundImage:
+            "linear-gradient(90deg, rgba(240,235,224,0.035) 1px, transparent 1px), linear-gradient(rgba(240,235,224,0.035) 1px, transparent 1px)",
+          backgroundSize: "40px 22px",
+          clipPath: "polygon(14% 0%, 86% 0%, 100% 100%, 0% 100%)",
+        }}
+      />
+      <div
+        aria-hidden="true"
+        className="absolute left-[8%] top-[14%] h-[62%] w-px bg-gradient-to-b from-transparent via-[#2e271d] to-transparent"
+      />
+      <div
+        aria-hidden="true"
+        className="absolute right-[8%] top-[14%] h-[62%] w-px bg-gradient-to-b from-transparent via-[#2e271d] to-transparent"
       />
 
       {/* Institution mark */}
@@ -115,6 +166,15 @@ export default function EntranceHall() {
                 Enter collection ↓
               </a>
             </motion.div>
+
+            <div className="mt-10 max-w-sm rounded-lg border border-[#171512] bg-[#090909]/88 px-4 py-4">
+              <p className="font-['Geist_Mono',monospace] text-[8px] tracking-[0.25em] uppercase text-[#3a3020]">
+                Arrival threshold
+              </p>
+              <p className="mt-2 font-['Geist_Sans',sans-serif] text-xs leading-relaxed text-[#655b4d]">
+                Start in the hall, orient on the map, then move through each wing as if the collection has real circulation.
+              </p>
+            </div>
           </div>
 
           {/* Right: Collection vitrine */}

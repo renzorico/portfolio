@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { motion } from "framer-motion";
 import { useInView } from "@/app/lib/hooks";
 import { projects } from "@/app/data/portfolio-projects";
@@ -33,9 +33,15 @@ const PLOT_H = H - PT - PB;
 
 interface FloorPlanProps {
   activeRoomId: string | null;
+  isActive?: boolean;
+  onActive?: () => void;
 }
 
-export default function FloorPlan({ activeRoomId }: FloorPlanProps) {
+export default function FloorPlan({
+  activeRoomId,
+  isActive = false,
+  onActive,
+}: FloorPlanProps) {
   const { ref, inView } = useInView({ threshold: 0.1 });
   const [hovered, setHovered] = useState<string | null>(null);
 
@@ -51,12 +57,36 @@ export default function FloorPlan({ activeRoomId }: FloorPlanProps) {
     ? projects.find((p) => p.id === focusedProjectId) ?? null
     : null;
 
+  useEffect(() => {
+    if (inView) onActive?.();
+  }, [inView, onActive]);
+
   return (
     <section
       id="floor-plan"
-      className="bg-[#080808] py-24 px-6 md:px-10"
+      className="relative overflow-hidden bg-[#080808] py-24 px-6 md:px-10"
       style={{ borderTop: "1px solid #0e0e0e" }}
     >
+      <div
+        aria-hidden="true"
+        className="absolute inset-0"
+        style={{
+          background:
+            "linear-gradient(180deg, rgba(240,235,224,0.02), transparent 22%, transparent 78%, rgba(196,154,82,0.025)), radial-gradient(circle at 50% 16%, rgba(196,154,82,0.06), transparent 0 22%)",
+          opacity: isActive ? 1 : 0.78,
+          transition: "opacity 220ms ease",
+        }}
+      />
+      <div
+        aria-hidden="true"
+        className="absolute inset-x-[8%] bottom-0 h-[32%] opacity-[0.08]"
+        style={{
+          backgroundImage:
+            "linear-gradient(90deg, rgba(240,235,224,0.03) 1px, transparent 1px), linear-gradient(rgba(240,235,224,0.03) 1px, transparent 1px)",
+          backgroundSize: "48px 22px",
+          clipPath: "polygon(10% 0%, 90% 0%, 100% 100%, 0% 100%)",
+        }}
+      />
       <div className="max-w-7xl mx-auto">
 
         {/* Section label */}

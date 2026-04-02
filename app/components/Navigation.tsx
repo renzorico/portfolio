@@ -5,7 +5,7 @@ import PersonaToggle from "./PersonaToggle";
 import { useTour } from "@/app/lib/tour-context";
 
 export default function Navigation() {
-  const { tourActive, startTour, stopTour } = useTour();
+  const { tourActive, walkMode, startTour, stopTour, toggleWalkMode } = useTour();
 
   return (
     <nav
@@ -39,6 +39,18 @@ export default function Navigation() {
           }`}
         >
           {tourActive ? "▸ Tour" : "2-min tour"}
+        </button>
+
+        <button
+          onClick={toggleWalkMode}
+          aria-pressed={walkMode}
+          className={`hidden md:block font-['Geist_Mono',monospace] text-[10px] tracking-[0.18em] uppercase transition-colors duration-200 ${
+            walkMode
+              ? "text-[#c49a52] hover:text-[#f0ebe0]"
+              : "text-[#2a2a2a] hover:text-[#4a4030]"
+          }`}
+        >
+          {walkMode ? "Walk mode on" : "Walk the museum"}
         </button>
 
         <PersonaToggle />
