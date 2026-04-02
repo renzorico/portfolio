@@ -52,7 +52,64 @@ export default function MasterpieceRoom({
           backgroundSize: "22px 22px",
         }}
       />
+      <div
+        aria-hidden="true"
+        className="absolute inset-x-[9%] bottom-0 h-[28%] opacity-[0.1]"
+        style={{
+          backgroundImage:
+            "linear-gradient(90deg, rgba(240,235,224,0.04) 1px, transparent 1px), linear-gradient(rgba(240,235,224,0.03) 1px, transparent 1px)",
+          backgroundSize: "42px 22px",
+          clipPath: "polygon(8% 0%, 92% 0%, 100% 100%, 0% 100%)",
+        }}
+      />
+      <div
+        aria-hidden="true"
+        className="absolute left-[9%] top-[9%] h-[68%] w-px bg-gradient-to-b from-transparent via-[#3a2d17] to-transparent"
+      />
+      <div
+        aria-hidden="true"
+        className="absolute right-[9%] top-[9%] h-[68%] w-px bg-gradient-to-b from-transparent via-[#3a2d17] to-transparent"
+      />
       <div className="relative z-10 mx-auto max-w-7xl">
+        <div className="relative mb-10 overflow-hidden rounded-[30px] border border-[#1b150f] bg-[#090909]/82 px-5 py-5 md:px-7">
+          <div
+            aria-hidden="true"
+            className="absolute inset-x-[12%] top-0 h-full opacity-[0.08]"
+            style={{
+              background:
+                "linear-gradient(180deg, rgba(240,235,224,0.06), transparent 18%, transparent 82%, rgba(240,235,224,0.04))",
+              clipPath: "polygon(10% 0%, 90% 0%, 100% 100%, 0% 100%)",
+            }}
+          />
+          <div className="relative grid gap-4 md:grid-cols-[minmax(0,1fr)_240px] md:items-end">
+            <div>
+              <p className="font-['Geist_Mono',monospace] text-[8px] uppercase tracking-[0.34em] text-[#c49a52]/55">
+                Masterpiece threshold
+              </p>
+              <p className="mt-2 font-['Geist_Sans',sans-serif] text-sm leading-relaxed text-[#736858]">
+                This room opens wider than the others, but it still passes through a defined threshold before the central piece is revealed.
+              </p>
+            </div>
+            <div className="grid grid-cols-2 gap-4 text-right">
+              <div>
+                <p className="font-['Geist_Mono',monospace] text-[8px] uppercase tracking-[0.18em] text-[#3a3020]">
+                  Room
+                </p>
+                <p className="mt-1 font-['Geist_Mono',monospace] text-[10px] uppercase tracking-[0.14em] text-[#8b7b64]">
+                  Large gallery
+                </p>
+              </div>
+              <div>
+                <p className="font-['Geist_Mono',monospace] text-[8px] uppercase tracking-[0.18em] text-[#3a3020]">
+                  Pace
+                </p>
+                <p className="mt-1 font-['Geist_Mono',monospace] text-[10px] uppercase tracking-[0.14em] text-[#8b7b64]">
+                  Slow read
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
         <motion.div
           initial={{ opacity: 0, x: -6 }}
           animate={inView ? { opacity: 1, x: 0 } : {}}
@@ -80,6 +137,15 @@ export default function MasterpieceRoom({
             transition={{ duration: 0.65, delay: 0.1 }}
           >
             <div className="mb-6 max-w-3xl">
+              <div className="mb-6 inline-flex items-center gap-3 rounded-full border border-[#1d1711] bg-[#090909]/92 px-3 py-2">
+                <span className="font-['Geist_Mono',monospace] text-[8px] uppercase tracking-[0.22em] text-[#4a3a22]">
+                  Primary hall
+                </span>
+                <span className="h-1 w-1 rounded-full bg-[#4a3a22]" />
+                <span className="font-['Geist_Mono',monospace] text-[8px] uppercase tracking-[0.18em] text-[#7d6d59]">
+                  {project.detail.year}
+                </span>
+              </div>
               <h2 className="mb-4 font-['Geist_Sans',sans-serif] text-4xl font-semibold leading-[1.02] tracking-[-0.04em] text-[#f0ebe0] md:text-5xl">
                 {project.title}
               </h2>

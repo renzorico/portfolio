@@ -122,7 +122,64 @@ export default function ExhibitRoom({ project, index, isActive = false, onActive
           backgroundSize: project.id === "london-bible" ? "34px 34px" : "18px 18px",
         }}
       />
-      <div className="max-w-7xl mx-auto">
+      <div
+        aria-hidden="true"
+        className="absolute inset-x-[10%] bottom-0 h-[26%] opacity-[0.1]"
+        style={{
+          backgroundImage:
+            "linear-gradient(90deg, rgba(240,235,224,0.035) 1px, transparent 1px), linear-gradient(rgba(240,235,224,0.03) 1px, transparent 1px)",
+          backgroundSize: "40px 22px",
+          clipPath: "polygon(8% 0%, 92% 0%, 100% 100%, 0% 100%)",
+        }}
+      />
+      <div
+        aria-hidden="true"
+        className="absolute left-[9%] top-[10%] h-[66%] w-px bg-gradient-to-b from-transparent via-[#2c251b] to-transparent"
+      />
+      <div
+        aria-hidden="true"
+        className="absolute right-[9%] top-[10%] h-[66%] w-px bg-gradient-to-b from-transparent via-[#2c251b] to-transparent"
+      />
+      <div className="relative max-w-7xl mx-auto">
+        <div className="relative z-10 mb-12 overflow-hidden rounded-[28px] border border-[#151312] bg-[#080808]/86 px-5 py-5 md:px-7">
+          <div
+            aria-hidden="true"
+            className="absolute inset-x-[10%] top-0 h-full opacity-[0.08]"
+            style={{
+              background:
+                "linear-gradient(180deg, rgba(240,235,224,0.06), transparent 18%, transparent 82%, rgba(240,235,224,0.04))",
+              clipPath: "polygon(12% 0%, 88% 0%, 100% 100%, 0% 100%)",
+            }}
+          />
+          <div className="relative flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
+            <div>
+              <p className="font-['Geist_Mono',monospace] text-[8px] uppercase tracking-[0.34em] text-[#c49a52]/55">
+                Threshold marker
+              </p>
+              <p className="mt-2 font-['Geist_Sans',sans-serif] text-sm leading-relaxed text-[#736858]">
+                A contained reveal before the room opens fully. The goal is to make entry feel intentional, not instantaneous.
+              </p>
+            </div>
+            <div className="grid grid-cols-2 gap-4 text-right md:min-w-[240px]">
+              <div>
+                <p className="font-['Geist_Mono',monospace] text-[8px] uppercase tracking-[0.18em] text-[#3a3020]">
+                  Wing
+                </p>
+                <p className="mt-1 font-['Geist_Mono',monospace] text-[10px] uppercase tracking-[0.14em] text-[#8b7b64]">
+                  {wing}
+                </p>
+              </div>
+              <div>
+                <p className="font-['Geist_Mono',monospace] text-[8px] uppercase tracking-[0.18em] text-[#3a3020]">
+                  Room tone
+                </p>
+                <p className="mt-1 font-['Geist_Mono',monospace] text-[10px] uppercase tracking-[0.14em] text-[#8b7b64]">
+                  {project.id.replaceAll("-", " ")}
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
 
         {/* Room plaque */}
         <motion.div
@@ -153,6 +210,15 @@ export default function ExhibitRoom({ project, index, isActive = false, onActive
             transition={{ duration: 0.65, delay: 0.1 }}
             className="flex-1 max-w-xl"
           >
+            <div className="mb-6 inline-flex items-center gap-3 rounded-full border border-[#1a1816] bg-[#090909]/92 px-3 py-2">
+              <span className="font-['Geist_Mono',monospace] text-[8px] uppercase tracking-[0.22em] text-[#3f3426]">
+                Entry plaque
+              </span>
+              <span className="h-1 w-1 rounded-full bg-[#3f3426]" />
+              <span className="font-['Geist_Mono',monospace] text-[8px] uppercase tracking-[0.18em] text-[#786b5a]">
+                {project.detail.year}
+              </span>
+            </div>
             <h2 className="font-['Geist_Sans',sans-serif] text-3xl md:text-4xl font-semibold text-[#f0ebe0] tracking-[-0.03em] leading-[1.08] mb-4">
               {project.title}
             </h2>
@@ -275,7 +341,7 @@ export default function ExhibitRoom({ project, index, isActive = false, onActive
           >
             <div
               className={clsx(
-                "rounded-lg overflow-hidden transition-colors duration-200",
+                "relative rounded-lg overflow-hidden transition-colors duration-200",
                 atmosphere?.plaque
               )}
               style={{
@@ -283,6 +349,14 @@ export default function ExhibitRoom({ project, index, isActive = false, onActive
                 transition: "border-color 0.2s",
               }}
             >
+              <div
+                aria-hidden="true"
+                className="absolute inset-0 opacity-[0.08]"
+                style={{
+                  background:
+                    "linear-gradient(180deg, rgba(240,235,224,0.08), transparent 14%, transparent 86%, rgba(240,235,224,0.05)), linear-gradient(90deg, rgba(240,235,224,0.05) 0, transparent 8%, transparent 92%, rgba(240,235,224,0.05) 100%)",
+                }}
+              />
               {/* Teaser visualization */}
               <div className="h-56 md:h-64 flex items-center justify-center p-6 relative">
                 <div className="w-full h-full">
