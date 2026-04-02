@@ -1,0 +1,12 @@
+{
+  "name": "Renzo Rico",
+  "title": "Data Scientist",
+  "tagline": "I build tools and analyses at the intersection of data, language, and systems.",
+  "location": "London, UK",
+  "links": {
+    "github": "https://github.com/renzorico",
+    "linkedin": "https://linkedin.com/in/renzorico",
+    "email": "renzo@example.com"
+  },
+  "bio": "Data scientist focused on NLP, agent systems, and civic technology. I work across the full stack — from data pipelines to shipped interfaces. Previously worked on [PREVIOUS ROLE/ORG — fill in]."
+}
