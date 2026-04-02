@@ -1,3 +1,6 @@
+"use client";
+
+import { useState } from "react";
 import { PersonaProvider } from "@/app/components/PersonaProvider";
 import { TourProvider } from "@/app/lib/tour-context";
 import Navigation from "@/app/components/Navigation";
@@ -8,14 +11,16 @@ import CuratorsOffice from "@/app/components/sections/CuratorsOffice";
 import GuidedTour from "@/app/components/GuidedTour";
 
 export default function HomePage() {
+  const [activeRoomId, setActiveRoomId] = useState<string | null>(null);
+
   return (
     <PersonaProvider>
       <TourProvider>
         <main className="min-h-screen bg-[#080808]">
           <Navigation />
           <EntranceHall />
-          <FloorPlan />
-          <ExhibitRooms />
+          <FloorPlan activeRoomId={activeRoomId} />
+          <ExhibitRooms activeRoomId={activeRoomId} onActiveRoomChange={setActiveRoomId} />
           <CuratorsOffice />
           <GuidedTour />
         </main>

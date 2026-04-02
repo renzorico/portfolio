@@ -31,7 +31,11 @@ const PB = 44; // bottom padding (for x-axis label)
 const PLOT_W = W - PL - PR;
 const PLOT_H = H - PT - PB;
 
-export default function FloorPlan() {
+interface FloorPlanProps {
+  activeRoomId: string | null;
+}
+
+export default function FloorPlan({ activeRoomId }: FloorPlanProps) {
   const { ref, inView } = useInView({ threshold: 0.1 });
   const [hovered, setHovered] = useState<string | null>(null);
 
@@ -42,7 +46,10 @@ export default function FloorPlan() {
     if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
   }
 
-  const hoveredProject = hovered ? projects.find((p) => p.id === hovered) : null;
+  const focusedProjectId = hovered ?? activeRoomId;
+  const focusedProject = focusedProjectId
+    ? projects.find((p) => p.id === focusedProjectId) ?? null
+    : null;
 
   return (
     <section
@@ -158,6 +165,7 @@ export default function FloorPlan() {
                 const cx = PL + pos[0] * PLOT_W;
                 const cy = PT + pos[1] * PLOT_H;
                 const isHovered = hovered === project.id;
+                const isActive = focusedProjectId === project.id;
 
                 // Label placement: avoid edges
                 const labelX = cx + (pos[0] > 0.65 ? -12 : 14);
@@ -182,16 +190,16 @@ export default function FloorPlan() {
                       fill="none"
                       stroke="#c49a52"
                       strokeWidth="1"
-                      opacity={isHovered ? 0.25 : 0}
+                      opacity={isHovered || isActive ? 0.25 : 0}
                       style={{ transition: "opacity 0.2s" }}
                     />
                     {/* Dot */}
                     <circle
                       cx={cx}
                       cy={cy}
-                      r={isHovered ? 7 : 4.5}
-                      fill={isHovered ? "#c49a52" : "#2a2010"}
-                      stroke={isHovered ? "#c49a52" : "#3a3020"}
+                      r={isHovered ? 7 : isActive ? 6 : 4.5}
+                      fill={isHovered || isActive ? "#c49a52" : "#2a2010"}
+                      stroke={isHovered || isActive ? "#c49a52" : "#3a3020"}
                       strokeWidth="1"
                       style={{ transition: "all 0.18s ease" }}
                     />
@@ -203,7 +211,7 @@ export default function FloorPlan() {
                       style={{
                         fontFamily: "'Geist Mono', monospace",
                         fontSize: "7.5px",
-                        fill: isHovered ? "#c49a52" : "#2a2a2a",
+                        fill: isHovered || isActive ? "#c49a52" : "#2a2a2a",
                         letterSpacing: "0.18em",
                         transition: "fill 0.18s",
                       }}
@@ -218,7 +226,7 @@ export default function FloorPlan() {
                       style={{
                         fontFamily: "'Geist Mono', monospace",
                         fontSize: "9px",
-                        fill: isHovered ? "#e0dbd0" : "#3a3020",
+                        fill: isHovered || isActive ? "#e0dbd0" : "#3a3020",
                         letterSpacing: "0.06em",
                         transition: "fill 0.18s",
                       }}
@@ -238,25 +246,25 @@ export default function FloorPlan() {
             transition={{ duration: 0.7, delay: 0.3 }}
             className="flex-shrink-0 w-full lg:w-60"
           >
-            {hoveredProject ? (
+            {focusedProject ? (
               <motion.div
-                key={hoveredProject.id}
+                key={focusedProject.id}
                 initial={{ opacity: 0, y: 4 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.18 }}
                 className="rounded border border-[#1e1e1e] bg-[#0c0c0c] p-5"
               >
                 <p className="font-['Geist_Mono',monospace] text-[8px] tracking-[0.3em] uppercase text-[#c49a52]/60 mb-1">
-                  {WINGS[hoveredProject.id]}
+                  {WINGS[focusedProject.id]}
                 </p>
                 <p className="font-['Geist_Mono',monospace] text-sm text-[#f0ebe0] mb-2 tracking-tight">
-                  {hoveredProject.title}
+                  {focusedProject.title}
                 </p>
                 <p className="font-['Geist_Sans',sans-serif] text-xs text-[#5a5040] leading-relaxed mb-4">
-                  {hoveredProject.tagline}
+                  {focusedProject.tagline}
                 </p>
                 <div className="flex flex-wrap gap-1.5 mb-4">
-                  {hoveredProject.tags.map((tag) => (
+                  {focusedProject.tags.map((tag) => (
                     <span
                       key={tag}
                       className="font-['Geist_Mono',monospace] text-[8px] tracking-wider uppercase px-2 py-0.5 border border-[#1e1e1e] text-[#3a3020] rounded"
@@ -266,7 +274,7 @@ export default function FloorPlan() {
                   ))}
                 </div>
                 <button
-                  onClick={() => scrollToRoom(hoveredProject.id)}
+                  onClick={() => scrollToRoom(focusedProject.id)}
                   className="font-['Geist_Mono',monospace] text-[9px] tracking-[0.2em] uppercase text-[#c49a52] hover:text-[#f0ebe0] transition-colors"
                 >
                   Enter room →

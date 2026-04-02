@@ -1,8 +1,9 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Link from "next/link";
-import { motion } from "framer-motion";
+import { motion, useReducedMotion } from "framer-motion";
+import clsx from "clsx";
 import { usePersona, useInView } from "@/app/lib/hooks";
 import type { Project } from "@/app/data/portfolio-projects";
 import dynamic from "next/dynamic";
@@ -42,25 +43,85 @@ const CURATOR_NOTES: Record<string, string> = {
 interface ExhibitRoomProps {
   project: Project;
   index: number;
+  isActive?: boolean;
+  onActive?: (projectId: string) => void;
 }
 
-export default function ExhibitRoom({ project, index }: ExhibitRoomProps) {
+const ATMOSPHERES: Record<
+  string,
+  { panel: string; overlay: string; plaque: string; note: string }
+> = {
+  "ds-radar": {
+    panel: "from-[#0c0b09] via-[#0a0a09] to-[#080808]",
+    overlay:
+      "linear-gradient(180deg, rgba(196,154,82,0.04), transparent 35%, transparent 65%, rgba(196,154,82,0.03)), linear-gradient(90deg, rgba(240,235,224,0.035) 1px, transparent 1px), linear-gradient(rgba(240,235,224,0.025) 1px, transparent 1px)",
+    plaque: "border-[#201911] bg-[#0a0908]",
+    note: "border-[#c49a52]/20",
+  },
+  "un-speeches": {
+    panel: "from-[#0b0a09] via-[#090909] to-[#070707]",
+    overlay:
+      "radial-gradient(circle at 20% 25%, rgba(196,154,82,0.055), transparent 0 18%), radial-gradient(circle at 72% 62%, rgba(240,235,224,0.04), transparent 0 14%), radial-gradient(circle at 38% 78%, rgba(196,154,82,0.03), transparent 0 12%)",
+    plaque: "border-[#1b1a18] bg-[#090909]",
+    note: "border-[#c49a52]/16",
+  },
+  "no-botes-tu-voto": {
+    panel: "from-[#0c0a09] via-[#090909] to-[#080707]",
+    overlay:
+      "linear-gradient(0deg, rgba(196,154,82,0.035), transparent 40%), linear-gradient(90deg, transparent 0 8px, rgba(240,235,224,0.02) 8px 9px, transparent 9px 17px)",
+    plaque: "border-[#201813] bg-[#090909]",
+    note: "border-[#c49a52]/18",
+  },
+  "london-bible": {
+    panel: "from-[#0b0b0a] via-[#090909] to-[#070808]",
+    overlay:
+      "linear-gradient(90deg, rgba(240,235,224,0.03) 1px, transparent 1px), linear-gradient(rgba(240,235,224,0.018) 1px, transparent 1px), radial-gradient(circle at 80% 20%, rgba(196,154,82,0.04), transparent 0 18%)",
+    plaque: "border-[#16191a] bg-[#090909]",
+    note: "border-[#c49a52]/16",
+  },
+};
+
+export default function ExhibitRoom({ project, index, isActive = false, onActive }: ExhibitRoomProps) {
   const { persona } = usePersona();
   const { ref, inView } = useInView({ threshold: 0.06 });
   const [hovered, setHovered] = useState(false);
+  const [notesOpen, setNotesOpen] = useState(false);
+  const reduceMotion = useReducedMotion();
 
   const reversed = index % 2 === 1;
   const note = persona === "recruiter" ? project.recruiterNote : project.engineerNote;
   const wing = WINGS[project.id] ?? "";
   const curatorNote = CURATOR_NOTES[project.id] ?? "";
+  const atmosphere = ATMOSPHERES[project.id];
+
+  useEffect(() => {
+    if (inView) onActive?.(project.id);
+  }, [inView, onActive, project.id]);
 
   return (
     <section
       id={`room-0${index + 1}`}
       ref={ref}
-      className="py-20 md:py-24 px-6 md:px-10"
+      data-room-id={project.id}
+      className="relative overflow-hidden py-20 md:py-24 px-6 md:px-10"
       style={{ borderTop: "1px solid #0e0e0e" }}
     >
+      <div
+        aria-hidden="true"
+        className={clsx(
+          "absolute inset-0 bg-gradient-to-br opacity-100 transition-opacity duration-500",
+          atmosphere?.panel,
+          isActive ? "opacity-100" : "opacity-80"
+        )}
+      />
+      <div
+        aria-hidden="true"
+        className="absolute inset-0 opacity-[0.08]"
+        style={{
+          backgroundImage: atmosphere?.overlay,
+          backgroundSize: project.id === "london-bible" ? "34px 34px" : "18px 18px",
+        }}
+      />
       <div className="max-w-7xl mx-auto">
 
         {/* Room plaque */}
@@ -68,7 +129,7 @@ export default function ExhibitRoom({ project, index }: ExhibitRoomProps) {
           initial={{ opacity: 0, x: -6 }}
           animate={inView ? { opacity: 1, x: 0 } : {}}
           transition={{ duration: 0.5 }}
-          className="flex items-center gap-3 mb-14"
+          className="relative z-10 flex items-center gap-3 mb-14"
         >
           <span className="font-['Geist_Mono',monospace] text-[9px] tracking-[0.4em] uppercase text-[#c49a52]/50">
             ROOM {project.index}
@@ -83,7 +144,7 @@ export default function ExhibitRoom({ project, index }: ExhibitRoomProps) {
         <div
           className={`flex flex-col lg:items-start lg:gap-16 ${
             reversed ? "lg:flex-row-reverse" : "lg:flex-row"
-          }`}
+          } relative z-10`}
         >
           {/* Content column */}
           <motion.div
@@ -126,13 +187,69 @@ export default function ExhibitRoom({ project, index }: ExhibitRoomProps) {
             </div>
 
             {/* Curator's note */}
-            <div className="border-l-2 border-[#c49a52]/15 pl-4 mb-8">
+            <div className={clsx("border-l-2 pl-4 mb-8", atmosphere?.note)}>
               <p className="font-['Geist_Mono',monospace] text-[8px] tracking-[0.25em] uppercase text-[#c49a52]/40 mb-2">
                 CURATOR&apos;S NOTE
               </p>
               <p className="font-['Geist_Sans',sans-serif] text-xs text-[#4a4030] leading-relaxed italic">
                 {curatorNote}
               </p>
+            </div>
+
+            <div className="mb-8">
+              <button
+                type="button"
+                aria-expanded={notesOpen}
+                aria-controls={`${project.id}-process-notes`}
+                onClick={() => setNotesOpen((open) => !open)}
+                className="inline-flex items-center gap-3 font-['Geist_Mono',monospace] text-[10px] tracking-[0.18em] uppercase text-[#8a7a63] transition-colors hover:text-[#c49a52]"
+              >
+                <span>Process notes</span>
+                <span className="text-[#4a4030]">{notesOpen ? "−" : "+"}</span>
+              </button>
+
+              <motion.div
+                id={`${project.id}-process-notes`}
+                initial={false}
+                animate={
+                  notesOpen
+                    ? { height: "auto", opacity: 1, marginTop: 16 }
+                    : { height: 0, opacity: 0, marginTop: 0 }
+                }
+                transition={
+                  reduceMotion ? { duration: 0 } : { duration: 0.24, ease: "easeOut" }
+                }
+                className="overflow-hidden"
+              >
+                <div className="rounded-md border border-[#171717] bg-[#0a0a0a]/90 p-4">
+                  <dl className="space-y-3">
+                    <div>
+                      <dt className="font-['Geist_Mono',monospace] text-[8px] tracking-[0.22em] uppercase text-[#c49a52]/55 mb-1">
+                        Problem
+                      </dt>
+                      <dd className="font-['Geist_Sans',sans-serif] text-xs leading-relaxed text-[#6f6556]">
+                        {project.detail.problem}
+                      </dd>
+                    </div>
+                    <div>
+                      <dt className="font-['Geist_Mono',monospace] text-[8px] tracking-[0.22em] uppercase text-[#c49a52]/55 mb-1">
+                        Approach
+                      </dt>
+                      <dd className="font-['Geist_Sans',sans-serif] text-xs leading-relaxed text-[#6f6556]">
+                        {project.detail.approach}
+                      </dd>
+                    </div>
+                    <div>
+                      <dt className="font-['Geist_Mono',monospace] text-[8px] tracking-[0.22em] uppercase text-[#c49a52]/55 mb-1">
+                        Result
+                      </dt>
+                      <dd className="font-['Geist_Sans',sans-serif] text-xs leading-relaxed text-[#6f6556]">
+                        {project.detail.result}
+                      </dd>
+                    </div>
+                  </dl>
+                </div>
+              </motion.div>
             </div>
 
             {/* CTA */}
@@ -157,10 +274,12 @@ export default function ExhibitRoom({ project, index }: ExhibitRoomProps) {
             onMouseLeave={() => setHovered(false)}
           >
             <div
-              className="rounded-lg overflow-hidden"
+              className={clsx(
+                "rounded-lg overflow-hidden transition-colors duration-200",
+                atmosphere?.plaque
+              )}
               style={{
                 border: hovered ? "1px solid #2a2a2a" : "1px solid #181818",
-                background: "#090909",
                 transition: "border-color 0.2s",
               }}
             >
