@@ -90,8 +90,8 @@ export default function CuratorsOffice({
             <div className="h-px bg-[#181818] mb-6" />
 
             <p className="font-['Geist_Sans',sans-serif] text-sm text-[#7a7060] leading-relaxed mb-8">
-              My work spans NLP analysis, agent automation, civic technology, and
-              open-data exploration. I&apos;m interested in the gap between raw data and
+              My work spans NLP analysis, agent automation, civic technology, network
+              analytics, and open-data exploration. I&apos;m interested in the gap between raw data and
               useful systems — and in building the tools that close it.
             </p>
 

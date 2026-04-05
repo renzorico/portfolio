@@ -103,7 +103,7 @@ export default function EntranceHall({ isActive = false, onActive }: EntranceHal
               transition={{ duration: 0.6, delay: 0.35 }}
               className="font-['Geist_Mono',monospace] text-[9px] tracking-[0.35em] uppercase text-[#5a5040] mb-8"
             >
-              PERMANENT COLLECTION · 2023–2024
+              PERMANENT COLLECTION · 2023–2025
             </motion.p>
 
             <motion.h1
