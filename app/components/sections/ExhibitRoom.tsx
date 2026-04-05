@@ -29,6 +29,7 @@ const WINGS: Record<string, string> = {
   "un-speeches":      "LANGUAGE WING",
   "no-botes-tu-voto": "CIVIC WING",
   "london-bible":     "GEOGRAPHY WING",
+  "bjj-universe":     "NETWORK LAB",
 };
 
 const CURATOR_NOTES: Record<string, string> = {
@@ -40,6 +41,8 @@ const CURATOR_NOTES: Record<string, string> = {
     "Built in the weeks before the 2023 Spanish election. The question wasn't who to vote for — it was whether voters could see past the noise of party tribalism to the actual policy positions beneath.",
   "london-bible":
     "Fifteen open datasets. Thirty-three boroughs. One interface. The project argues that moving to a city shouldn't require reading a dozen government spreadsheets — it should feel like opening a guidebook.",
+  "bjj-universe":
+    "Competition records become topology. Every match is a directed edge, every athlete a node — and the patterns that emerge reveal dominant hubs, bridge athletes, and isolated clusters that no leaderboard captures.",
 };
 
 const ROOM_COPY: Partial<
@@ -110,6 +113,13 @@ const ATMOSPHERES: Record<
       "linear-gradient(90deg, rgba(240,235,224,0.03) 1px, transparent 1px), linear-gradient(rgba(240,235,224,0.018) 1px, transparent 1px), radial-gradient(circle at 80% 20%, rgba(196,154,82,0.04), transparent 0 18%)",
     plaque: "border-[#16191a] bg-[#090909]",
     note: "border-[#c49a52]/16",
+  },
+  "bjj-universe": {
+    panel: "from-[#0a0b0c] via-[#090909] to-[#070808]",
+    overlay:
+      "radial-gradient(circle at 30% 40%, rgba(196,154,82,0.05), transparent 0 20%), radial-gradient(circle at 70% 60%, rgba(196,154,82,0.04), transparent 0 16%)",
+    plaque: "border-[#181a1b] bg-[#090909]",
+    note: "border-[#c49a52]/18",
   },
 };
 
