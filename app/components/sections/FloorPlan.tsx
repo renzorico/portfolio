@@ -11,6 +11,7 @@ const POSITIONS: Record<string, [number, number]> = {
   "un-speeches": [0.8, 0.72],
   "no-botes-tu-voto": [0.66, 0.46],
   "london-bible": [0.38, 0.78],
+  "bjj-universe": [0.24, 0.55],
 };
 
 const WINGS: Record<string, string> = {
@@ -18,6 +19,7 @@ const WINGS: Record<string, string> = {
   "un-speeches": "LANGUAGE WING",
   "no-botes-tu-voto": "CIVIC GALLERY",
   "london-bible": "CITY ARCHIVE",
+  "bjj-universe": "NETWORK LAB",
 };
 
 const ROUTE_LABELS: Record<string, string> = {
@@ -25,6 +27,7 @@ const ROUTE_LABELS: Record<string, string> = {
   "un-speeches": "Start in Language Wing",
   "no-botes-tu-voto": "Start in Civic Gallery",
   "london-bible": "Start in City Archive",
+  "bjj-universe": "Start in Network Lab",
 };
 
 const PROJECT_META: Record<
@@ -35,6 +38,7 @@ const PROJECT_META: Record<
   "un-speeches": { z: 0.62, labelDx: -18, labelDy: -12, routeHint: "Begin tour" },
   "no-botes-tu-voto": { z: 0.46, labelDx: 20, labelDy: 0, routeHint: "Begin tour" },
   "london-bible": { z: 0.7, labelDx: -8, labelDy: -26, routeHint: "Begin tour" },
+  "bjj-universe": { z: 0.72, labelDx: -16, labelDy: -14, routeHint: "Begin tour" },
 };
 
 const W = 470;
