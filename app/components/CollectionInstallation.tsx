@@ -13,6 +13,7 @@ const EXHIBITS = [
   { id: "un-speeches",      label: "02 · UN SPEECHES",       Comp: TextFlow    },
   { id: "no-botes-tu-voto", label: "03 · NO BOTES TU VOTO",  Comp: PolicyGrid  },
   { id: "london-bible",     label: "04 · THE LONDON BIBLE",  Comp: UrbanDots   },
+  { id: "bjj-universe",     label: "05 · BJJ UNIVERSE",      Comp: SignalFlow  },
 ];
 
 export default function CollectionInstallation() {
@@ -30,7 +31,7 @@ export default function CollectionInstallation() {
       {/* Vitrine header */}
       <div className="flex items-center justify-between mb-2.5">
         <span className="font-['Geist_Mono',monospace] text-[9px] tracking-[0.3em] uppercase text-[#3a3020]">
-          COLLECTION OVERVIEW — 4 EXHIBITS
+          COLLECTION OVERVIEW — 5 EXHIBITS
         </span>
         <div className="flex gap-1.5">
           {EXHIBITS.map((_, i) => (
@@ -53,14 +54,17 @@ export default function CollectionInstallation() {
       >
         {EXHIBITS.map(({ id, label, Comp }, i) => {
           const isActive = i === active;
-          const borderRight = i % 2 === 0 ? "1px solid #1e1e1e" : undefined;
-          const borderBottom = i < 2 ? "1px solid #1e1e1e" : undefined;
+          const isLast = i === EXHIBITS.length - 1;
+          const isOdd = EXHIBITS.length % 2 !== 0;
+          const spansFullRow = isOdd && isLast;
+          const borderRight = !spansFullRow && i % 2 === 0 ? "1px solid #1e1e1e" : undefined;
+          const borderBottom = i < EXHIBITS.length - (spansFullRow ? 1 : 2) ? "1px solid #1e1e1e" : undefined;
 
           return (
             <button
               key={id}
               onClick={() => setActive(i)}
-              className="relative h-28 flex items-center justify-center p-3 text-left transition-colors duration-500"
+              className={`relative flex items-center justify-center p-3 text-left transition-colors duration-500 ${spansFullRow ? "col-span-2 h-16" : "h-28"}`}
               style={{
                 background: isActive ? "#0d0900" : "#080808",
                 borderRight,

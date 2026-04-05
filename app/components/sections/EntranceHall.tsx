@@ -132,7 +132,7 @@ export default function EntranceHall({ isActive = false, onActive }: EntranceHal
               <div className="w-px h-12 bg-[#1e1e1e] mt-0.5 flex-shrink-0" />
               <div>
                 <p className="font-['Geist_Sans',sans-serif] text-sm text-[#8a8070] leading-relaxed">
-                  Four data systems. Each built to solve a real problem.
+                  Five data systems. Each built to solve a real problem.
                   This is the collection.
                 </p>
                 <motion.p
@@ -187,7 +187,7 @@ export default function EntranceHall({ isActive = false, onActive }: EntranceHal
                   GRAND EXHIBITION OVERVIEW
                 </span>
                 <span className="font-['Geist_Mono',monospace] text-[8px] tracking-[0.22em] uppercase text-[#27211a]">
-                  4 ZONES · 1 COLLECTION
+                  5 ZONES · 1 COLLECTION
                 </span>
               </div>
               <div
@@ -225,7 +225,7 @@ export default function EntranceHall({ isActive = false, onActive }: EntranceHal
         <div className="flex items-center gap-4">
           <div className="h-px w-8 bg-[#1a1a1a]" />
           <span className="font-['Geist_Mono',monospace] text-[8px] tracking-[0.25em] uppercase text-[#252525]">
-            GROUND FLOOR · 4 EXHIBITS
+            GROUND FLOOR · 5 EXHIBITS
           </span>
         </div>
         <div className="flex flex-col items-end gap-1.5">
