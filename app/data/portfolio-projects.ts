@@ -125,4 +125,29 @@ export const projects: Project[] = [
         "300+ GitHub stars. Regularly referenced in London relocation forums. Used by a property consultancy to supplement client onboarding. Continues to get PRs from contributors adding new data sources.",
     },
   },
+  {
+    id: "bjj-universe",
+    index: "05",
+    title: "BJJ Universe",
+    tagline: "A graph-first exploration platform for BJJ competition networks.",
+    summary:
+      "Production-grade graph analytics platform built over the ADCC historical dataset. Athletes as nodes, matches as directed winner-to-loser edges. Designed for rivalry exploration, era analysis, and network discovery across the sport.",
+    recruiterNote:
+      "328 athletes · ADCC 2024 data integrated · Full test suite · Solo build",
+    engineerNote:
+      "React 19 · Graphology + Sigma.js · Vite · Strict TypeScript · Vitest + Playwright",
+    tags: ["graph", "typescript", "react", "data-viz"],
+    href: "/projects/bjj-universe",
+    teaser: "SignalFlow",
+    detail: {
+      year: "2025",
+      role: "Solo engineer",
+      problem:
+        "BJJ competition records are scattered, flat, and impossible to explore as a network. Rivalries, dominant eras, and bridge athletes between communities are invisible in raw CSV data. No existing tool models the sport as a graph.",
+      approach:
+        "Ingested the full ADCC historical dataset and built a normalization pipeline that produces a validated domain graph. Athletes become nodes; matches become directed edges weighted by result and context. Built a Sigma.js visual shell for interactive exploration with strict TypeScript throughout and a reproducible data build system.",
+      result:
+        "Phase 1 complete: validated 328-athlete dataset, ADCC 2024 data integrated, full Vitest and Playwright coverage, deployed to GitHub Pages. Graph analytics layer in progress.",
+    },
+  },
 ];
