@@ -2,17 +2,17 @@
 
 import clsx from "clsx";
 
-// ─── Zone 1: Pipeline ──────────────────────────────────────────────────────
+// ─── Zone 1: Pipeline (x 0–136) ──────────────────────────────────────────
 const PIPE_NODES = [
-  { id: "scan",  label: "SCAN",  nx: 14,  ny: 118 },
-  { id: "filt",  label: "FILT",  nx: 74,  ny: 80  },
-  { id: "eval",  label: "EVAL",  nx: 74,  ny: 158 },
-  { id: "grade", label: "GRADE", nx: 148, ny: 118 },
-  { id: "cv",    label: "CV",    nx: 194, ny: 80  },
-  { id: "apply", label: "APPLY", nx: 194, ny: 158 },
-  { id: "track", label: "TRK",   nx: 238, ny: 118 },
+  { id: "scan",  label: "SCAN",  nx: 10,  ny: 108 },
+  { id: "filt",  label: "FILT",  nx: 52,  ny: 78  },
+  { id: "eval",  label: "EVAL",  nx: 52,  ny: 142 },
+  { id: "grade", label: "GRADE", nx: 98,  ny: 108 },
+  { id: "cv",    label: "CV",    nx: 128, ny: 78  },
+  { id: "apply", label: "APPLY", nx: 128, ny: 142 },
+  { id: "track", label: "TRK",   nx: 160, ny: 108 },
 ] as const;
-const NW = 42; const NH = 18;
+const NW = 34; const NH = 16;
 
 const PIPE_EDGES = [
   ["scan","filt"], ["scan","eval"], ["filt","grade"], ["eval","grade"],
@@ -23,43 +23,59 @@ function getNode(id: string) {
   return PIPE_NODES.find(n => n.id === id)!;
 }
 
-// ─── Zone 2: Text field ────────────────────────────────────────────────────
+// ─── Zone 2: Text field (x 150–290) ──────────────────────────────────────
 const TEXT_WORDS = [
-  { text: "CLIMATE",     tx: 285, ty: 90,  dur: "4.2s", del: "0s"   },
-  { text: "TRADE",       tx: 350, ty: 145, dur: "5.1s", del: "0.8s" },
-  { text: "SECURITY",    tx: 282, ty: 198, dur: "3.8s", del: "1.5s" },
-  { text: "RIGHTS",      tx: 382, ty: 78,  dur: "4.7s", del: "2.1s" },
-  { text: "DEVELOPMENT", tx: 273, ty: 150, dur: "5.5s", del: "0.4s" },
-  { text: "HEALTH",      tx: 398, ty: 185, dur: "3.5s", del: "3.0s" },
-  { text: "ECONOMY",     tx: 335, ty: 232, dur: "4.9s", del: "1.2s" },
-  { text: "DISARMAMENT", tx: 270, ty: 255, dur: "6.0s", del: "2.5s" },
+  { text: "CLIMATE",     tx: 162, ty: 90,  dur: "4.2s", del: "0s"   },
+  { text: "TRADE",       tx: 210, ty: 135, dur: "5.1s", del: "0.8s" },
+  { text: "SECURITY",    tx: 158, ty: 180, dur: "3.8s", del: "1.5s" },
+  { text: "RIGHTS",      tx: 235, ty: 78,  dur: "4.7s", del: "2.1s" },
+  { text: "DEVELOPMENT", tx: 155, ty: 145, dur: "5.5s", del: "0.4s" },
+  { text: "HEALTH",      tx: 248, ty: 168, dur: "3.5s", del: "3.0s" },
+  { text: "ECONOMY",     tx: 195, ty: 210, dur: "4.9s", del: "1.2s" },
+  { text: "DISARMAMENT", tx: 152, ty: 228, dur: "6.0s", del: "2.5s" },
 ];
 
-// ─── Zone 3: Policy grid ───────────────────────────────────────────────────
-const POL_COLS = 7; const POL_ROWS = 5; const POL_GAP = 18;
+// ─── Zone 3: Policy grid (x 300–430) ─────────────────────────────────────
+const POL_COLS = 6; const POL_ROWS = 5; const POL_GAP = 16;
 const POLICY_DOTS = Array.from({ length: POL_ROWS * POL_COLS }, (_, i) => {
   const col = i % POL_COLS;
   const row = Math.floor(i / POL_COLS);
   return {
-    x: 482 + col * POL_GAP,
+    x: 326 + col * POL_GAP,
     y: 103 + row * POL_GAP,
     delay: `${((col + row) * 0.18).toFixed(2)}s`,
   };
 });
 
-// ─── Zone 4: Urban grid ────────────────────────────────────────────────────
-const URB_COLS = 9; const URB_ROWS = 6;
+// ─── Zone 4: Urban grid (x 440–570) ──────────────────────────────────────
+const URB_COLS = 8; const URB_ROWS = 6;
 const URBAN_DOTS = Array.from({ length: URB_ROWS * URB_COLS }, (_, i) => {
   const col = i % URB_COLS;
   const row = Math.floor(i / URB_COLS);
   return {
-    x: 636 + col * 14,
-    y: 86 + row * 21,
+    x: 458 + col * 13,
+    y: 90 + row * 19,
     delay: `${(((i * 7) % 31) * 0.1).toFixed(1)}s`,
   };
 });
 
-// ─── CSS animations (injected once) ───────────────────────────────────────
+// ─── Zone 5: Network graph (x 580–758) ───────────────────────────────────
+const NET_NODES = [
+  { x: 620, y: 100, r: 4.5, hub: true  },
+  { x: 680, y: 130, r: 4.5, hub: true  },
+  { x: 710, y: 88,  r: 3.5, hub: false },
+  { x: 640, y: 145, r: 3,   hub: false },
+  { x: 600, y: 135, r: 3,   hub: false },
+  { x: 660, y: 85,  r: 3,   hub: false },
+  { x: 730, y: 130, r: 3,   hub: false },
+  { x: 650, y: 168, r: 3,   hub: false },
+];
+const NET_EDGES = [
+  [0,1], [0,4], [0,5], [1,2], [1,3], [1,6], [1,7],
+  [2,5], [3,4], [3,7], [5,2],
+];
+
+// ─── CSS animations (injected once) ──────────────────────────────────────
 const KEYFRAMES = `
   @keyframes gi-dash { from { stroke-dashoffset: 20 } to { stroke-dashoffset: 0 } }
   @keyframes gi-bob  { 0%,100% { transform: translateY(0); opacity: 0.5 }
@@ -71,11 +87,12 @@ const KEYFRAMES = `
                         95% { opacity: 0.06 }
                         100% { transform: translateY(284px) opacity: 0 } }
   @keyframes gi-orbit { 0%,100% { transform: translate(0px, 0px) } 50% { transform: translate(1.5px, -1.5px) } }
+  @keyframes gi-net   { 0%,100% { opacity: 0.35 } 50% { opacity: 0.85 } }
 `;
 
 interface GrandInstallationProps {
   className?: string;
-  focusZone?: "automation" | "language" | "civic" | "geography" | null;
+  focusZone?: "automation" | "language" | "civic" | "geography" | "network" | null;
 }
 
 const ZONE_OPACITY: Record<NonNullable<GrandInstallationProps["focusZone"]>, number> = {
@@ -83,6 +100,7 @@ const ZONE_OPACITY: Record<NonNullable<GrandInstallationProps["focusZone"]>, num
   language: 0.46,
   civic: 0.44,
   geography: 0.42,
+  network: 0.40,
 };
 
 function getZoneOpacity(
@@ -101,6 +119,7 @@ export default function GrandInstallation({
   const languageOpacity = getZoneOpacity(focusZone, "language");
   const civicOpacity = getZoneOpacity(focusZone, "civic");
   const geographyOpacity = getZoneOpacity(focusZone, "geography");
+  const networkOpacity = getZoneOpacity(focusZone, "network");
 
   return (
     <div className={clsx("relative w-full", className)} style={{ maxWidth: 780 }}>
@@ -117,7 +136,7 @@ export default function GrandInstallation({
         viewBox="0 0 760 280"
         width="100%"
         className="block"
-        aria-label="Collection overview — four project visual languages in one composition"
+        aria-label="Collection overview — five project visual languages in one composition"
       >
         <defs>
           <style>{KEYFRAMES}</style>
@@ -130,9 +149,9 @@ export default function GrandInstallation({
           style={{ animation: "gi-scan 9s linear 1.5s infinite" }}
         />
 
-        {/* ═══ ZONE 1: Pipeline (x 0–260) ════════════════════════════════ */}
+        {/* ═══ ZONE 1: Pipeline (x 0–136) ════════════════════════════════ */}
         <g opacity={automationOpacity}>
-          <rect x={12} y={44} width={236} height={148} rx={18} fill="rgba(196,154,82,0.035)" />
+          <rect x={8} y={68} width={190} height={120} rx={16} fill="rgba(196,154,82,0.035)" />
           {/* Edges */}
           {PIPE_EDGES.map(([from, to], edgeIndex) => {
             const f = getNode(from);
@@ -145,7 +164,7 @@ export default function GrandInstallation({
                 style={{
                   stroke: "#c49a52",
                   strokeOpacity: 0.55,
-                  strokeWidth: 1.25,
+                  strokeWidth: 1.1,
                   fill: "none",
                   strokeDasharray: "4 3",
                   animation: `gi-dash ${0.42 + edgeIndex * 0.05}s linear infinite`,
@@ -176,7 +195,7 @@ export default function GrandInstallation({
                   x={node.nx + NW / 2} y={node.ny + NH / 2}
                   style={{
                     fontFamily: "'Geist Mono', monospace",
-                    fontSize: "7px",
+                    fontSize: "6px",
                     fill: "#d4b887",
                     textAnchor: "middle",
                     dominantBaseline: "middle",
@@ -191,7 +210,7 @@ export default function GrandInstallation({
 
           {/* Zone label */}
           <text
-            x={132} y={272}
+            x={100} y={272}
             style={{
               fontFamily: "'Geist Mono', monospace",
               fontSize: "7.2px",
@@ -205,18 +224,18 @@ export default function GrandInstallation({
         </g>
 
         {/* Zone separator */}
-        <line x1={265} y1={16} x2={265} y2={262} stroke="#151515" strokeWidth="1" strokeDasharray="3 5" />
+        <line x1={143} y1={16} x2={143} y2={262} stroke="#151515" strokeWidth="1" strokeDasharray="3 5" />
 
-        {/* ═══ ZONE 2: Text field (x 273–462) ════════════════════════════ */}
+        {/* ═══ ZONE 2: Text field (x 150–290) ════════════════════════════ */}
         <g opacity={languageOpacity}>
-          <rect x={284} y={42} width={160} height={188} rx={18} fill="rgba(196,154,82,0.03)" />
+          <rect x={158} y={58} width={124} height={170} rx={16} fill="rgba(196,154,82,0.03)" />
           {TEXT_WORDS.map(word => (
             <text
               key={word.text}
               x={word.tx} y={word.ty}
               style={{
                 fontFamily: "'Geist Mono', monospace",
-                fontSize: "8.4px",
+                fontSize: "7.5px",
                 fill: "#b99766",
                 letterSpacing: "0.1em",
                 animation: `gi-bob ${word.dur} ease-in-out ${word.del} infinite`,
@@ -228,7 +247,7 @@ export default function GrandInstallation({
 
           {/* Zone label */}
           <text
-            x={370} y={272}
+            x={220} y={272}
             style={{
               fontFamily: "'Geist Mono', monospace",
               fontSize: "7.2px",
@@ -242,15 +261,15 @@ export default function GrandInstallation({
         </g>
 
         {/* Zone separator */}
-        <line x1={468} y1={16} x2={468} y2={262} stroke="#151515" strokeWidth="1" strokeDasharray="3 5" />
+        <line x1={293} y1={16} x2={293} y2={262} stroke="#151515" strokeWidth="1" strokeDasharray="3 5" />
 
-        {/* ═══ ZONE 3: Policy grid (x 476–608) ═══════════════════════════ */}
+        {/* ═══ ZONE 3: Policy grid (x 300–430) ═══════════════════════════ */}
         <g opacity={civicOpacity}>
-          <rect x={484} y={78} width={116} height={100} rx={18} fill="rgba(196,154,82,0.028)" />
+          <rect x={316} y={82} width={96} height={90} rx={16} fill="rgba(196,154,82,0.028)" />
           {POLICY_DOTS.map((dot, i) => (
             <circle
               key={i}
-              cx={dot.x} cy={dot.y} r={2.5}
+              cx={dot.x} cy={dot.y} r={2.2}
               style={{
                 fill: "#c49a52",
                 animation: `gi-pulse 2.6s ease-in-out ${dot.delay} infinite`,
@@ -260,7 +279,7 @@ export default function GrandInstallation({
 
           {/* Zone label */}
           <text
-            x={544} y={272}
+            x={365} y={272}
             style={{
               fontFamily: "'Geist Mono', monospace",
               fontSize: "7.2px",
@@ -274,15 +293,15 @@ export default function GrandInstallation({
         </g>
 
         {/* Zone separator */}
-        <line x1={618} y1={16} x2={618} y2={262} stroke="#151515" strokeWidth="1" strokeDasharray="3 5" />
+        <line x1={433} y1={16} x2={433} y2={262} stroke="#151515" strokeWidth="1" strokeDasharray="3 5" />
 
-        {/* ═══ ZONE 4: Urban field (x 626–758) ═══════════════════════════ */}
+        {/* ═══ ZONE 4: Urban field (x 440–570) ═══════════════════════════ */}
         <g opacity={geographyOpacity}>
-          <rect x={632} y={68} width={116} height={138} rx={18} fill="rgba(196,154,82,0.024)" />
+          <rect x={448} y={72} width={106} height={126} rx={16} fill="rgba(196,154,82,0.024)" />
           {URBAN_DOTS.map((dot, i) => (
             <circle
               key={i}
-              cx={dot.x} cy={dot.y} r={2}
+              cx={dot.x} cy={dot.y} r={1.8}
               style={{
                 fill: "#c49a52",
                 animation: `gi-pulse 3.4s ease-in-out ${dot.delay} infinite, gi-orbit 6.5s ease-in-out ${dot.delay} infinite`,
@@ -292,7 +311,7 @@ export default function GrandInstallation({
 
           {/* Zone label */}
           <text
-            x={696} y={272}
+            x={505} y={272}
             style={{
               fontFamily: "'Geist Mono', monospace",
               fontSize: "7.2px",
@@ -302,6 +321,60 @@ export default function GrandInstallation({
             }}
           >
             GEOGRAPHY
+          </text>
+        </g>
+
+        {/* Zone separator */}
+        <line x1={573} y1={16} x2={573} y2={262} stroke="#151515" strokeWidth="1" strokeDasharray="3 5" />
+
+        {/* ═══ ZONE 5: Network graph (x 580–758) ═════════════════════════ */}
+        <g opacity={networkOpacity}>
+          <rect x={596} y={72} width={148} height={120} rx={16} fill="rgba(196,154,82,0.026)" />
+          {/* Edges */}
+          {NET_EDGES.map(([fi, ti], ei) => {
+            const f = NET_NODES[fi];
+            const t = NET_NODES[ti];
+            return (
+              <line
+                key={`ne-${ei}`}
+                x1={f.x} y1={f.y} x2={t.x} y2={t.y}
+                style={{
+                  stroke: "#c49a52",
+                  strokeOpacity: 0.4,
+                  strokeWidth: 0.9,
+                  fill: "none",
+                  strokeDasharray: "3 3",
+                  animation: `gi-dash ${0.5 + ei * 0.06}s linear infinite`,
+                }}
+              />
+            );
+          })}
+          {/* Nodes */}
+          {NET_NODES.map((node, ni) => (
+            <circle
+              key={`nn-${ni}`}
+              cx={node.x} cy={node.y} r={node.r}
+              style={{
+                fill: node.hub ? "rgba(20,15,8,0.92)" : "rgba(196,154,82,0.2)",
+                stroke: "#c49a52",
+                strokeWidth: node.hub ? 1 : 0.7,
+                animation: `gi-net ${2.2 + ni * 0.2}s ease-in-out infinite`,
+              }}
+            />
+          ))}
+
+          {/* Zone label */}
+          <text
+            x={668} y={272}
+            style={{
+              fontFamily: "'Geist Mono', monospace",
+              fontSize: "7.2px",
+              fill: "#5f503a",
+              textAnchor: "middle",
+              letterSpacing: "0.22em",
+            }}
+          >
+            NETWORK
           </text>
         </g>
 
