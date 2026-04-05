@@ -1,7 +1,7 @@
 // Rich project data for LDM / The Field homepage concepts.
 // Separate from app/data/projects.ts (markdown-driven) to avoid conflict.
 
-export type TeaserType = "SignalFlow" | "TextFlow" | "PolicyGrid" | "UrbanDots";
+export type TeaserType = "SignalFlow" | "TextFlow" | "PolicyGrid" | "UrbanDots" | "NetworkGraph";
 
 export interface Project {
   id: string;
@@ -133,12 +133,12 @@ export const projects: Project[] = [
     summary:
       "Production-grade graph analytics platform built over the ADCC historical dataset. Athletes as nodes, matches as directed winner-to-loser edges. Designed for rivalry exploration, era analysis, and network discovery across the sport.",
     recruiterNote:
-      "328 athletes · ADCC 2024 data integrated · Full test suite · Solo build",
+      "1,028 matches · 531 athletes · ADCC 1998–2024 · Solo build",
     engineerNote:
-      "React 19 · Graphology + Sigma.js · Vite · Strict TypeScript · Vitest + Playwright",
+      "React 19 · Graphology · Sigma.js 3D · Vite · Strict TypeScript · Vitest + Playwright",
     tags: ["graph", "typescript", "react", "data-viz"],
     href: "/projects/bjj-universe",
-    teaser: "SignalFlow",
+    teaser: "NetworkGraph",
     detail: {
       year: "2025",
       role: "Solo engineer",
