@@ -8,17 +8,19 @@ import type { Project } from "@/app/data/portfolio-projects";
 import dynamic from "next/dynamic";
 import ExhibitionLink from "../ExhibitionLink";
 
-const SignalFlow = dynamic(() => import("../teasers/SignalFlow"), { ssr: false });
-const TextFlow   = dynamic(() => import("../teasers/TextFlow"),   { ssr: false });
-const PolicyGrid = dynamic(() => import("../teasers/PolicyGrid"), { ssr: false });
-const UrbanDots  = dynamic(() => import("../teasers/UrbanDots"),  { ssr: false });
+const SignalFlow   = dynamic(() => import("../teasers/SignalFlow"),   { ssr: false });
+const TextFlow     = dynamic(() => import("../teasers/TextFlow"),     { ssr: false });
+const PolicyGrid   = dynamic(() => import("../teasers/PolicyGrid"),   { ssr: false });
+const UrbanDots    = dynamic(() => import("../teasers/UrbanDots"),    { ssr: false });
+const NetworkGraph = dynamic(() => import("../teasers/NetworkGraph"), { ssr: false });
 
 function Teaser({ type, hovered }: { type: Project["teaser"]; hovered: boolean }) {
   switch (type) {
-    case "SignalFlow": return <SignalFlow className="w-full h-full" />;
-    case "TextFlow":   return <TextFlow   className="w-full h-full" />;
-    case "PolicyGrid": return <PolicyGrid className="w-full h-full" hovered={hovered} />;
-    case "UrbanDots":  return <UrbanDots  className="w-full h-full" />;
+    case "SignalFlow":   return <SignalFlow className="w-full h-full" />;
+    case "TextFlow":     return <TextFlow   className="w-full h-full" />;
+    case "PolicyGrid":   return <PolicyGrid className="w-full h-full" hovered={hovered} />;
+    case "UrbanDots":    return <UrbanDots  className="w-full h-full" />;
+    case "NetworkGraph": return <NetworkGraph className="w-full h-full" />;
   }
 }
 

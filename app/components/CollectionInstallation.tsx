@@ -3,17 +3,18 @@
 import { useState, useEffect } from "react";
 import dynamic from "next/dynamic";
 
-const SignalFlow = dynamic(() => import("./teasers/SignalFlow"), { ssr: false });
-const TextFlow   = dynamic(() => import("./teasers/TextFlow"),   { ssr: false });
-const PolicyGrid = dynamic(() => import("./teasers/PolicyGrid"), { ssr: false });
-const UrbanDots  = dynamic(() => import("./teasers/UrbanDots"),  { ssr: false });
+const SignalFlow   = dynamic(() => import("./teasers/SignalFlow"),   { ssr: false });
+const TextFlow     = dynamic(() => import("./teasers/TextFlow"),     { ssr: false });
+const PolicyGrid   = dynamic(() => import("./teasers/PolicyGrid"),   { ssr: false });
+const UrbanDots    = dynamic(() => import("./teasers/UrbanDots"),    { ssr: false });
+const NetworkGraph = dynamic(() => import("./teasers/NetworkGraph"), { ssr: false });
 
 const EXHIBITS = [
-  { id: "ds-radar",         label: "01 · DS-RADAR",          Comp: SignalFlow  },
-  { id: "un-speeches",      label: "02 · UN SPEECHES",       Comp: TextFlow    },
-  { id: "no-botes-tu-voto", label: "03 · NO BOTES TU VOTO",  Comp: PolicyGrid  },
-  { id: "london-bible",     label: "04 · THE LONDON BIBLE",  Comp: UrbanDots   },
-  { id: "bjj-universe",     label: "05 · BJJ UNIVERSE",      Comp: SignalFlow  },
+  { id: "ds-radar",         label: "01 · DS-RADAR",          Comp: SignalFlow    },
+  { id: "un-speeches",      label: "02 · UN SPEECHES",       Comp: TextFlow      },
+  { id: "no-botes-tu-voto", label: "03 · NO BOTES TU VOTO",  Comp: PolicyGrid    },
+  { id: "london-bible",     label: "04 · THE LONDON BIBLE",  Comp: UrbanDots     },
+  { id: "bjj-universe",     label: "05 · BJJ UNIVERSE",      Comp: NetworkGraph  },
 ];
 
 export default function CollectionInstallation() {
