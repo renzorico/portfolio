@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import PersonaToggle from "./PersonaToggle";
+import ThemeToggle from "./ThemeToggle";
 import { useTour } from "@/app/lib/tour-context";
 
 export default function Navigation() {
@@ -54,6 +55,8 @@ export default function Navigation() {
         </button>
 
         <PersonaToggle />
+
+        <ThemeToggle />
 
         <a
           href="https://github.com/renzorico"
