@@ -5,18 +5,17 @@ import clsx from "clsx";
 // ─── Zone 1: Pipeline (x 0–136) ──────────────────────────────────────────
 const PIPE_NODES = [
   { id: "scan",  label: "SCAN",  nx: 10,  ny: 108 },
-  { id: "filt",  label: "FILT",  nx: 52,  ny: 78  },
-  { id: "eval",  label: "EVAL",  nx: 52,  ny: 142 },
-  { id: "grade", label: "GRADE", nx: 98,  ny: 108 },
-  { id: "cv",    label: "CV",    nx: 128, ny: 78  },
-  { id: "apply", label: "APPLY", nx: 128, ny: 142 },
-  { id: "track", label: "TRK",   nx: 160, ny: 108 },
+  { id: "filt",  label: "FILT",  nx: 44,  ny: 78  },
+  { id: "eval",  label: "EVAL",  nx: 44,  ny: 142 },
+  { id: "grade", label: "GRADE", nx: 62,  ny: 108 },
+  { id: "cv",    label: "CV",    nx: 96,  ny: 76  },
+  { id: "apply", label: "APPLY", nx: 96,  ny: 138 },
 ] as const;
 const NW = 34; const NH = 16;
 
 const PIPE_EDGES = [
   ["scan","filt"], ["scan","eval"], ["filt","grade"], ["eval","grade"],
-  ["grade","cv"], ["grade","apply"], ["cv","track"], ["apply","track"],
+  ["grade","cv"], ["grade","apply"],
 ] as const;
 
 function getNode(id: string) {
@@ -47,17 +46,21 @@ const POLICY_DOTS = Array.from({ length: POL_ROWS * POL_COLS }, (_, i) => {
   };
 });
 
-// ─── Zone 4: Urban grid (x 440–570) ──────────────────────────────────────
-const URB_COLS = 8; const URB_ROWS = 6;
-const URBAN_DOTS = Array.from({ length: URB_ROWS * URB_COLS }, (_, i) => {
-  const col = i % URB_COLS;
-  const row = Math.floor(i / URB_COLS);
-  return {
-    x: 458 + col * 13,
-    y: 90 + row * 19,
-    delay: `${(((i * 7) % 31) * 0.1).toFixed(1)}s`,
-  };
-});
+// ─── Zone 4: Urban rings (x 440–570), center at (504, 130) ──────────────
+const URB_CENTER = { x: 504, y: 130 };
+const URB_RINGS = [
+  { r: 10, count: 7,  dotR: 2.2 },
+  { r: 22, count: 13, dotR: 1.8 },
+  { r: 36, count: 19, dotR: 1.4 },
+];
+const URBAN_RING_DOTS = URB_RINGS.flatMap((ring, ri) =>
+  Array.from({ length: ring.count }, (_, i) => ({
+    x: URB_CENTER.x + ring.r * Math.cos((2 * Math.PI / ring.count) * i),
+    y: URB_CENTER.y + ring.r * Math.sin((2 * Math.PI / ring.count) * i),
+    dotR: ring.dotR,
+    delay: `${(ri * 0.5 + i * 0.12).toFixed(2)}s`,
+  }))
+);
 
 // ─── Zone 5: Network graph (x 580–758) ───────────────────────────────────
 const NET_NODES = [
@@ -151,7 +154,7 @@ export default function GrandInstallation({
 
         {/* ═══ ZONE 1: Pipeline (x 0–136) ════════════════════════════════ */}
         <g opacity={automationOpacity}>
-          <rect x={8} y={68} width={190} height={120} rx={16} fill="rgba(196,154,82,0.035)" />
+          <rect x={8} y={68} width={126} height={120} rx={16} fill="rgba(196,154,82,0.035)" />
           {/* Edges */}
           {PIPE_EDGES.map(([from, to], edgeIndex) => {
             const f = getNode(from);
@@ -295,16 +298,23 @@ export default function GrandInstallation({
         {/* Zone separator */}
         <line x1={433} y1={16} x2={433} y2={262} stroke="#151515" strokeWidth="1" strokeDasharray="3 5" />
 
-        {/* ═══ ZONE 4: Urban field (x 440–570) ═══════════════════════════ */}
+        {/* ═══ ZONE 4: Urban rings (x 440–570) ═══════════════════════════ */}
         <g opacity={geographyOpacity}>
           <rect x={448} y={72} width={106} height={126} rx={16} fill="rgba(196,154,82,0.024)" />
-          {URBAN_DOTS.map((dot, i) => (
+          {URB_RINGS.map((ring, ri) => (
+            <circle
+              key={`urbring-${ri}`}
+              cx={URB_CENTER.x} cy={URB_CENTER.y} r={ring.r}
+              fill="none" stroke="#181818" strokeWidth="0.6"
+            />
+          ))}
+          {URBAN_RING_DOTS.map((dot, i) => (
             <circle
               key={i}
-              cx={dot.x} cy={dot.y} r={1.8}
+              cx={dot.x} cy={dot.y} r={dot.dotR}
               style={{
                 fill: "#c49a52",
-                animation: `gi-pulse 3.4s ease-in-out ${dot.delay} infinite, gi-orbit 6.5s ease-in-out ${dot.delay} infinite`,
+                animation: `gi-pulse 3.4s ease-in-out ${dot.delay} infinite`,
               }}
             />
           ))}
