@@ -251,7 +251,7 @@ export default function ExhibitRoom({ project, index, isActive = false, onActive
                   Room tone
                 </p>
                 <p className="mt-1 font-['Geist_Mono',monospace] text-[10px] uppercase tracking-[0.14em] text-[#8b7b64]">
-                  {roomCopy?.roomTone ?? project.id.replaceAll("-", " ")}
+                  {roomCopy?.roomTone ?? project.title.toLowerCase()}
                 </p>
               </div>
             </div>
