@@ -131,7 +131,7 @@ export default function GrandInstallation({
         className="absolute inset-0 pointer-events-none z-10"
         style={{
           background:
-            "linear-gradient(to right, #080808 0%, transparent 7%, transparent 93%, #080808 100%)",
+            "linear-gradient(to right, #f4efe7 0%, transparent 7%, transparent 93%, #f4efe7 100%)",
         }}
       />
 
@@ -148,7 +148,7 @@ export default function GrandInstallation({
         {/* Scan line — barely visible, gives "data being read" feeling */}
         <rect
           x={0} y={0} width={760} height={1.5}
-          fill="#c49a52"
+          fill="#8a6520"
           style={{ animation: "gi-scan 9s linear 1.5s infinite" }}
         />
 
@@ -165,7 +165,7 @@ export default function GrandInstallation({
                 x1={f.nx + NW} y1={f.ny + NH / 2}
                 x2={t2.nx}     y2={t2.ny + NH / 2}
                 style={{
-                  stroke: "#c49a52",
+                  stroke: "#8a6520",
                   strokeOpacity: 0.55,
                   strokeWidth: 1.1,
                   fill: "none",
@@ -189,8 +189,8 @@ export default function GrandInstallation({
                 <rect
                   x={node.nx} y={node.ny} width={NW} height={NH} rx={3}
                   style={{
-                    fill: "rgba(20, 15, 8, 0.92)",
-                    stroke: "#c49a52",
+                    fill: "rgba(237,231,219,0.92)",
+                    stroke: "#8a6520",
                     strokeWidth: 1,
                   }}
                 />
@@ -199,7 +199,7 @@ export default function GrandInstallation({
                   style={{
                     fontFamily: "'Geist Mono', monospace",
                     fontSize: "6px",
-                    fill: "#d4b887",
+                    fill: "#6a5a36",
                     textAnchor: "middle",
                     dominantBaseline: "middle",
                     letterSpacing: "0.07em",
@@ -217,7 +217,7 @@ export default function GrandInstallation({
             style={{
               fontFamily: "'Geist Mono', monospace",
               fontSize: "7.2px",
-              fill: "#5f503a",
+              fill: "#9a8e7e",
               textAnchor: "middle",
               letterSpacing: "0.22em",
             }}
@@ -227,7 +227,7 @@ export default function GrandInstallation({
         </g>
 
         {/* Zone separator */}
-        <line x1={143} y1={16} x2={143} y2={262} stroke="#151515" strokeWidth="1" strokeDasharray="3 5" />
+        <line x1={143} y1={16} x2={143} y2={262} stroke="#d6cfc0" strokeWidth="1" strokeDasharray="3 5" />
 
         {/* ═══ ZONE 2: Text field (x 150–290) ════════════════════════════ */}
         <g opacity={languageOpacity}>
@@ -239,7 +239,7 @@ export default function GrandInstallation({
               style={{
                 fontFamily: "'Geist Mono', monospace",
                 fontSize: "7.5px",
-                fill: "#b99766",
+                fill: "#6a5a36",
                 letterSpacing: "0.1em",
                 animation: `gi-bob ${word.dur} ease-in-out ${word.del} infinite`,
               }}
@@ -254,7 +254,7 @@ export default function GrandInstallation({
             style={{
               fontFamily: "'Geist Mono', monospace",
               fontSize: "7.2px",
-              fill: "#5f503a",
+              fill: "#9a8e7e",
               textAnchor: "middle",
               letterSpacing: "0.22em",
             }}
@@ -264,7 +264,7 @@ export default function GrandInstallation({
         </g>
 
         {/* Zone separator */}
-        <line x1={293} y1={16} x2={293} y2={262} stroke="#151515" strokeWidth="1" strokeDasharray="3 5" />
+        <line x1={293} y1={16} x2={293} y2={262} stroke="#d6cfc0" strokeWidth="1" strokeDasharray="3 5" />
 
         {/* ═══ ZONE 3: Policy grid (x 300–430) ═══════════════════════════ */}
         <g opacity={civicOpacity}>
@@ -274,7 +274,7 @@ export default function GrandInstallation({
               key={i}
               cx={dot.x} cy={dot.y} r={2.2}
               style={{
-                fill: "#c49a52",
+                fill: "#8a6520",
                 animation: `gi-pulse 2.6s ease-in-out ${dot.delay} infinite`,
               }}
             />
@@ -286,7 +286,7 @@ export default function GrandInstallation({
             style={{
               fontFamily: "'Geist Mono', monospace",
               fontSize: "7.2px",
-              fill: "#5f503a",
+              fill: "#9a8e7e",
               textAnchor: "middle",
               letterSpacing: "0.22em",
             }}
@@ -296,7 +296,7 @@ export default function GrandInstallation({
         </g>
 
         {/* Zone separator */}
-        <line x1={433} y1={16} x2={433} y2={262} stroke="#151515" strokeWidth="1" strokeDasharray="3 5" />
+        <line x1={433} y1={16} x2={433} y2={262} stroke="#d6cfc0" strokeWidth="1" strokeDasharray="3 5" />
 
         {/* ═══ ZONE 4: Urban rings (x 440–570) ═══════════════════════════ */}
         <g opacity={geographyOpacity}>
@@ -305,7 +305,7 @@ export default function GrandInstallation({
             <circle
               key={`urbring-${ri}`}
               cx={URB_CENTER.x} cy={URB_CENTER.y} r={ring.r}
-              fill="none" stroke="#181818" strokeWidth="0.6"
+              fill="none" stroke="#d0c9bc" strokeWidth="0.6"
             />
           ))}
           {URBAN_RING_DOTS.map((dot, i) => (
@@ -313,7 +313,7 @@ export default function GrandInstallation({
               key={i}
               cx={dot.x} cy={dot.y} r={dot.dotR}
               style={{
-                fill: "#c49a52",
+                fill: "#8a6520",
                 animation: `gi-pulse 3.4s ease-in-out ${dot.delay} infinite`,
               }}
             />
@@ -325,7 +325,7 @@ export default function GrandInstallation({
             style={{
               fontFamily: "'Geist Mono', monospace",
               fontSize: "7.2px",
-              fill: "#5f503a",
+              fill: "#9a8e7e",
               textAnchor: "middle",
               letterSpacing: "0.22em",
             }}
@@ -335,7 +335,7 @@ export default function GrandInstallation({
         </g>
 
         {/* Zone separator */}
-        <line x1={573} y1={16} x2={573} y2={262} stroke="#151515" strokeWidth="1" strokeDasharray="3 5" />
+        <line x1={573} y1={16} x2={573} y2={262} stroke="#d6cfc0" strokeWidth="1" strokeDasharray="3 5" />
 
         {/* ═══ ZONE 5: Network graph (x 580–758) ═════════════════════════ */}
         <g opacity={networkOpacity}>
@@ -349,7 +349,7 @@ export default function GrandInstallation({
                 key={`ne-${ei}`}
                 x1={f.x} y1={f.y} x2={t.x} y2={t.y}
                 style={{
-                  stroke: "#c49a52",
+                  stroke: "#8a6520",
                   strokeOpacity: 0.4,
                   strokeWidth: 0.9,
                   fill: "none",
@@ -365,8 +365,8 @@ export default function GrandInstallation({
               key={`nn-${ni}`}
               cx={node.x} cy={node.y} r={node.r}
               style={{
-                fill: node.hub ? "rgba(20,15,8,0.92)" : "rgba(196,154,82,0.2)",
-                stroke: "#c49a52",
+                fill: node.hub ? "rgba(237,231,219,0.92)" : "rgba(138,101,32,0.2)",
+                stroke: "#8a6520",
                 strokeWidth: node.hub ? 1 : 0.7,
                 animation: `gi-net ${2.2 + ni * 0.2}s ease-in-out infinite`,
               }}
@@ -379,7 +379,7 @@ export default function GrandInstallation({
             style={{
               fontFamily: "'Geist Mono', monospace",
               fontSize: "7.2px",
-              fill: "#5f503a",
+              fill: "#9a8e7e",
               textAnchor: "middle",
               letterSpacing: "0.22em",
             }}
@@ -389,9 +389,9 @@ export default function GrandInstallation({
         </g>
 
         {/* Top border */}
-        <line x1={0} y1={0} x2={760} y2={0} stroke="#141414" strokeWidth="1" />
+        <line x1={0} y1={0} x2={760} y2={0} stroke="#d6cfc0" strokeWidth="1" />
         {/* Bottom border */}
-        <line x1={0} y1={280} x2={760} y2={280} stroke="#141414" strokeWidth="1" />
+        <line x1={0} y1={280} x2={760} y2={280} stroke="#d6cfc0" strokeWidth="1" />
       </svg>
     </div>
   );

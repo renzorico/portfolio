@@ -55,17 +55,17 @@ export default function ExhibitionLink({
               className="absolute inset-0"
               style={{
                 background:
-                  "radial-gradient(circle at 50% 46%, rgba(240,235,224,0.2), rgba(196,154,82,0.2) 24%, rgba(14,13,11,0.94) 62%, rgba(8,8,8,0.98) 100%)",
+                  "radial-gradient(circle at 50% 46%, rgba(244,239,231,0.3), rgba(138,101,32,0.15) 24%, rgba(237,231,219,0.94) 62%, rgba(244,239,231,0.98) 100%)",
               }}
             />
             <motion.div
               initial={{ opacity: 0, y: 30 }}
               animate={{ opacity: 0.95, y: 0 }}
               transition={{ duration: 0.34, delay: 0.06, ease: "easeOut" }}
-              className="absolute inset-x-[22%] top-[16%] h-[62%] rounded-[40px] border border-[#c49a52]/30"
+              className="absolute inset-x-[22%] top-[16%] h-[62%] rounded-[40px] border border-[#8a6520]/30"
               style={{
                 boxShadow:
-                  "0 0 120px rgba(196,154,82,0.16), inset 0 0 80px rgba(240,235,224,0.05)",
+                  "0 0 120px rgba(138,101,32,0.12), inset 0 0 80px rgba(26,21,16,0.04)",
               }}
             />
           </motion.div>

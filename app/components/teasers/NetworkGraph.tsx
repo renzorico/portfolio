@@ -68,14 +68,14 @@ export default function NetworkGraph({ className = "" }: { className?: string })
         <style>{`
           @keyframes netpulse { 0%,100% { opacity: 0.7 } 50% { opacity: 1 } }
           @keyframes netdash  { from { stroke-dashoffset: 16 } to { stroke-dashoffset: 0 } }
-          .net-edge        { stroke: #1e1e1e; stroke-width: 1; fill: none; opacity: 0.5; transition: stroke 0.4s, opacity 0.4s; }
-          .net-edge-active { stroke: #c49a52; stroke-width: 1.2; fill: none; opacity: 0.8;
+          .net-edge        { stroke: #d0c9bc; stroke-width: 1; fill: none; opacity: 0.5; transition: stroke 0.4s, opacity 0.4s; }
+          .net-edge-active { stroke: #8a6520; stroke-width: 1.2; fill: none; opacity: 0.8;
             stroke-dasharray: 4 3; animation: netdash 0.6s linear infinite; }
-          .net-node        { fill: #1a1a1a; stroke: #2a2a2a; stroke-width: 1; transition: fill 0.4s, stroke 0.4s; }
-          .net-node-active { fill: #1a1200; stroke: #c49a52; stroke-width: 1.4;
+          .net-node        { fill: #ede7db; stroke: #c8c2b6; stroke-width: 1; transition: fill 0.4s, stroke 0.4s; }
+          .net-node-active { fill: #f8f4de; stroke: #8a6520; stroke-width: 1.4;
             animation: netpulse 1.2s ease-in-out infinite; }
-          .net-hub         { fill: #111111; stroke: #3a3020; stroke-width: 1.2; transition: fill 0.4s, stroke 0.4s; }
-          .net-hub-active  { fill: #1a1200; stroke: #c49a52; stroke-width: 1.6;
+          .net-hub         { fill: #e8e2d6; stroke: #c4bca8; stroke-width: 1.2; transition: fill 0.4s, stroke 0.4s; }
+          .net-hub-active  { fill: #f8f4de; stroke: #8a6520; stroke-width: 1.6;
             animation: netpulse 1.2s ease-in-out infinite; }
         `}</style>
       </defs>
@@ -112,7 +112,7 @@ export default function NetworkGraph({ className = "" }: { className?: string })
         style={{
           fontFamily: "'Geist Mono', 'Courier New', monospace",
           fontSize: "7px",
-          fill: "#c49a52",
+          fill: "#8a6520",
           letterSpacing: "0.08em",
           opacity: 0.7,
         }}

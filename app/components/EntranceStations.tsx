@@ -30,22 +30,22 @@ function Station({
 }) {
   return (
     <div
-      className="rounded-sm overflow-hidden bg-[#070707]"
-      style={{ border: "1px solid #161616" }}
+      className="rounded-sm overflow-hidden bg-[#ede7db]"
+      style={{ border: "1px solid #d6cfc0" }}
     >
       <div className="p-2 overflow-hidden" style={{ height: diagramHeight }}>
         <Comp className="w-full h-full" />
       </div>
       <div
         className="px-3 py-1.5"
-        style={{ borderTop: "1px solid #101010" }}
+        style={{ borderTop: "1px solid #e2dcd0" }}
       >
         <span
           style={{
             fontFamily: "'Geist Mono', monospace",
             fontSize: "7px",
             letterSpacing: "0.22em",
-            color: "#2a2a2a",
+            color: "#9a8e7e",
             textTransform: "uppercase",
           }}
         >

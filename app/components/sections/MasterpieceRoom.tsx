@@ -40,15 +40,15 @@ export default function MasterpieceRoom({
       ref={ref}
       data-room-id={project.id}
       className="relative overflow-hidden px-6 py-20 md:px-10 md:py-24"
-      style={{ borderTop: "1px solid #0e0e0e" }}
+      style={{ borderTop: "1px solid #e8e2d6" }}
     >
-      <div className="absolute inset-0 bg-[radial-gradient(circle_at_15%_18%,rgba(196,154,82,0.09),transparent_0_18%),linear-gradient(180deg,#0d0b08_0%,#090909_55%,#070707_100%)]" />
+      <div className="absolute inset-0 bg-[radial-gradient(circle_at_15%_18%,rgba(138,101,32,0.06),transparent_0_18%),linear-gradient(180deg,#ede7db_0%,#f0ebe4_55%,#f4efe7_100%)]" />
       <div
         aria-hidden="true"
         className="absolute inset-0 opacity-[0.08]"
         style={{
           backgroundImage:
-            "linear-gradient(90deg, rgba(240,235,224,0.03) 1px, transparent 1px), linear-gradient(rgba(240,235,224,0.022) 1px, transparent 1px)",
+            "linear-gradient(90deg, rgba(26,21,16,0.04) 1px, transparent 1px), linear-gradient(rgba(26,21,16,0.03) 1px, transparent 1px)",
           backgroundSize: "22px 22px",
         }}
       />
@@ -57,53 +57,55 @@ export default function MasterpieceRoom({
         className="absolute inset-x-[9%] bottom-0 h-[28%] opacity-[0.1]"
         style={{
           backgroundImage:
-            "linear-gradient(90deg, rgba(240,235,224,0.04) 1px, transparent 1px), linear-gradient(rgba(240,235,224,0.03) 1px, transparent 1px)",
+            "linear-gradient(90deg, rgba(26,21,16,0.05) 1px, transparent 1px), linear-gradient(rgba(26,21,16,0.04) 1px, transparent 1px)",
           backgroundSize: "42px 22px",
           clipPath: "polygon(8% 0%, 92% 0%, 100% 100%, 0% 100%)",
         }}
       />
       <div
         aria-hidden="true"
-        className="absolute left-[9%] top-[9%] h-[68%] w-px bg-gradient-to-b from-transparent via-[#3a2d17] to-transparent"
+        className="absolute left-[9%] top-[9%] h-[68%] w-px bg-gradient-to-b from-transparent via-[#c8c2b6] to-transparent"
       />
       <div
         aria-hidden="true"
-        className="absolute right-[9%] top-[9%] h-[68%] w-px bg-gradient-to-b from-transparent via-[#3a2d17] to-transparent"
+        className="absolute right-[9%] top-[9%] h-[68%] w-px bg-gradient-to-b from-transparent via-[#c8c2b6] to-transparent"
       />
       <div className="relative z-10 mx-auto max-w-7xl">
-        <div className="relative mb-10 overflow-hidden rounded-[30px] border border-[#1b150f] bg-[#090909]/82 px-5 py-5 md:px-7">
+        <div
+          className="relative mb-10 overflow-hidden rounded-[30px] border border-[#d6cfc0] bg-[#ede7db]/90 px-5 py-5 md:px-7"
+        >
           <div
             aria-hidden="true"
             className="absolute inset-x-[12%] top-0 h-full opacity-[0.08]"
             style={{
               background:
-                "linear-gradient(180deg, rgba(240,235,224,0.06), transparent 18%, transparent 82%, rgba(240,235,224,0.04))",
+                "linear-gradient(180deg, rgba(26,21,16,0.04), transparent 18%, transparent 82%, rgba(26,21,16,0.02))",
               clipPath: "polygon(10% 0%, 90% 0%, 100% 100%, 0% 100%)",
             }}
           />
           <div className="relative grid gap-4 md:grid-cols-[minmax(0,1fr)_240px] md:items-end">
             <div>
-              <p className="font-['Geist_Mono',monospace] text-[8px] uppercase tracking-[0.34em] text-[#c49a52]/55">
+              <p className="font-['Geist_Mono',monospace] text-[8px] uppercase tracking-[0.34em] text-[#8a6520]/70">
                 Masterpiece threshold
               </p>
-              <p className="mt-2 max-w-xl font-['Geist_Sans',sans-serif] text-sm leading-relaxed text-[#9e907b]">
+              <p className="mt-2 max-w-xl font-['Geist_Sans',sans-serif] text-sm leading-relaxed text-[#7a6e60]">
                 The hall narrows, the floor lights rise, and the central system comes into view as a single continuous piece.
               </p>
             </div>
             <div className="grid grid-cols-2 gap-4 text-right">
               <div>
-                <p className="font-['Geist_Mono',monospace] text-[8px] uppercase tracking-[0.18em] text-[#3a3020]">
+                <p className="font-['Geist_Mono',monospace] text-[8px] uppercase tracking-[0.18em] text-[#a09486]">
                   Room
                 </p>
-                <p className="mt-1 font-['Geist_Mono',monospace] text-[10px] uppercase tracking-[0.14em] text-[#8b7b64]">
+                <p className="mt-1 font-['Geist_Mono',monospace] text-[10px] uppercase tracking-[0.14em] text-[#7a6e60]">
                   Main gallery
                 </p>
               </div>
               <div>
-                <p className="font-['Geist_Mono',monospace] text-[8px] uppercase tracking-[0.18em] text-[#3a3020]">
+                <p className="font-['Geist_Mono',monospace] text-[8px] uppercase tracking-[0.18em] text-[#a09486]">
                   Reveal
                 </p>
-                <p className="mt-1 font-['Geist_Mono',monospace] text-[10px] uppercase tracking-[0.14em] text-[#8b7b64]">
+                <p className="mt-1 font-['Geist_Mono',monospace] text-[10px] uppercase tracking-[0.14em] text-[#7a6e60]">
                   Central piece
                 </p>
               </div>
@@ -116,15 +118,15 @@ export default function MasterpieceRoom({
           transition={{ duration: 0.5 }}
           className="mb-10 flex items-center gap-3"
         >
-          <span className="font-['Geist_Mono',monospace] text-[9px] tracking-[0.4em] uppercase text-[#c49a52]/50">
+          <span className="font-['Geist_Mono',monospace] text-[9px] tracking-[0.4em] uppercase text-[#8a6520]/60">
             ROOM {project.index}
           </span>
-          <div className="h-px w-4 bg-[#c49a52]/15" />
-          <span className="font-['Geist_Mono',monospace] text-[9px] tracking-[0.25em] uppercase text-[#2a2a2a]">
+          <div className="h-px w-4 bg-[#8a6520]/20" />
+          <span className="font-['Geist_Mono',monospace] text-[9px] tracking-[0.25em] uppercase text-[#b8b0a2]">
             {WING}
           </span>
           {isActive ? (
-            <span className="ml-auto font-['Geist_Mono',monospace] text-[8px] tracking-[0.22em] uppercase text-[#5c4a31]">
+            <span className="ml-auto font-['Geist_Mono',monospace] text-[8px] tracking-[0.22em] uppercase text-[#9a8e7e]">
               ON VIEW
             </span>
           ) : null}
@@ -146,24 +148,24 @@ export default function MasterpieceRoom({
                   {project.detail.year}
                 </span>
               </div>
-              <h2 className="mb-4 font-['Geist_Sans',sans-serif] text-4xl font-semibold leading-[1.02] tracking-[-0.04em] text-[#f0ebe0] md:text-5xl">
+              <h2 className="mb-4 font-['Geist_Sans',sans-serif] text-4xl font-semibold leading-[1.02] tracking-[-0.04em] text-[#1a1510] md:text-5xl">
                 {project.title}
               </h2>
-              <p className="mb-5 max-w-2xl font-['Geist_Sans',sans-serif] text-[17px] leading-relaxed text-[#b4a58f]">
+              <p className="mb-5 max-w-2xl font-['Geist_Sans',sans-serif] text-[17px] leading-relaxed text-[#5a5040]">
                 {project.tagline}
               </p>
-              <p className="font-['Geist_Mono',monospace] text-[10px] leading-relaxed tracking-wide text-[#5a5040]">
+              <p className="font-['Geist_Mono',monospace] text-[10px] leading-relaxed tracking-wide text-[#9a8e7e]">
                 {note}
               </p>
             </div>
 
-            <div className="overflow-hidden rounded-[28px] border border-[#21180d] bg-[#090909]/95 shadow-[0_0_0_1px_rgba(196,154,82,0.04),0_40px_120px_rgba(0,0,0,0.35)]">
-              <div className="flex items-center justify-between border-b border-[#17120b] px-5 py-4">
+            <div className="overflow-hidden rounded-[28px] border border-[#d6cfc0] bg-[#ede7db] shadow-[0_0_0_1px_rgba(138,101,32,0.06),0_8px_32px_rgba(26,21,16,0.08)]">
+              <div className="flex items-center justify-between border-b border-[#e2dcd0] px-5 py-4">
                 <div>
-                  <p className="font-['Geist_Mono',monospace] text-[8px] tracking-[0.22em] uppercase text-[#c49a52]/55">
+                  <p className="font-['Geist_Mono',monospace] text-[8px] tracking-[0.22em] uppercase text-[#8a6520]/70">
                     Masterpiece Room
                   </p>
-                  <p className="mt-1 font-['Geist_Mono',monospace] text-[10px] tracking-[0.14em] uppercase text-[#4d3e2a]">
+                  <p className="mt-1 font-['Geist_Mono',monospace] text-[10px] tracking-[0.14em] uppercase text-[#9a8e7e]">
                     End-to-end autonomous application engine
                   </p>
                 </div>
@@ -172,7 +174,7 @@ export default function MasterpieceRoom({
                   aria-expanded={fieldNotesOpen}
                   aria-controls={`${project.id}-field-notes`}
                   onClick={() => setFieldNotesOpen((open) => !open)}
-                  className="font-['Geist_Mono',monospace] text-[10px] tracking-[0.18em] uppercase text-[#8a7a63] transition-colors hover:text-[#c49a52]"
+                  className="font-['Geist_Mono',monospace] text-[10px] tracking-[0.18em] uppercase text-[#9a8e7e] transition-colors hover:text-[#8a6520]"
                 >
                   {fieldNotesOpen ? "Hide field notes" : "Show field notes"}
                 </button>
@@ -215,54 +217,54 @@ export default function MasterpieceRoom({
                 transition={
                   reduceMotion ? { duration: 0 } : { duration: 0.24, ease: "easeOut" }
                 }
-                className="overflow-hidden border-t border-[#14110d]"
+                className="overflow-hidden border-t border-[#e2dcd0]"
               >
                 <div className="grid gap-4 px-5 py-4 md:grid-cols-3">
                   <div>
-                    <p className="mb-1 font-['Geist_Mono',monospace] text-[8px] tracking-[0.22em] uppercase text-[#c49a52]/50">
+                    <p className="mb-1 font-['Geist_Mono',monospace] text-[8px] tracking-[0.22em] uppercase text-[#8a6520]/65">
                       Intake
                     </p>
-                    <p className="font-['Geist_Sans',sans-serif] text-xs leading-relaxed text-[#7a6d5d]">
+                    <p className="font-['Geist_Sans',sans-serif] text-xs leading-relaxed text-[#7a6e60]">
                       Nightly crawlers scan ATS boards and remove low-signal roles before they ever reach review.
                     </p>
                   </div>
                   <div>
-                    <p className="mb-1 font-['Geist_Mono',monospace] text-[8px] tracking-[0.22em] uppercase text-[#c49a52]/50">
+                    <p className="mb-1 font-['Geist_Mono',monospace] text-[8px] tracking-[0.22em] uppercase text-[#8a6520]/65">
                       Evaluation
                     </p>
-                    <p className="font-['Geist_Sans',sans-serif] text-xs leading-relaxed text-[#7a6d5d]">
+                    <p className="font-['Geist_Sans',sans-serif] text-xs leading-relaxed text-[#7a6e60]">
                       Claude scores fit across domain, seniority, sponsorship, and stack to surface only viable applications.
                     </p>
                   </div>
                   <div>
-                    <p className="mb-1 font-['Geist_Mono',monospace] text-[8px] tracking-[0.22em] uppercase text-[#c49a52]/50">
+                    <p className="mb-1 font-['Geist_Mono',monospace] text-[8px] tracking-[0.22em] uppercase text-[#8a6520]/65">
                       Execution
                     </p>
-                    <p className="font-['Geist_Sans',sans-serif] text-xs leading-relaxed text-[#7a6d5d]">
+                    <p className="font-['Geist_Sans',sans-serif] text-xs leading-relaxed text-[#7a6e60]">
                       High-grade roles trigger tailored CV generation and application drafting with a portable TSV state layer.
                     </p>
                   </div>
                   <div>
-                    <p className="mb-1 font-['Geist_Mono',monospace] text-[8px] tracking-[0.22em] uppercase text-[#c49a52]/50">
+                    <p className="mb-1 font-['Geist_Mono',monospace] text-[8px] tracking-[0.22em] uppercase text-[#8a6520]/65">
                       Trigger
                     </p>
-                    <p className="font-['Geist_Sans',sans-serif] text-xs leading-relaxed text-[#7a6d5d]">
+                    <p className="font-['Geist_Sans',sans-serif] text-xs leading-relaxed text-[#7a6e60]">
                       Built to remove repetitive job-search triage and reserve human judgment for genuinely strong opportunities.
                     </p>
                   </div>
                   <div>
-                    <p className="mb-1 font-['Geist_Mono',monospace] text-[8px] tracking-[0.22em] uppercase text-[#c49a52]/50">
+                    <p className="mb-1 font-['Geist_Mono',monospace] text-[8px] tracking-[0.22em] uppercase text-[#8a6520]/65">
                       Constraint
                     </p>
-                    <p className="font-['Geist_Sans',sans-serif] text-xs leading-relaxed text-[#7a6d5d]">
+                    <p className="font-['Geist_Sans',sans-serif] text-xs leading-relaxed text-[#7a6e60]">
                       Needed to stay cheap, inspectable, and resilient, so the orchestration logic lives in Python with flat-file state.
                     </p>
                   </div>
                   <div>
-                    <p className="mb-1 font-['Geist_Mono',monospace] text-[8px] tracking-[0.22em] uppercase text-[#c49a52]/50">
+                    <p className="mb-1 font-['Geist_Mono',monospace] text-[8px] tracking-[0.22em] uppercase text-[#8a6520]/65">
                       Outcome
                     </p>
-                    <p className="font-['Geist_Sans',sans-serif] text-xs leading-relaxed text-[#7a6d5d]">
+                    <p className="font-['Geist_Sans',sans-serif] text-xs leading-relaxed text-[#7a6e60]">
                       The installation now reads like a finished artifact rather than a teaser card, which is what this room needed.
                     </p>
                   </div>
@@ -277,36 +279,36 @@ export default function MasterpieceRoom({
             transition={{ duration: 0.65, delay: 0.18 }}
             className="space-y-5"
           >
-            <div className="rounded-lg border border-[#17120d] bg-[#0a0a0a]/95 p-5">
-              <p className="mb-2 font-['Geist_Mono',monospace] text-[8px] tracking-[0.24em] uppercase text-[#c49a52]/50">
+            <div className="rounded-lg border border-[#d6cfc0] bg-[#ede7db] p-5">
+              <p className="mb-2 font-['Geist_Mono',monospace] text-[8px] tracking-[0.24em] uppercase text-[#8a6520]/65">
                 Exhibit details
               </p>
               <dl className="space-y-3">
                 <div>
-                  <dt className="font-['Geist_Mono',monospace] text-[8px] tracking-[0.18em] uppercase text-[#3a3020]">
+                  <dt className="font-['Geist_Mono',monospace] text-[8px] tracking-[0.18em] uppercase text-[#a09486]">
                     Year
                   </dt>
-                  <dd className="font-['Geist_Sans',sans-serif] text-sm text-[#d5c9b6]">
+                  <dd className="font-['Geist_Sans',sans-serif] text-sm text-[#1a1510]">
                     {project.detail.year}
                   </dd>
                 </div>
                 <div>
-                  <dt className="font-['Geist_Mono',monospace] text-[8px] tracking-[0.18em] uppercase text-[#3a3020]">
+                  <dt className="font-['Geist_Mono',monospace] text-[8px] tracking-[0.18em] uppercase text-[#a09486]">
                     Role
                   </dt>
-                  <dd className="font-['Geist_Sans',sans-serif] text-sm text-[#d5c9b6]">
+                  <dd className="font-['Geist_Sans',sans-serif] text-sm text-[#1a1510]">
                     {project.detail.role}
                   </dd>
                 </div>
                 <div>
-                  <dt className="font-['Geist_Mono',monospace] text-[8px] tracking-[0.18em] uppercase text-[#3a3020]">
+                  <dt className="font-['Geist_Mono',monospace] text-[8px] tracking-[0.18em] uppercase text-[#a09486]">
                     Tags
                   </dt>
                   <dd className="flex flex-wrap gap-2 pt-1">
                     {project.tags.map((tag) => (
                       <span
                         key={tag}
-                        className="rounded-sm border border-[#1c1710] bg-[#090909] px-2.5 py-1 font-['Geist_Mono',monospace] text-[9px] uppercase tracking-wider text-[#7b6b55]"
+                        className="rounded-sm border border-[#d6cfc0] bg-[#e8e2d6] px-2.5 py-1 font-['Geist_Mono',monospace] text-[9px] uppercase tracking-wider text-[#7a6e60]"
                       >
                         {tag}
                       </span>
@@ -316,16 +318,16 @@ export default function MasterpieceRoom({
               </dl>
             </div>
 
-            <div className="rounded-lg border border-[#171717] bg-[#0a0a0a]/90 p-5">
+            <div className="rounded-lg border border-[#d6cfc0] bg-[#ede7db] p-5">
               <button
                 type="button"
                 aria-expanded={notesOpen}
                 aria-controls={`${project.id}-process-notes`}
                 onClick={() => setNotesOpen((open) => !open)}
-                className="inline-flex items-center gap-3 font-['Geist_Mono',monospace] text-[10px] tracking-[0.18em] uppercase text-[#8a7a63] transition-colors hover:text-[#c49a52]"
+                className="inline-flex items-center gap-3 font-['Geist_Mono',monospace] text-[10px] tracking-[0.18em] uppercase text-[#9a8e7e] transition-colors hover:text-[#8a6520]"
               >
                 <span>Process notes</span>
-                <span className="text-[#4a4030]">{notesOpen ? "−" : "+"}</span>
+                <span className="text-[#c4bdb0]">{notesOpen ? "−" : "+"}</span>
               </button>
 
               <motion.div
@@ -343,26 +345,26 @@ export default function MasterpieceRoom({
               >
                 <dl className="space-y-3">
                   <div>
-                    <dt className="mb-1 font-['Geist_Mono',monospace] text-[8px] tracking-[0.22em] uppercase text-[#c49a52]/55">
+                    <dt className="mb-1 font-['Geist_Mono',monospace] text-[8px] tracking-[0.22em] uppercase text-[#8a6520]/65">
                       Problem
                     </dt>
-                    <dd className="font-['Geist_Sans',sans-serif] text-xs leading-relaxed text-[#6f6556]">
+                    <dd className="font-['Geist_Sans',sans-serif] text-xs leading-relaxed text-[#7a6e60]">
                       {project.detail.problem}
                     </dd>
                   </div>
                   <div>
-                    <dt className="mb-1 font-['Geist_Mono',monospace] text-[8px] tracking-[0.22em] uppercase text-[#c49a52]/55">
+                    <dt className="mb-1 font-['Geist_Mono',monospace] text-[8px] tracking-[0.22em] uppercase text-[#8a6520]/65">
                       Approach
                     </dt>
-                    <dd className="font-['Geist_Sans',sans-serif] text-xs leading-relaxed text-[#6f6556]">
+                    <dd className="font-['Geist_Sans',sans-serif] text-xs leading-relaxed text-[#7a6e60]">
                       {project.detail.approach}
                     </dd>
                   </div>
                   <div>
-                    <dt className="mb-1 font-['Geist_Mono',monospace] text-[8px] tracking-[0.22em] uppercase text-[#c49a52]/55">
+                    <dt className="mb-1 font-['Geist_Mono',monospace] text-[8px] tracking-[0.22em] uppercase text-[#8a6520]/65">
                       Result
                     </dt>
-                    <dd className="font-['Geist_Sans',sans-serif] text-xs leading-relaxed text-[#6f6556]">
+                    <dd className="font-['Geist_Sans',sans-serif] text-xs leading-relaxed text-[#7a6e60]">
                       {project.detail.result}
                     </dd>
                   </div>
@@ -372,7 +374,7 @@ export default function MasterpieceRoom({
 
             <ExhibitionLink
               href={project.href}
-              className="inline-flex items-center gap-3 rounded border border-[#c49a52]/25 px-5 py-2.5 font-['Geist_Mono',monospace] text-xs uppercase tracking-[0.15em] text-[#c49a52] transition-all duration-200 hover:border-[#c49a52]/70 hover:bg-[#c49a52]/5"
+              className="inline-flex items-center gap-3 rounded border border-[#8a6520]/35 px-5 py-2.5 font-['Geist_Mono',monospace] text-xs uppercase tracking-[0.15em] text-[#8a6520] transition-all duration-200 hover:border-[#8a6520]/70 hover:bg-[#8a6520]/5"
             >
               <span>Enter Exhibition</span>
               <span>→</span>

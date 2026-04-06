@@ -120,25 +120,25 @@ export default function FloorPlan({
   return (
     <section
       id="floor-plan"
-      className="relative overflow-hidden bg-[#080808] py-24 px-6 md:px-10"
-      style={{ borderTop: "1px solid #0e0e0e" }}
+      className="relative overflow-hidden bg-[#f4efe7] py-24 px-6 md:px-10"
+      style={{ borderTop: "1px solid #e8e2d6" }}
     >
       <div
         aria-hidden="true"
         className="absolute inset-0"
         style={{
           background:
-            "linear-gradient(180deg, rgba(240,235,224,0.02), transparent 22%, transparent 78%, rgba(196,154,82,0.025)), radial-gradient(circle at 50% 16%, rgba(196,154,82,0.06), transparent 0 22%)",
+            "linear-gradient(180deg, rgba(26,21,16,0.015), transparent 22%, transparent 78%, rgba(138,101,32,0.02)), radial-gradient(circle at 50% 16%, rgba(138,101,32,0.04), transparent 0 22%)",
           opacity: isActive ? 1 : 0.78,
           transition: "opacity 220ms ease",
         }}
       />
       <div
         aria-hidden="true"
-        className="absolute inset-x-[10%] bottom-0 h-[28%] opacity-[0.07]"
+        className="absolute inset-x-[10%] bottom-0 h-[28%] opacity-[0.12]"
         style={{
           backgroundImage:
-            "linear-gradient(90deg, rgba(240,235,224,0.03) 1px, transparent 1px), linear-gradient(rgba(240,235,224,0.03) 1px, transparent 1px)",
+            "linear-gradient(90deg, rgba(26,21,16,0.05) 1px, transparent 1px), linear-gradient(rgba(26,21,16,0.05) 1px, transparent 1px)",
           backgroundSize: "42px 20px",
           clipPath: "polygon(12% 0%, 88% 0%, 100% 100%, 0% 100%)",
         }}
@@ -146,15 +146,15 @@ export default function FloorPlan({
       <div className="max-w-7xl mx-auto">
         <div className="mb-10" ref={ref}>
           <div className="flex items-center gap-3 mb-3">
-            <div className="h-px w-5 bg-[#c49a52]/30" />
-            <p className="font-['Geist_Mono',monospace] text-[9px] tracking-[0.35em] uppercase text-[#c49a52]/60">
+            <div className="h-px w-5 bg-[#8a6520]/30" />
+            <p className="font-['Geist_Mono',monospace] text-[9px] tracking-[0.35em] uppercase text-[#8a6520]/70">
               GROUND FLOOR · COLLECTION MAP
             </p>
           </div>
-          <h2 className="font-['Geist_Sans',sans-serif] text-xl md:text-2xl font-semibold text-[#f0ebe0] tracking-[-0.02em]">
+          <h2 className="font-['Geist_Sans',sans-serif] text-xl md:text-2xl font-semibold text-[#1a1510] tracking-[-0.02em]">
             Floor Plan
           </h2>
-          <p className="font-['Geist_Sans',sans-serif] text-sm text-[#685e51] mt-1.5">
+          <p className="font-['Geist_Sans',sans-serif] text-sm text-[#7a6e60] mt-1.5">
             Choose a wing, begin a route, or browse freely through the collection.
           </p>
         </div>
@@ -174,8 +174,8 @@ export default function FloorPlan({
             >
               <polygon
                 points={`${PL + 24},${PT + 26} ${PL + PLOT_W - 16},${PT} ${PL + PLOT_W},${PT + PLOT_H - 18} ${PL},${PT + PLOT_H}`}
-                fill="rgba(240,235,224,0.015)"
-                stroke="#191817"
+                fill="rgba(26,21,16,0.03)"
+                stroke="#d0c9bc"
                 strokeWidth="1"
               />
 
@@ -185,7 +185,7 @@ export default function FloorPlan({
                 style={{
                   fontFamily: "'Geist Mono', monospace",
                   fontSize: "8px",
-                  fill: "#3d362d",
+                  fill: "#a09486",
                   letterSpacing: "0.15em",
                 }}
               >
@@ -198,7 +198,7 @@ export default function FloorPlan({
                 width={PLOT_W}
                 height={PLOT_H}
                 fill="none"
-                stroke="#262220"
+                stroke="#c8c2b6"
                 strokeWidth="1"
               />
 
@@ -209,7 +209,7 @@ export default function FloorPlan({
                     y1={PT + t * 8}
                     x2={PL + t * PLOT_W}
                     y2={PT + PLOT_H}
-                    stroke="#1a1a1a"
+                    stroke="#ddd7cc"
                     strokeWidth="1"
                   />
                   <line
@@ -217,7 +217,7 @@ export default function FloorPlan({
                     y1={PT + t * PLOT_H}
                     x2={PL + PLOT_W}
                     y2={PT + t * PLOT_H - t * 10}
-                    stroke="#1a1a1a"
+                    stroke="#ddd7cc"
                     strokeWidth="1"
                   />
                 </g>
@@ -229,7 +229,7 @@ export default function FloorPlan({
                 style={{
                   fontFamily: "'Geist Mono', monospace",
                   fontSize: "8px",
-                  fill: "#3b342c",
+                  fill: "#a09486",
                   letterSpacing: "0.12em",
                 }}
               >
@@ -242,7 +242,7 @@ export default function FloorPlan({
                 style={{
                   fontFamily: "'Geist Mono', monospace",
                   fontSize: "8px",
-                  fill: "#3b342c",
+                  fill: "#a09486",
                   letterSpacing: "0.12em",
                 }}
               >
@@ -255,7 +255,7 @@ export default function FloorPlan({
                 style={{
                   fontFamily: "'Geist Mono', monospace",
                   fontSize: "7.2px",
-                  fill: "#3b342c",
+                  fill: "#a09486",
                   letterSpacing: "0.12em",
                 }}
               >
@@ -301,14 +301,14 @@ export default function FloorPlan({
                       cy={space.floorY}
                       rx={14}
                       ry={5}
-                      fill="rgba(196,154,82,0.08)"
+                      fill="rgba(138,101,32,0.08)"
                     />
                     <line
                       x1={space.floorX}
                       y1={space.floorY}
                       x2={space.x}
                       y2={space.y}
-                      stroke="#6d5738"
+                      stroke="#c4bca8"
                       strokeWidth="1.1"
                       opacity={0.68}
                     />
@@ -317,7 +317,7 @@ export default function FloorPlan({
                       cy={space.y}
                       r={18}
                       fill="none"
-                      stroke="#c49a52"
+                      stroke="#8a6520"
                       strokeWidth="1"
                       opacity={isHovered || isActive ? 0.25 : 0}
                     />
@@ -325,15 +325,15 @@ export default function FloorPlan({
                       cx={space.x}
                       cy={space.y}
                       r={isHovered ? 9 : isActive ? 8 : 6.5}
-                      fill={isHovered || isActive ? "#c49a52" : "#2a2010"}
-                      stroke={isHovered || isActive ? "#c49a52" : "#3a3020"}
+                      fill={isHovered || isActive ? "#8a6520" : "#e8e2d6"}
+                      stroke={isHovered || isActive ? "#8a6520" : "#c8c2b6"}
                       strokeWidth="1.4"
                     />
                     <circle
                       cx={space.x}
                       cy={space.y}
                       r={isHovered || isActive ? 3 : 2}
-                      fill="#f3e7d2"
+                      fill={isHovered || isActive ? "#f4efe7" : "#8a7060"}
                       opacity={0.9}
                     />
                     <text
@@ -343,7 +343,7 @@ export default function FloorPlan({
                       style={{
                         fontFamily: "'Geist Mono', monospace",
                         fontSize: "7.5px",
-                        fill: isHovered || isActive ? "#c49a52" : "#4f473d",
+                        fill: isHovered || isActive ? "#8a6520" : "#a09486",
                         letterSpacing: "0.18em",
                       }}
                     >
@@ -356,7 +356,7 @@ export default function FloorPlan({
                       style={{
                         fontFamily: "'Geist Mono', monospace",
                         fontSize: "9px",
-                        fill: isHovered || isActive ? "#f0ebe0" : "#766958",
+                        fill: isHovered || isActive ? "#1a1510" : "#7a6e60",
                         letterSpacing: "0.06em",
                       }}
                     >
@@ -378,7 +378,7 @@ export default function FloorPlan({
                       y1={space.y}
                       x2={endX}
                       y2={endY}
-                      stroke="#c49a52"
+                      stroke="#8a6520"
                       strokeWidth="1.5"
                       strokeDasharray="6 5"
                       opacity="0.45"
@@ -391,7 +391,7 @@ export default function FloorPlan({
                         repeatCount="indefinite"
                       />
                     </line>
-                    <circle cx={endX} cy={endY} r="4" fill="#c49a52" opacity="0.9" />
+                    <circle cx={endX} cy={endY} r="4" fill="#8a6520" opacity="0.9" />
                     <text
                       x={endX - 10}
                       y={endY - 10}
@@ -399,7 +399,7 @@ export default function FloorPlan({
                       style={{
                         fontFamily: "'Geist Mono', monospace",
                         fontSize: "7px",
-                        fill: "#c49a52",
+                        fill: "#8a6520",
                         letterSpacing: "0.16em",
                       }}
                     >
@@ -423,22 +423,22 @@ export default function FloorPlan({
                 initial={{ opacity: 0, y: 4 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.18 }}
-                className="rounded border border-[#1e1e1e] bg-[#0c0c0c] p-5"
+                className="rounded border border-[#d6cfc0] bg-[#ede7db] p-5"
               >
-                <p className="font-['Geist_Mono',monospace] text-[8px] tracking-[0.3em] uppercase text-[#c49a52]/60 mb-1">
+                <p className="font-['Geist_Mono',monospace] text-[8px] tracking-[0.3em] uppercase text-[#8a6520]/70 mb-1">
                   {WINGS[focusedProject.id]}
                 </p>
-                <p className="font-['Geist_Mono',monospace] text-sm text-[#f0ebe0] mb-2 tracking-tight">
+                <p className="font-['Geist_Mono',monospace] text-sm text-[#1a1510] mb-2 tracking-tight">
                   {focusedProject.title}
                 </p>
-                <p className="font-['Geist_Sans',sans-serif] text-xs text-[#7a7060] leading-relaxed mb-4">
+                <p className="font-['Geist_Sans',sans-serif] text-xs text-[#7a6e60] leading-relaxed mb-4">
                   {focusedProject.tagline}
                 </p>
                 <div className="flex flex-wrap gap-1.5 mb-4">
                   {focusedProject.tags.map((tag) => (
                     <span
                       key={tag}
-                      className="font-['Geist_Mono',monospace] text-[8px] tracking-wider uppercase px-2 py-0.5 border border-[#1e1e1e] text-[#3a3020] rounded"
+                      className="font-['Geist_Mono',monospace] text-[8px] tracking-wider uppercase px-2 py-0.5 border border-[#d6cfc0] text-[#9a8e7e] rounded"
                     >
                       {tag}
                     </span>
@@ -446,40 +446,40 @@ export default function FloorPlan({
                 </div>
                 <button
                   onClick={() => scrollToRoom(focusedProject.id)}
-                  className="font-['Geist_Mono',monospace] text-[9px] tracking-[0.2em] uppercase text-[#c49a52] hover:text-[#f0ebe0] transition-colors"
+                  className="font-['Geist_Mono',monospace] text-[9px] tracking-[0.2em] uppercase text-[#8a6520] hover:text-[#1a1510] transition-colors"
                 >
                   Enter room →
                 </button>
                 <button
                   onClick={() => beginRoute(focusedProject.id)}
-                  className="mt-3 block font-['Geist_Mono',monospace] text-[9px] tracking-[0.2em] uppercase text-[#7e6c55] hover:text-[#c49a52] transition-colors"
+                  className="mt-3 block font-['Geist_Mono',monospace] text-[9px] tracking-[0.2em] uppercase text-[#9a8e7e] hover:text-[#8a6520] transition-colors"
                 >
                   Continue through collection
                 </button>
               </motion.div>
             ) : (
-              <div className="rounded border border-[#141414] p-5 space-y-3">
-                <p className="font-['Geist_Mono',monospace] text-[8px] tracking-[0.25em] uppercase text-[#252525]">
+              <div className="rounded border border-[#e2dcd0] p-5 space-y-3">
+                <p className="font-['Geist_Mono',monospace] text-[8px] tracking-[0.25em] uppercase text-[#b8b0a2]">
                   DIRECTORY NOTES
                 </p>
-                <p className="font-['Geist_Sans',sans-serif] text-xs text-[#4f473c] leading-relaxed">
+                <p className="font-['Geist_Sans',sans-serif] text-xs text-[#7a6e60] leading-relaxed">
                   Each point marks a wing. Height suggests exhibit depth. Select a wing to begin a route or enter freely.
                 </p>
               </div>
             )}
 
-            <div className="mt-5 space-y-2 rounded border border-[#171513] bg-[#090909]/92 p-4">
+            <div className="mt-5 space-y-2 rounded border border-[#e2dcd0] bg-[#ede7db]/80 p-4">
               {projects.map((project) => (
                 <button
                   key={project.id}
                   type="button"
                   onClick={() => beginRoute(project.id)}
-                  className="flex w-full items-center justify-between rounded-md border border-transparent px-2 py-2 text-left transition-colors hover:border-[#2b241a] hover:bg-[#0d0d0d]"
+                  className="flex w-full items-center justify-between rounded-md border border-transparent px-2 py-2 text-left transition-colors hover:border-[#d6cfc0] hover:bg-[#e8e2d6]"
                 >
-                  <span className="font-['Geist_Mono',monospace] text-[9px] uppercase tracking-[0.18em] text-[#8d7b62]">
+                  <span className="font-['Geist_Mono',monospace] text-[9px] uppercase tracking-[0.18em] text-[#7a6e60]">
                     {ROUTE_LABELS[project.id]}
                   </span>
-                  <span className="font-['Geist_Mono',monospace] text-[9px] uppercase tracking-[0.18em] text-[#4f4332]">
+                  <span className="font-['Geist_Mono',monospace] text-[9px] uppercase tracking-[0.18em] text-[#b0a898]">
                     {PROJECT_META[project.id].routeHint}
                   </span>
                 </button>

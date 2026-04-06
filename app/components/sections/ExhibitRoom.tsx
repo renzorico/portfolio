@@ -66,12 +66,12 @@ const ROOM_COPY: Partial<
     roomTone: "archival rhetoric",
     teaserLabel: "Speech field",
     teaserHeight: "h-64 md:h-72",
-    taglineClassName: "text-[17px] text-[#c4b8a2] leading-relaxed",
+    taglineClassName: "text-[17px] text-[#7a6e60] leading-relaxed",
     noteClassName:
-      "font-['Geist_Mono',monospace] text-[10px] text-[#7b6d5c] tracking-wide mb-6 leading-relaxed",
+      "font-['Geist_Mono',monospace] text-[10px] text-[#8a7060] tracking-wide mb-6 leading-relaxed",
     curatorClassName:
-      "font-['Geist_Sans',sans-serif] text-[13px] text-[#7d7161] leading-relaxed italic",
-    plaqueRoleClassName: "text-[#5c5142]",
+      "font-['Geist_Sans',sans-serif] text-[13px] text-[#7a6e60] leading-relaxed italic",
+    plaqueRoleClassName: "text-[#8a7060]",
   },
   "no-botes-tu-voto": {
     threshold:
@@ -120,39 +120,39 @@ const ATMOSPHERES: Record<
   { panel: string; overlay: string; plaque: string; note: string }
 > = {
   "ds-radar": {
-    panel: "from-[#0c0b09] via-[#0a0a09] to-[#080808]",
+    panel: "from-[#f0ece4] via-[#ede9e1] to-[#e9e4dc]",
     overlay:
-      "linear-gradient(180deg, rgba(196,154,82,0.04), transparent 35%, transparent 65%, rgba(196,154,82,0.03)), linear-gradient(90deg, rgba(240,235,224,0.035) 1px, transparent 1px), linear-gradient(rgba(240,235,224,0.025) 1px, transparent 1px)",
-    plaque: "border-[#201911] bg-[#0a0908]",
-    note: "border-[#c49a52]/20",
+      "linear-gradient(180deg, rgba(138,101,32,0.04), transparent 35%, transparent 65%, rgba(138,101,32,0.03)), linear-gradient(90deg, rgba(26,21,16,0.035) 1px, transparent 1px), linear-gradient(rgba(26,21,16,0.025) 1px, transparent 1px)",
+    plaque: "border-[#d6cfc0] bg-[#ede7db]",
+    note: "border-[#8a6520]/20",
   },
   "un-speeches": {
-    panel: "from-[#0b0a09] via-[#090909] to-[#070707]",
+    panel: "from-[#f0ece3] via-[#ece8e0] to-[#e8e3db]",
     overlay:
-      "radial-gradient(circle at 20% 25%, rgba(196,154,82,0.055), transparent 0 18%), radial-gradient(circle at 72% 62%, rgba(240,235,224,0.04), transparent 0 14%), radial-gradient(circle at 38% 78%, rgba(196,154,82,0.03), transparent 0 12%)",
-    plaque: "border-[#1b1a18] bg-[#090909]",
-    note: "border-[#c49a52]/16",
+      "radial-gradient(circle at 20% 25%, rgba(138,101,32,0.055), transparent 0 18%), radial-gradient(circle at 72% 62%, rgba(26,21,16,0.04), transparent 0 14%), radial-gradient(circle at 38% 78%, rgba(138,101,32,0.03), transparent 0 12%)",
+    plaque: "border-[#d6cfc0] bg-[#ede7db]",
+    note: "border-[#8a6520]/16",
   },
   "no-botes-tu-voto": {
-    panel: "from-[#0c0a09] via-[#090909] to-[#080707]",
+    panel: "from-[#f0ece4] via-[#ece8e0] to-[#e9e4dc]",
     overlay:
-      "linear-gradient(0deg, rgba(196,154,82,0.035), transparent 40%), linear-gradient(90deg, transparent 0 8px, rgba(240,235,224,0.02) 8px 9px, transparent 9px 17px)",
-    plaque: "border-[#201813] bg-[#090909]",
-    note: "border-[#c49a52]/18",
+      "linear-gradient(0deg, rgba(138,101,32,0.035), transparent 40%), linear-gradient(90deg, transparent 0 8px, rgba(26,21,16,0.02) 8px 9px, transparent 9px 17px)",
+    plaque: "border-[#d6cfc0] bg-[#ede7db]",
+    note: "border-[#8a6520]/18",
   },
   "london-bible": {
-    panel: "from-[#0b0b0a] via-[#090909] to-[#070808]",
+    panel: "from-[#efebe3] via-[#ece8e0] to-[#e9e4dd]",
     overlay:
-      "linear-gradient(90deg, rgba(240,235,224,0.03) 1px, transparent 1px), linear-gradient(rgba(240,235,224,0.018) 1px, transparent 1px), radial-gradient(circle at 80% 20%, rgba(196,154,82,0.04), transparent 0 18%)",
-    plaque: "border-[#16191a] bg-[#090909]",
-    note: "border-[#c49a52]/16",
+      "linear-gradient(90deg, rgba(26,21,16,0.03) 1px, transparent 1px), linear-gradient(rgba(26,21,16,0.018) 1px, transparent 1px), radial-gradient(circle at 80% 20%, rgba(138,101,32,0.04), transparent 0 18%)",
+    plaque: "border-[#d6cfc0] bg-[#ede7db]",
+    note: "border-[#8a6520]/16",
   },
   "bjj-universe": {
-    panel: "from-[#0a0b0c] via-[#090909] to-[#070808]",
+    panel: "from-[#eeebe4] via-[#ece8e0] to-[#e9e4dd]",
     overlay:
-      "radial-gradient(circle at 30% 40%, rgba(196,154,82,0.05), transparent 0 20%), radial-gradient(circle at 70% 60%, rgba(196,154,82,0.04), transparent 0 16%)",
-    plaque: "border-[#181a1b] bg-[#090909]",
-    note: "border-[#c49a52]/18",
+      "radial-gradient(circle at 30% 40%, rgba(138,101,32,0.05), transparent 0 20%), radial-gradient(circle at 70% 60%, rgba(138,101,32,0.04), transparent 0 16%)",
+    plaque: "border-[#d6cfc0] bg-[#ede7db]",
+    note: "border-[#8a6520]/18",
   },
 };
 
@@ -180,7 +180,7 @@ export default function ExhibitRoom({ project, index, isActive = false, onActive
       ref={ref}
       data-room-id={project.id}
       className="relative overflow-hidden py-20 md:py-24 px-6 md:px-10"
-      style={{ borderTop: "1px solid #0e0e0e" }}
+      style={{ borderTop: "1px solid #e8e2d6" }}
     >
       <div
         aria-hidden="true"
@@ -203,54 +203,56 @@ export default function ExhibitRoom({ project, index, isActive = false, onActive
         className="absolute inset-x-[10%] bottom-0 h-[26%] opacity-[0.1]"
         style={{
           backgroundImage:
-            "linear-gradient(90deg, rgba(240,235,224,0.035) 1px, transparent 1px), linear-gradient(rgba(240,235,224,0.03) 1px, transparent 1px)",
+            "linear-gradient(90deg, rgba(26,21,16,0.035) 1px, transparent 1px), linear-gradient(rgba(26,21,16,0.03) 1px, transparent 1px)",
           backgroundSize: "40px 22px",
           clipPath: "polygon(8% 0%, 92% 0%, 100% 100%, 0% 100%)",
         }}
       />
       <div
         aria-hidden="true"
-        className="absolute left-[9%] top-[10%] h-[66%] w-px bg-gradient-to-b from-transparent via-[#2c251b] to-transparent"
+        className="absolute left-[9%] top-[10%] h-[66%] w-px bg-gradient-to-b from-transparent via-[#c8c2b6] to-transparent"
       />
       <div
         aria-hidden="true"
-        className="absolute right-[9%] top-[10%] h-[66%] w-px bg-gradient-to-b from-transparent via-[#2c251b] to-transparent"
+        className="absolute right-[9%] top-[10%] h-[66%] w-px bg-gradient-to-b from-transparent via-[#c8c2b6] to-transparent"
       />
       <div className="relative max-w-7xl mx-auto">
-        <div className="relative z-10 mb-12 overflow-hidden rounded-[28px] border border-[#151312] bg-[#080808]/86 px-5 py-5 md:px-7">
+        <div
+          className="relative z-10 mb-12 overflow-hidden rounded-[28px] border border-[#d6cfc0] bg-[#ede7db]/86 px-5 py-5 md:px-7"
+        >
           <div
             aria-hidden="true"
             className="absolute inset-x-[10%] top-0 h-full opacity-[0.08]"
             style={{
               background:
-                "linear-gradient(180deg, rgba(240,235,224,0.06), transparent 18%, transparent 82%, rgba(240,235,224,0.04))",
+                "linear-gradient(180deg, rgba(26,21,16,0.04), transparent 18%, transparent 82%, rgba(26,21,16,0.03))",
               clipPath: "polygon(12% 0%, 88% 0%, 100% 100%, 0% 100%)",
             }}
           />
           <div className="relative flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
             <div>
-              <p className="font-['Geist_Mono',monospace] text-[8px] uppercase tracking-[0.34em] text-[#c49a52]/55">
+              <p className="font-['Geist_Mono',monospace] text-[8px] uppercase tracking-[0.34em] text-[#8a6520]/55">
                 Threshold marker
               </p>
-              <p className="mt-2 max-w-xl font-['Geist_Sans',sans-serif] text-sm leading-relaxed text-[#9e907b]">
+              <p className="mt-2 max-w-xl font-['Geist_Sans',sans-serif] text-sm leading-relaxed text-[#7a6e60]">
                 {roomCopy?.threshold ??
                   "A contained reveal before the room opens fully. The gallery narrows first so the exhibit arrives with a clearer sense of entry."}
               </p>
             </div>
             <div className="grid grid-cols-2 gap-4 text-right md:min-w-[240px]">
               <div>
-                <p className="font-['Geist_Mono',monospace] text-[8px] uppercase tracking-[0.18em] text-[#3a3020]">
+                <p className="font-['Geist_Mono',monospace] text-[8px] uppercase tracking-[0.18em] text-[#a09486]">
                   Wing
                 </p>
-                <p className="mt-1 font-['Geist_Mono',monospace] text-[10px] uppercase tracking-[0.14em] text-[#8b7b64]">
+                <p className="mt-1 font-['Geist_Mono',monospace] text-[10px] uppercase tracking-[0.14em] text-[#7a6e60]">
                   {wing}
                 </p>
               </div>
               <div>
-                <p className="font-['Geist_Mono',monospace] text-[8px] uppercase tracking-[0.18em] text-[#3a3020]">
+                <p className="font-['Geist_Mono',monospace] text-[8px] uppercase tracking-[0.18em] text-[#a09486]">
                   Room tone
                 </p>
-                <p className="mt-1 font-['Geist_Mono',monospace] text-[10px] uppercase tracking-[0.14em] text-[#8b7b64]">
+                <p className="mt-1 font-['Geist_Mono',monospace] text-[10px] uppercase tracking-[0.14em] text-[#7a6e60]">
                   {roomCopy?.roomTone ?? project.title.toLowerCase()}
                 </p>
               </div>
@@ -265,11 +267,11 @@ export default function ExhibitRoom({ project, index, isActive = false, onActive
           transition={{ duration: 0.5 }}
           className="relative z-10 flex items-center gap-3 mb-14"
         >
-          <span className="font-['Geist_Mono',monospace] text-[9px] tracking-[0.4em] uppercase text-[#c49a52]/50">
+          <span className="font-['Geist_Mono',monospace] text-[9px] tracking-[0.4em] uppercase text-[#8a6520]/50">
             ROOM {project.index}
           </span>
-          <div className="h-px w-4 bg-[#c49a52]/15" />
-          <span className="font-['Geist_Mono',monospace] text-[9px] tracking-[0.25em] uppercase text-[#2a2a2a]">
+          <div className="h-px w-4 bg-[#8a6520]/15" />
+          <span className="font-['Geist_Mono',monospace] text-[9px] tracking-[0.25em] uppercase text-[#9a8e7e]">
             {wing}
           </span>
         </motion.div>
@@ -287,29 +289,29 @@ export default function ExhibitRoom({ project, index, isActive = false, onActive
             transition={{ duration: 0.65, delay: 0.1 }}
             className="flex-1 max-w-xl"
           >
-            <div className="mb-6 inline-flex items-center gap-3 rounded-full border border-[#1a1816] bg-[#090909]/92 px-3 py-2">
-              <span className="font-['Geist_Mono',monospace] text-[8px] uppercase tracking-[0.22em] text-[#3f3426]">
+            <div className="mb-6 inline-flex items-center gap-3 rounded-full border border-[#d6cfc0] bg-[#ede7db]/92 px-3 py-2">
+              <span className="font-['Geist_Mono',monospace] text-[8px] uppercase tracking-[0.22em] text-[#9a8e7e]">
                 Entry plaque
               </span>
-              <span className="h-1 w-1 rounded-full bg-[#3f3426]" />
-              <span className="font-['Geist_Mono',monospace] text-[8px] uppercase tracking-[0.18em] text-[#786b5a]">
+              <span className="h-1 w-1 rounded-full bg-[#9a8e7e]" />
+              <span className="font-['Geist_Mono',monospace] text-[8px] uppercase tracking-[0.18em] text-[#7a6e60]">
                 {project.detail.year}
               </span>
             </div>
-            <h2 className="font-['Geist_Sans',sans-serif] text-3xl md:text-4xl font-semibold text-[#f0ebe0] tracking-[-0.03em] leading-[1.08] mb-4">
+            <h2 className="font-['Geist_Sans',sans-serif] text-3xl md:text-4xl font-semibold text-[#1a1510] tracking-[-0.03em] leading-[1.08] mb-4">
               {project.title}
             </h2>
 
             <p
               className={clsx(
-                "mb-6 font-['Geist_Sans',sans-serif] text-base leading-relaxed text-[#a89a85]",
+                "mb-6 font-['Geist_Sans',sans-serif] text-base leading-relaxed text-[#7a6e60]",
                 roomCopy?.taglineClassName
               )}
             >
               {project.tagline}
             </p>
 
-            <div className="h-px bg-[#181818] mb-6" />
+            <div className="h-px bg-[#e2dcd0] mb-6" />
 
             {/* Persona note */}
             <motion.p
@@ -318,7 +320,7 @@ export default function ExhibitRoom({ project, index, isActive = false, onActive
               animate={{ opacity: 1 }}
               transition={{ duration: 0.25 }}
               className={clsx(
-                "font-['Geist_Mono',monospace] text-[10px] text-[#665948] tracking-wide mb-6 leading-relaxed",
+                "font-['Geist_Mono',monospace] text-[10px] text-[#7a6e60] tracking-wide mb-6 leading-relaxed",
                 roomCopy?.noteClassName
               )}
             >
@@ -330,7 +332,7 @@ export default function ExhibitRoom({ project, index, isActive = false, onActive
               {project.tags.map((tag) => (
                 <span
                   key={tag}
-                  className="font-['Geist_Mono',monospace] text-[9px] tracking-wider uppercase px-2.5 py-1 border border-[#1a1a1a] text-[#4a4030] bg-[#090909] rounded-sm"
+                  className="font-['Geist_Mono',monospace] text-[9px] tracking-wider uppercase px-2.5 py-1 border border-[#d6cfc0] text-[#7a6e60] bg-[#e8e2d6] rounded-sm"
                 >
                   {tag}
                 </span>
@@ -339,12 +341,12 @@ export default function ExhibitRoom({ project, index, isActive = false, onActive
 
             {/* Curator's note */}
             <div className={clsx("border-l-2 pl-4 mb-8", atmosphere?.note)}>
-              <p className="font-['Geist_Mono',monospace] text-[8px] tracking-[0.25em] uppercase text-[#c49a52]/40 mb-2">
+              <p className="font-['Geist_Mono',monospace] text-[8px] tracking-[0.25em] uppercase text-[#8a6520]/40 mb-2">
                 CURATOR&apos;S NOTE
               </p>
               <p
                 className={clsx(
-                  "font-['Geist_Sans',sans-serif] text-xs text-[#615445] leading-relaxed italic",
+                  "font-['Geist_Sans',sans-serif] text-xs text-[#7a6e60] leading-relaxed italic",
                   roomCopy?.curatorClassName
                 )}
               >
@@ -358,10 +360,10 @@ export default function ExhibitRoom({ project, index, isActive = false, onActive
                 aria-expanded={notesOpen}
                 aria-controls={`${project.id}-process-notes`}
                 onClick={() => setNotesOpen((open) => !open)}
-                className="inline-flex items-center gap-3 font-['Geist_Mono',monospace] text-[10px] tracking-[0.18em] uppercase text-[#8a7a63] transition-colors hover:text-[#c49a52]"
+                className="inline-flex items-center gap-3 font-['Geist_Mono',monospace] text-[10px] tracking-[0.18em] uppercase text-[#7a6e60] transition-colors hover:text-[#8a6520]"
               >
                 <span>Process notes</span>
-                <span className="text-[#4a4030]">{notesOpen ? "−" : "+"}</span>
+                <span className="text-[#9a8e7e]">{notesOpen ? "−" : "+"}</span>
               </button>
 
               <motion.div
@@ -377,29 +379,29 @@ export default function ExhibitRoom({ project, index, isActive = false, onActive
                 }
                 className="overflow-hidden"
               >
-                <div className="rounded-md border border-[#171717] bg-[#0a0a0a]/90 p-4">
+                <div className="rounded-md border border-[#d6cfc0] bg-[#ede7db]/90 p-4">
                   <dl className="space-y-3">
                     <div>
-                      <dt className="font-['Geist_Mono',monospace] text-[8px] tracking-[0.22em] uppercase text-[#c49a52]/55 mb-1">
+                      <dt className="font-['Geist_Mono',monospace] text-[8px] tracking-[0.22em] uppercase text-[#8a6520]/55 mb-1">
                         Problem
                       </dt>
-                      <dd className="font-['Geist_Sans',sans-serif] text-xs leading-relaxed text-[#6f6556]">
+                      <dd className="font-['Geist_Sans',sans-serif] text-xs leading-relaxed text-[#7a6e60]">
                         {project.detail.problem}
                       </dd>
                     </div>
                     <div>
-                      <dt className="font-['Geist_Mono',monospace] text-[8px] tracking-[0.22em] uppercase text-[#c49a52]/55 mb-1">
+                      <dt className="font-['Geist_Mono',monospace] text-[8px] tracking-[0.22em] uppercase text-[#8a6520]/55 mb-1">
                         Approach
                       </dt>
-                      <dd className="font-['Geist_Sans',sans-serif] text-xs leading-relaxed text-[#6f6556]">
+                      <dd className="font-['Geist_Sans',sans-serif] text-xs leading-relaxed text-[#7a6e60]">
                         {project.detail.approach}
                       </dd>
                     </div>
                     <div>
-                      <dt className="font-['Geist_Mono',monospace] text-[8px] tracking-[0.22em] uppercase text-[#c49a52]/55 mb-1">
+                      <dt className="font-['Geist_Mono',monospace] text-[8px] tracking-[0.22em] uppercase text-[#8a6520]/55 mb-1">
                         Result
                       </dt>
-                      <dd className="font-['Geist_Sans',sans-serif] text-xs leading-relaxed text-[#6f6556]">
+                      <dd className="font-['Geist_Sans',sans-serif] text-xs leading-relaxed text-[#7a6e60]">
                         {project.detail.result}
                       </dd>
                     </div>
@@ -411,7 +413,7 @@ export default function ExhibitRoom({ project, index, isActive = false, onActive
             {/* CTA */}
             <ExhibitionLink
               href={project.href}
-              className="inline-flex items-center gap-3 font-['Geist_Mono',monospace] text-xs tracking-[0.15em] uppercase text-[#c49a52] border border-[#c49a52]/25 rounded px-5 py-2.5 hover:border-[#c49a52]/70 hover:bg-[#c49a52]/5 transition-all duration-200 group"
+              className="inline-flex items-center gap-3 font-['Geist_Mono',monospace] text-xs tracking-[0.15em] uppercase text-[#8a6520] border border-[#8a6520]/25 rounded px-5 py-2.5 hover:border-[#8a6520]/70 hover:bg-[#8a6520]/5 transition-all duration-200 group"
             >
               <span>Enter Exhibition</span>
               <span className="transition-transform duration-200 group-hover:translate-x-1">
@@ -435,7 +437,7 @@ export default function ExhibitRoom({ project, index, isActive = false, onActive
                 atmosphere?.plaque
               )}
               style={{
-                border: hovered ? "1px solid #2a2a2a" : "1px solid #181818",
+                border: hovered ? "1px solid #c8c2b6" : "1px solid #d6cfc0",
                 transition: "border-color 0.2s",
               }}
             >
@@ -444,7 +446,7 @@ export default function ExhibitRoom({ project, index, isActive = false, onActive
                 className="absolute inset-0 opacity-[0.08]"
                 style={{
                   background:
-                    "linear-gradient(180deg, rgba(240,235,224,0.08), transparent 14%, transparent 86%, rgba(240,235,224,0.05)), linear-gradient(90deg, rgba(240,235,224,0.05) 0, transparent 8%, transparent 92%, rgba(240,235,224,0.05) 100%)",
+                    "linear-gradient(180deg, rgba(26,21,16,0.05), transparent 14%, transparent 86%, rgba(26,21,16,0.03)), linear-gradient(90deg, rgba(26,21,16,0.04) 0, transparent 8%, transparent 92%, rgba(26,21,16,0.04) 100%)",
                 }}
               />
               {/* Teaser visualization */}
@@ -460,7 +462,7 @@ export default function ExhibitRoom({ project, index, isActive = false, onActive
                     className="absolute inset-x-8 top-4 h-16 rounded-full opacity-80 blur-2xl"
                     style={{
                       background:
-                        "radial-gradient(circle, rgba(196,154,82,0.18) 0%, rgba(196,154,82,0) 72%)",
+                        "radial-gradient(circle, rgba(138,101,32,0.15) 0%, rgba(138,101,32,0) 72%)",
                     }}
                   />
                 ) : null}
@@ -472,14 +474,14 @@ export default function ExhibitRoom({ project, index, isActive = false, onActive
               {/* Exhibit plaque */}
               <div
                 className="px-4 py-3 flex items-center justify-between"
-                style={{ borderTop: "1px solid #131313" }}
+                style={{ borderTop: "1px solid #e8e2d6" }}
               >
-                <span className="font-['Geist_Mono',monospace] text-[8px] tracking-[0.2em] uppercase text-[#5a4b38]">
+                <span className="font-['Geist_Mono',monospace] text-[8px] tracking-[0.2em] uppercase text-[#8a7060]">
                   {roomCopy?.teaserLabel ?? project.id} · {project.detail.year}
                 </span>
                 <span
                   className={clsx(
-                    "font-['Geist_Mono',monospace] text-[8px] tracking-[0.2em] uppercase text-[#3f372e]",
+                    "font-['Geist_Mono',monospace] text-[8px] tracking-[0.2em] uppercase text-[#9a8e7e]",
                     roomCopy?.plaqueRoleClassName
                   )}
                 >

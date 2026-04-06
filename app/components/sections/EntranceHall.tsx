@@ -36,14 +36,14 @@ export default function EntranceHall({ isActive = false, onActive }: EntranceHal
   return (
     <section
       id="entrance"
-      className="relative min-h-screen flex items-center overflow-hidden bg-[#080808]"
+      className="relative min-h-screen flex items-center overflow-hidden bg-[#f4efe7]"
     >
       {/* Museum grid backdrop */}
       <div
-        className="absolute inset-0 opacity-[0.022]"
+        className="absolute inset-0 opacity-[0.06]"
         style={{
           backgroundImage:
-            "linear-gradient(#f0ebe0 1px, transparent 1px), linear-gradient(90deg, #f0ebe0 1px, transparent 1px)",
+            "linear-gradient(#1a1510 1px, transparent 1px), linear-gradient(90deg, #1a1510 1px, transparent 1px)",
           backgroundSize: "60px 60px",
         }}
       />
@@ -53,7 +53,7 @@ export default function EntranceHall({ isActive = false, onActive }: EntranceHal
         className="absolute inset-x-[8%] bottom-0 h-[28%]"
         style={{
           background:
-            "linear-gradient(180deg, transparent 0%, rgba(12,12,12,0.1) 18%, rgba(196,154,82,0.08) 100%)",
+            "linear-gradient(180deg, transparent 0%, rgba(212,207,192,0.3) 18%, rgba(138,101,32,0.06) 100%)",
           clipPath: "polygon(18% 0%, 82% 0%, 100% 100%, 0% 100%)",
           opacity: isActive ? 1 : 0.72,
           transition: "opacity 220ms ease",
@@ -61,21 +61,21 @@ export default function EntranceHall({ isActive = false, onActive }: EntranceHal
       />
       <div
         aria-hidden="true"
-        className="absolute inset-x-[12%] bottom-0 h-[30%] opacity-[0.08]"
+        className="absolute inset-x-[12%] bottom-0 h-[30%] opacity-[0.12]"
         style={{
           backgroundImage:
-            "linear-gradient(90deg, rgba(240,235,224,0.035) 1px, transparent 1px), linear-gradient(rgba(240,235,224,0.035) 1px, transparent 1px)",
+            "linear-gradient(90deg, rgba(26,21,16,0.06) 1px, transparent 1px), linear-gradient(rgba(26,21,16,0.06) 1px, transparent 1px)",
           backgroundSize: "40px 22px",
           clipPath: "polygon(14% 0%, 86% 0%, 100% 100%, 0% 100%)",
         }}
       />
       <div
         aria-hidden="true"
-        className="absolute left-[8%] top-[14%] h-[62%] w-px bg-gradient-to-b from-transparent via-[#2e271d] to-transparent"
+        className="absolute left-[8%] top-[14%] h-[62%] w-px bg-gradient-to-b from-transparent via-[#c4bca8] to-transparent"
       />
       <div
         aria-hidden="true"
-        className="absolute right-[8%] top-[14%] h-[62%] w-px bg-gradient-to-b from-transparent via-[#2e271d] to-transparent"
+        className="absolute right-[8%] top-[14%] h-[62%] w-px bg-gradient-to-b from-transparent via-[#c4bca8] to-transparent"
       />
 
       {/* Institution mark */}
@@ -85,11 +85,11 @@ export default function EntranceHall({ isActive = false, onActive }: EntranceHal
         transition={{ duration: 1.2, delay: 0.2 }}
         className="absolute top-20 left-1/2 -translate-x-1/2 flex items-center gap-3"
       >
-        <div className="h-px w-8 bg-[#c49a52]/20" />
-        <span className="font-['Geist_Mono',monospace] text-[8px] tracking-[0.45em] uppercase text-[#c49a52]/40">
+        <div className="h-px w-8 bg-[#8a6520]/30" />
+        <span className="font-['Geist_Mono',monospace] text-[8px] tracking-[0.45em] uppercase text-[#8a6520]/60">
           LDM
         </span>
-        <div className="h-px w-8 bg-[#c49a52]/20" />
+        <div className="h-px w-8 bg-[#8a6520]/30" />
       </motion.div>
 
       <div className="relative z-10 w-full max-w-7xl mx-auto px-6 md:px-10 pt-32 pb-28">
@@ -101,7 +101,7 @@ export default function EntranceHall({ isActive = false, onActive }: EntranceHal
               initial={{ opacity: 0, y: 6 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6, delay: 0.35 }}
-              className="font-['Geist_Mono',monospace] text-[9px] tracking-[0.35em] uppercase text-[#5a5040] mb-8"
+              className="font-['Geist_Mono',monospace] text-[9px] tracking-[0.35em] uppercase text-[#8a7060] mb-8"
             >
               PERMANENT COLLECTION · 2023–2025
             </motion.p>
@@ -112,13 +112,13 @@ export default function EntranceHall({ isActive = false, onActive }: EntranceHal
               transition={{ duration: 0.9, delay: 0.45 }}
               className="font-['Geist_Sans',sans-serif] font-semibold leading-[0.93] tracking-[-0.04em] mb-8"
             >
-              <span className="block text-5xl md:text-6xl lg:text-7xl text-[#f0ebe0]">
+              <span className="block text-5xl md:text-6xl lg:text-7xl text-[#1a1510]">
                 Living
               </span>
-              <span className="block text-5xl md:text-6xl lg:text-7xl text-[#f0ebe0]">
+              <span className="block text-5xl md:text-6xl lg:text-7xl text-[#1a1510]">
                 Data
               </span>
-              <span className="block text-5xl md:text-6xl lg:text-7xl text-[#c49a52]">
+              <span className="block text-5xl md:text-6xl lg:text-7xl text-[#8a6520]">
                 Museum
               </span>
             </motion.h1>
@@ -129,9 +129,9 @@ export default function EntranceHall({ isActive = false, onActive }: EntranceHal
               transition={{ duration: 0.7, delay: 0.75 }}
               className="flex items-start gap-4 mb-10"
             >
-              <div className="w-px h-12 bg-[#1e1e1e] mt-0.5 flex-shrink-0" />
+              <div className="w-px h-12 bg-[#d6cfc0] mt-0.5 flex-shrink-0" />
               <div>
-                <p className="font-['Geist_Sans',sans-serif] text-sm text-[#8a8070] leading-relaxed">
+                <p className="font-['Geist_Sans',sans-serif] text-sm text-[#7a6e60] leading-relaxed">
                   Five data systems. Each built to solve a real problem.
                   This is the collection.
                 </p>
@@ -140,7 +140,7 @@ export default function EntranceHall({ isActive = false, onActive }: EntranceHal
                   initial={{ opacity: 0 }}
                   animate={{ opacity: 1 }}
                   transition={{ duration: 0.3 }}
-                  className="font-['Geist_Mono',monospace] text-[10px] text-[#5a5040] mt-2 tracking-wide"
+                  className="font-['Geist_Mono',monospace] text-[10px] text-[#9a8e7e] mt-2 tracking-wide"
                 >
                   {PERSONA_LINES[persona]}
                 </motion.p>
@@ -155,20 +155,20 @@ export default function EntranceHall({ isActive = false, onActive }: EntranceHal
             >
               <a
                 href="#floor-plan"
-                className="font-['Geist_Mono',monospace] text-xs tracking-[0.15em] uppercase text-[#c49a52] border border-[#c49a52]/30 rounded px-4 py-2 hover:border-[#c49a52] hover:bg-[#c49a52]/5 transition-all duration-200"
+                className="font-['Geist_Mono',monospace] text-xs tracking-[0.15em] uppercase text-[#8a6520] border border-[#8a6520]/40 rounded px-4 py-2 hover:border-[#8a6520] hover:bg-[#8a6520]/5 transition-all duration-200"
               >
                 View floor plan
               </a>
               <a
                 href="#room-01"
-                className="font-['Geist_Mono',monospace] text-xs tracking-[0.15em] uppercase text-[#4a4030] hover:text-[#7a7060] transition-colors duration-200"
+                className="font-['Geist_Mono',monospace] text-xs tracking-[0.15em] uppercase text-[#9a8e7e] hover:text-[#5a4a38] transition-colors duration-200"
               >
                 Enter collection ↓
               </a>
             </motion.div>
             <div className="mt-10 flex max-w-sm items-center gap-3">
-              <div className="h-px flex-1 bg-[#181410]" />
-              <span className="font-['Geist_Mono',monospace] text-[8px] tracking-[0.22em] uppercase text-[#5b4b36]">
+              <div className="h-px flex-1 bg-[#d6cfc0]" />
+              <span className="font-['Geist_Mono',monospace] text-[8px] tracking-[0.22em] uppercase text-[#a09080]">
                 Begin at the collection map
               </span>
             </div>
@@ -196,19 +196,19 @@ export default function EntranceHall({ isActive = false, onActive }: EntranceHal
         className="absolute bottom-8 left-0 right-0 px-6 md:px-10 flex items-center justify-between"
       >
         <div className="flex items-center gap-4">
-          <div className="h-px w-8 bg-[#1a1a1a]" />
-          <span className="font-['Geist_Mono',monospace] text-[8px] tracking-[0.25em] uppercase text-[#252525]">
+          <div className="h-px w-8 bg-[#d6cfc0]" />
+          <span className="font-['Geist_Mono',monospace] text-[8px] tracking-[0.25em] uppercase text-[#b8b0a2]">
             GROUND FLOOR · 5 EXHIBITS
           </span>
         </div>
         <div className="flex flex-col items-end gap-1.5">
-          <span className="font-['Geist_Mono',monospace] text-[8px] tracking-[0.2em] uppercase text-[#252525]">
+          <span className="font-['Geist_Mono',monospace] text-[8px] tracking-[0.2em] uppercase text-[#b8b0a2]">
             SCROLL
           </span>
           <motion.div
             animate={{ y: [0, 5, 0] }}
             transition={{ repeat: Infinity, duration: 2, ease: "easeInOut" }}
-            className="w-px h-5 bg-gradient-to-b from-[#2a2a2a] to-transparent"
+            className="w-px h-5 bg-gradient-to-b from-[#c4bca8] to-transparent"
           />
         </div>
       </motion.div>

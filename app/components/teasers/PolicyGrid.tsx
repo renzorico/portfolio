@@ -14,8 +14,8 @@ const MATRIX: number[][] = [
   [2, 2, 2, 2, 2, 3],
 ];
 
-const DOT_COLOR:   Record<number, string> = { 0:"#4a1a1a", 1:"#2a2a2a", 2:"#4a3010", 3:"#c49a52" };
-const DOT_STROKE:  Record<number, string> = { 0:"#6a2a2a", 1:"#3a3a3a", 2:"#7a5e2a", 3:"#d4aa62" };
+const DOT_COLOR:   Record<number, string> = { 0:"#f0d0c0", 1:"#e8e2d6", 2:"#f8ecd0", 3:"#8a6520" };
+const DOT_STROKE:  Record<number, string> = { 0:"#d0a898", 1:"#c8c2b6", 2:"#c4a870", 3:"#a07828" };
 
 export default function PolicyGrid({
   className = "",
@@ -37,8 +37,8 @@ export default function PolicyGrid({
     >
       <defs>
         <style>{`
-          .grid-label { font-family:'Geist Mono','Courier New',monospace; font-size:6.5px; fill:#8a8070; letter-spacing:0.04em; }
-          .col-label  { font-family:'Geist Mono','Courier New',monospace; font-size:6px;   fill:#5a5040; letter-spacing:0.04em; text-anchor:middle; }
+          .grid-label { font-family:'Geist Mono','Courier New',monospace; font-size:6.5px; fill:#7a6e60; letter-spacing:0.04em; }
+          .col-label  { font-family:'Geist Mono','Courier New',monospace; font-size:6px;   fill:#9a8e7e; letter-spacing:0.04em; text-anchor:middle; }
         `}</style>
       </defs>
 

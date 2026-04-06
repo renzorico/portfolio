@@ -2,18 +2,35 @@
 @tailwind components;
 @tailwind utilities;
 
-/* ── LDM design tokens ───────────────────────────────────────────────────── */
+/* ── LDM design tokens — LIGHT MUSEUM palette (default) ─────────────────── */
+/*   To restore dark palette: add data-theme="dark" to <html> in layout.tsx  */
 :root {
+  --color-background:    #f4efe7;   /* warm parchment paper  */
+  --color-surface:       #ede7db;   /* card / exhibit surface */
+  --color-border:        #d6cfc0;   /* standard border       */
+  --color-border-subtle: #e8e2d6;   /* very subtle separator */
+  --color-text-primary:  #1a1510;   /* near-black warm       */
+  --color-text-secondary:#7a6e60;   /* warm mid-gray         */
+  --color-accent:        #8a6520;   /* dark brass on paper   */
+  --color-accent-dim:    #a87830;   /* medium brass          */
+  --color-accent-bright: #c49a52;   /* bright brass (dark bg only) */
+
+  --font-sans: var(--font-geist-sans), system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), 'Courier New', monospace;
+}
+
+/* ── LDM design tokens — DARK MUSEUM palette (preserved) ────────────────── */
+/*   Restore: change :root block above to these values                        */
+[data-theme="dark"] {
   --color-background:    #080808;
   --color-surface:       #111111;
   --color-border:        #1e1e1e;
+  --color-border-subtle: #0e0e0e;
   --color-text-primary:  #f0ebe0;
   --color-text-secondary:#8a8070;
   --color-accent:        #c49a52;
   --color-accent-dim:    #7a5e2a;
-
-  --font-sans: var(--font-geist-sans), system-ui, sans-serif;
-  --font-mono: var(--font-geist-mono), 'Courier New', monospace;
+  --color-accent-bright: #c49a52;
 }
 
 *, *::before, *::after {
@@ -36,7 +53,7 @@ body {
 ::-webkit-scrollbar        { width: 4px; }
 ::-webkit-scrollbar-track  { background: var(--color-background); }
 ::-webkit-scrollbar-thumb  { background: var(--color-border); border-radius: 2px; }
-::-webkit-scrollbar-thumb:hover { background: #2e2e2e; }
+::-webkit-scrollbar-thumb:hover { background: #c0b8aa; }
 
 /* ── Selection + focus ───────────────────────────────────────────────────── */
 ::selection {
@@ -50,18 +67,18 @@ body {
 
 /* ── Prose — markdown project pages ─────────────────────────────────────── */
 .prose-content {
-  @apply text-zinc-300 leading-relaxed;
+  @apply text-stone-700 leading-relaxed;
   max-width: 42rem;
 }
-.prose-content h2 { @apply text-base font-semibold text-zinc-100 mt-10 mb-3; }
-.prose-content h3 { @apply text-sm  font-semibold text-zinc-200 mt-6  mb-2; }
-.prose-content p  { @apply mb-4 text-zinc-300; }
+.prose-content h2 { @apply text-base font-semibold text-stone-900 mt-10 mb-3; }
+.prose-content h3 { @apply text-sm  font-semibold text-stone-800 mt-6  mb-2; }
+.prose-content p  { @apply mb-4 text-stone-700; }
 .prose-content ul,
 .prose-content ol { @apply mb-4 pl-5 space-y-1; }
 .prose-content ul { @apply list-disc; }
 .prose-content ol { @apply list-decimal; }
-.prose-content li { @apply text-zinc-300; }
-.prose-content strong { @apply text-zinc-100 font-semibold; }
-.prose-content code { @apply font-mono text-xs bg-zinc-800 text-zinc-300 px-1.5 py-0.5 rounded; }
-.prose-content a  { @apply text-sky-400 hover:text-sky-300 transition-colors underline underline-offset-2; }
-.prose-content hr { @apply border-zinc-800 my-8; }
+.prose-content li { @apply text-stone-700; }
+.prose-content strong { @apply text-stone-900 font-semibold; }
+.prose-content code { @apply font-mono text-xs bg-stone-200 text-stone-700 px-1.5 py-0.5 rounded; }
+.prose-content a  { @apply text-amber-800 hover:text-amber-700 transition-colors underline underline-offset-2; }
+.prose-content hr { @apply border-stone-300 my-8; }

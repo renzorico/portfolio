@@ -8,7 +8,7 @@ export default function PersonaToggle() {
 
   return (
     <div
-      className="flex items-center gap-0 rounded-full border border-[#1e1e1e] bg-[#0c0c0c] p-0.5"
+      className="flex items-center gap-0 rounded-full border border-[#d6cfc0] bg-[#ede7db] p-0.5"
       role="group"
       aria-label="View mode"
     >
@@ -18,8 +18,8 @@ export default function PersonaToggle() {
           "rounded-full px-3 py-1 text-[10px] tracking-widest uppercase transition-all duration-200",
           "font-['Geist_Mono',monospace]",
           persona === "recruiter"
-            ? "bg-[#c49a52] text-[#080808] font-semibold"
-            : "text-[#5a5040] hover:text-[#8a8070]"
+            ? "bg-[#8a6520] text-[#f4efe7] font-semibold"
+            : "text-[#8a7060] hover:text-[#5a4a38]"
         )}
       >
         Recruiter
@@ -30,8 +30,8 @@ export default function PersonaToggle() {
           "rounded-full px-3 py-1 text-[10px] tracking-widest uppercase transition-all duration-200",
           "font-['Geist_Mono',monospace]",
           persona === "engineer"
-            ? "bg-[#c49a52] text-[#080808] font-semibold"
-            : "text-[#5a5040] hover:text-[#8a8070]"
+            ? "bg-[#8a6520] text-[#f4efe7] font-semibold"
+            : "text-[#8a7060] hover:text-[#5a4a38]"
         )}
       >
         Engineer

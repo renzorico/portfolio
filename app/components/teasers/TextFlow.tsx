@@ -71,7 +71,7 @@ export default function TextFlow({ className = "" }: { className?: string }) {
         <style>{`
           .topic-label {
             font-family: 'Geist Mono', 'Courier New', monospace;
-            font-size: 8px; fill: #9a8b77; letter-spacing: 0.06em;
+            font-size: 8px; fill: #7a6e60; letter-spacing: 0.06em;
           }
         `}</style>
       </defs>
@@ -83,7 +83,7 @@ export default function TextFlow({ className = "" }: { className?: string }) {
           x={positions[i]?.x ?? topic.x}
           y={positions[i]?.y ?? topic.y}
           className="topic-label"
-          fill={topic.weight === 2 ? "#d5b27e" : topic.weight === 1 ? "#b59668" : "#867866"}
+          fill={topic.weight === 2 ? "#6a5a36" : topic.weight === 1 ? "#8a7050" : "#9a8e7e"}
           opacity={topic.weight === 2 ? 0.95 : topic.weight === 1 ? 0.78 : 0.58}
         >
           {topic.label}

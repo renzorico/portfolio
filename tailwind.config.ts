@@ -13,10 +13,11 @@ const config: Config = {
       },
       colors: {
         field: {
-          bg: '#080808',
-          surface: '#111111',
-          border: '#1e1e1e',
-          accent: '#c49a52',
+          bg: '#f4efe7',
+          surface: '#ede7db',
+          border: '#d6cfc0',
+          accent: '#8a6520',
+          /* dark palette preserved in globals.css [data-theme="dark"] */
         },
       },
     },

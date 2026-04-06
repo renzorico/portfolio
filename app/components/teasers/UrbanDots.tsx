@@ -45,7 +45,7 @@ export default function UrbanDots({ className = "" }: { className?: string }) {
           key={`ring-${ri}`}
           cx={CX} cy={CY} r={ring.r}
           fill="none"
-          stroke={ri === activeRing ? "#2a2218" : "#141414"}
+          stroke={ri === activeRing ? "#b4ac9e" : "#ddd7cc"}
           strokeWidth={0.6}
         />
       ))}
@@ -57,7 +57,7 @@ export default function UrbanDots({ className = "" }: { className?: string }) {
             key={`${ri}-${di}`}
             cx={dot.x} cy={dot.y}
             r={ring.dotR}
-            fill={ri === activeRing ? "#c49a52" : "#1e1e1e"}
+            fill={ri === activeRing ? "#8a6520" : "#d0c9bc"}
             opacity={ri === activeRing ? 0.9 : 0.4}
             style={{ transition: "fill 0.4s ease, opacity 0.4s ease" }}
           />
@@ -71,7 +71,7 @@ export default function UrbanDots({ className = "" }: { className?: string }) {
         style={{
           fontFamily: "'Geist Mono','Courier New',monospace",
           fontSize: "7px",
-          fill: "#c49a52",
+          fill: "#8a6520",
           letterSpacing: "0.08em",
           opacity: 0.7,
         }}

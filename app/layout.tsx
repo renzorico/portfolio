@@ -18,7 +18,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       lang="en"
       className={`${GeistSans.variable} ${GeistMono.variable}`}
     >
-      <body className="bg-[#080808] antialiased min-h-screen">
+      <body className="antialiased min-h-screen" style={{ backgroundColor: 'var(--color-background)' }}>
         {children}
       </body>
     </html>

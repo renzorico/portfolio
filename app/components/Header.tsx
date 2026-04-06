@@ -3,19 +3,19 @@ import { profile } from '@/app/data/profile'
 
 export default function Header() {
   return (
-    <header className="sticky top-0 z-50 border-b border-zinc-800 bg-zinc-950/90 backdrop-blur-sm">
+    <header className="sticky top-0 z-50 border-b border-stone-300 bg-stone-50/90 backdrop-blur-sm">
       <div className="max-w-4xl mx-auto px-6 h-14 flex items-center justify-between">
         <Link
           href="/"
-          className="text-zinc-100 font-semibold hover:text-sky-400 transition-colors"
+          className="text-stone-900 font-semibold hover:text-amber-800 transition-colors"
         >
           {profile.name}
         </Link>
-        <nav className="flex items-center gap-6 text-sm text-zinc-400">
-          <a href="#projects" className="hover:text-zinc-100 transition-colors">
+        <nav className="flex items-center gap-6 text-sm text-stone-500">
+          <a href="#projects" className="hover:text-stone-800 transition-colors">
             Projects
           </a>
-          <a href="#about" className="hover:text-zinc-100 transition-colors">
+          <a href="#about" className="hover:text-stone-800 transition-colors">
             About
           </a>
           {profile.links.github && (
@@ -23,7 +23,7 @@ export default function Header() {
               href={profile.links.github}
               target="_blank"
               rel="noopener noreferrer"
-              className="hover:text-zinc-100 transition-colors"
+              className="hover:text-stone-800 transition-colors"
             >
               GitHub ↗
             </a>

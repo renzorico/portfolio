@@ -69,26 +69,26 @@ export default function SignalFlow({ className = "", hero = false, large = false
             100% { opacity: 1; }
           }
           .edge-line {
-            stroke: #3a3020; stroke-width: 1.5; fill: none;
+            stroke: #c8c2b6; stroke-width: 1.5; fill: none;
             stroke-dasharray: 5 3;
             animation: dashflow 0.6s linear infinite;
           }
           .edge-line-active {
-            stroke: #c49a52; stroke-width: 1.5; fill: none;
+            stroke: #8a6520; stroke-width: 1.5; fill: none;
             stroke-dasharray: 5 3;
             animation: dashflow 0.35s linear infinite;
           }
-          .node-rect        { fill: #111111; stroke: #2a2a2a; stroke-width: 1; }
-          .node-rect-active { fill: #1a1200; stroke: #c49a52; stroke-width: 1.5;
+          .node-rect        { fill: #ede7db; stroke: #c8c2b6; stroke-width: 1; }
+          .node-rect-active { fill: #f8f4de; stroke: #8a6520; stroke-width: 1.5;
             animation: nodepulse 0.8s ease-in-out infinite; }
           .node-label {
             font-family: 'Geist Mono', 'Courier New', monospace;
-            font-size: 8px; fill: #8a8070;
+            font-size: 8px; fill: #7a6e60;
             text-anchor: middle; dominant-baseline: middle; letter-spacing: 0.05em;
           }
           .node-label-active {
             font-family: 'Geist Mono', 'Courier New', monospace;
-            font-size: 8px; fill: #c49a52;
+            font-size: 8px; fill: #8a6520;
             text-anchor: middle; dominant-baseline: middle; letter-spacing: 0.05em;
           }
         `}</style>
