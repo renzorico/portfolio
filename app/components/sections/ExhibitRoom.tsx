@@ -27,7 +27,7 @@ function Teaser({ type, hovered }: { type: Project["teaser"]; hovered: boolean }
 const WINGS: Record<string, string> = {
   "ds-radar":         "AUTOMATION WING",
   "un-speeches":      "LANGUAGE WING",
-  "no-botes-tu-voto": "CIVIC WING",
+  "no-botes-tu-voto": "CIVIC GALLERY",
   "london-bible":     "GEOGRAPHY WING",
   "bjj-universe":     "NETWORK LAB",
 };
@@ -72,6 +72,39 @@ const ROOM_COPY: Partial<
     curatorClassName:
       "font-['Geist_Sans',sans-serif] text-[13px] text-[#7d7161] leading-relaxed italic",
     plaqueRoleClassName: "text-[#5c5142]",
+  },
+  "no-botes-tu-voto": {
+    threshold:
+      "The room is spare and deliberate. The policy grid waits behind the entry — this threshold holds the question steady before the data arrives.",
+    roomTone: "civic alignment",
+    teaserLabel: "Policy matrix",
+    teaserHeight: "h-56 md:h-64",
+    taglineClassName: "",
+    noteClassName: "",
+    curatorClassName: "",
+    plaqueRoleClassName: "",
+  },
+  "london-bible": {
+    threshold:
+      "Thirty-three boroughs compress into a single frame here. The atlas view before the data opens — city first, statistics second.",
+    roomTone: "urban atlas",
+    teaserLabel: "Borough grid",
+    teaserHeight: "h-56 md:h-64",
+    taglineClassName: "",
+    noteClassName: "",
+    curatorClassName: "",
+    plaqueRoleClassName: "",
+  },
+  "bjj-universe": {
+    threshold:
+      "The network assembles from noise. One thousand and twenty-eight matches across twenty-six years arrive here as a single directed graph waiting to be read.",
+    roomTone: "competition graph",
+    teaserLabel: "ADCC network",
+    teaserHeight: "h-56 md:h-64",
+    taglineClassName: "",
+    noteClassName: "",
+    curatorClassName: "",
+    plaqueRoleClassName: "",
   },
 };
 
