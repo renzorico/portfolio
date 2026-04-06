@@ -9,6 +9,7 @@ interface TransitionPassageProps {
   from: string;
   to: string;
   note: string;
+  direction?: string;
 }
 
 export default function TransitionPassage({
@@ -18,6 +19,7 @@ export default function TransitionPassage({
   from,
   to,
   note,
+  direction = "Follow the lit frame into the next room.",
 }: TransitionPassageProps) {
   const reduceMotion = useReducedMotion();
 
@@ -86,7 +88,7 @@ export default function TransitionPassage({
               Direction
             </p>
             <p className="mt-2 font-['Geist_Sans',sans-serif] text-xs leading-relaxed text-[#6f6354]">
-              Follow the lit frame into the next room.
+              {direction}
             </p>
           </motion.div>
         </div>

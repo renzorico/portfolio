@@ -116,6 +116,7 @@ function HomeShell() {
         from="Entrance Hall"
         to="Floor Plan"
         note="A dim threshold that narrows the field of view before the map opens the collection back up."
+        direction="The map is ahead. Orient before entering the rooms."
       />
       <FloorPlan
         activeRoomId={activeRoomId}
@@ -127,6 +128,7 @@ function HomeShell() {
         from="Floor Plan"
         to="Exhibit Rooms"
         note="Directional signage and compressed lighting signal that browsing gives way to room-by-room viewing."
+        direction="Room 01 is directly ahead. Each exhibit opens in sequence."
       />
       <ExhibitRooms activeRoomId={activeRoomId} />
       <TransitionPassage
@@ -135,6 +137,7 @@ function HomeShell() {
         from="Exhibit Rooms"
         to="Curator's Office"
         note="The circulation slows here. This is where the collection resolves into contact, context, and next steps."
+        direction="Follow through to the curator's office — the last stop."
       />
       <CuratorsOffice
         isActive={activeStopId === "curators-office"}
