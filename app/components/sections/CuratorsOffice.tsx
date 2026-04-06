@@ -64,7 +64,7 @@ export default function CuratorsOffice({
           className="flex items-center gap-3 mb-16"
         >
           <span className="font-['Geist_Mono',monospace] text-[9px] tracking-[0.4em] uppercase text-[#c49a52]/50">
-            WING C
+            CLOSING WING
           </span>
           <div className="h-px w-4 bg-[#c49a52]/15" />
           <span className="font-['Geist_Mono',monospace] text-[9px] tracking-[0.25em] uppercase text-[#2a2a2a]">
@@ -158,7 +158,7 @@ export default function CuratorsOffice({
                 ON THE DESK
               </p>
               <p className="font-['Geist_Sans',sans-serif] text-xs text-[#2e2e2e] leading-relaxed">
-                Writing and experiments in progress. Not yet on the walls.
+                Extending BJJ Universe into a full graph analytics platform — centrality metrics, rivalry timelines, community detection. Next exhibit in progress.
               </p>
             </div>
 
