@@ -2,63 +2,81 @@
 
 import { useEffect, useRef, useState } from "react";
 
-const COLS = 22; const ROWS = 13; const DOT = 5; const GAP = 2; const STEP = DOT + GAP;
-const W = COLS * STEP + GAP; const H = ROWS * STEP + GAP;
+const CX = 80; const CY = 62;
 
-const CLUSTERS = [
-  { name: "Central", cols: [8,9,10,11],          rows: [4,5,6,7]       },
-  { name: "East",    cols: [14,15,16,17],         rows: [3,4,5,6,7]     },
-  { name: "South",   cols: [7,8,9,10,11,12],      rows: [8,9,10]        },
-  { name: "North",   cols: [6,7,8,9,10],          rows: [1,2,3]         },
-  { name: "West",    cols: [2,3,4,5],             rows: [4,5,6,7,8]     },
+const RINGS = [
+  { label: "CITY CORE",  r: 14, count: 8,  dotR: 2.5 },
+  { label: "INNER RING", r: 28, count: 14, dotR: 2.0 },
+  { label: "MID RING",   r: 44, count: 20, dotR: 1.6 },
+  { label: "OUTER RING", r: 62, count: 28, dotR: 1.3 },
 ];
 
-function isInCluster(col: number, row: number, idx: number) {
-  return CLUSTERS[idx].cols.includes(col) && CLUSTERS[idx].rows.includes(row);
-}
+const RING_DOTS = RINGS.map((ring) =>
+  Array.from({ length: ring.count }, (_, i) => {
+    const angle = (2 * Math.PI / ring.count) * i - Math.PI / 2;
+    return {
+      x: CX + ring.r * Math.cos(angle),
+      y: CY + ring.r * Math.sin(angle),
+    };
+  })
+);
 
 export default function UrbanDots({ className = "" }: { className?: string }) {
-  const [activeCluster, setActiveCluster] = useState(0);
+  const [activeRing, setActiveRing] = useState(0);
   const timerRef = useRef<ReturnType<typeof setInterval> | null>(null);
 
   useEffect(() => {
     timerRef.current = setInterval(() => {
-      setActiveCluster((i) => (i + 1) % CLUSTERS.length);
+      setActiveRing((i) => (i + 1) % RINGS.length);
     }, 1400);
     return () => { if (timerRef.current) clearInterval(timerRef.current); };
   }, []);
 
-  const dots = [];
-  for (let r = 0; r < ROWS; r++)
-    for (let c = 0; c < COLS; c++)
-      dots.push({ col: c, row: r, active: isInCluster(c, r, activeCluster) });
-
   return (
     <svg
-      viewBox={`0 0 ${W} ${H}`}
+      viewBox="0 0 160 130"
       width="100%" height="100%"
       className={className}
-      aria-label="London borough dot map"
+      aria-label="London density ring map"
     >
-      <defs>
-        <style>{`.dot-base { transition: fill 0.4s ease, opacity 0.4s ease; }`}</style>
-      </defs>
-      {dots.map(({ col, row, active }) => (
-        <rect
-          key={`${col}-${row}`}
-          x={col * STEP + GAP} y={row * STEP + GAP}
-          width={DOT} height={DOT} rx={1}
-          className="dot-base"
-          fill={active ? "#c49a52" : "#1e1e1e"}
-          opacity={active ? 0.9 : 0.5}
+      {/* Ring outlines */}
+      {RINGS.map((ring, ri) => (
+        <circle
+          key={`ring-${ri}`}
+          cx={CX} cy={CY} r={ring.r}
+          fill="none"
+          stroke={ri === activeRing ? "#2a2218" : "#141414"}
+          strokeWidth={0.6}
         />
       ))}
+
+      {/* Dots */}
+      {RINGS.map((ring, ri) =>
+        RING_DOTS[ri].map((dot, di) => (
+          <circle
+            key={`${ri}-${di}`}
+            cx={dot.x} cy={dot.y}
+            r={ring.dotR}
+            fill={ri === activeRing ? "#c49a52" : "#1e1e1e"}
+            opacity={ri === activeRing ? 0.9 : 0.4}
+            style={{ transition: "fill 0.4s ease, opacity 0.4s ease" }}
+          />
+        ))
+      )}
+
+      {/* Label */}
       <text
-        x={W / 2} y={H - 2}
+        x={CX} y={118}
         textAnchor="middle" dominantBaseline="auto"
-        style={{ fontFamily:"'Geist Mono','Courier New',monospace", fontSize:"7px", fill:"#c49a52", letterSpacing:"0.08em", opacity:0.7 }}
+        style={{
+          fontFamily: "'Geist Mono','Courier New',monospace",
+          fontSize: "7px",
+          fill: "#c49a52",
+          letterSpacing: "0.08em",
+          opacity: 0.7,
+        }}
       >
-        {CLUSTERS[activeCluster].name.toUpperCase()} LONDON
+        {RINGS[activeRing].label}
       </text>
     </svg>
   );
