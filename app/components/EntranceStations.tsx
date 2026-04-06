@@ -1,5 +1,6 @@
 "use client";
 
+import type { ComponentType } from "react";
 import dynamic from "next/dynamic";
 
 const SignalFlow   = dynamic(() => import("./teasers/SignalFlow"),   { ssr: false });
@@ -8,7 +9,7 @@ const PolicyGrid   = dynamic(() => import("./teasers/PolicyGrid"),   { ssr: fals
 const UrbanDots    = dynamic(() => import("./teasers/UrbanDots"),    { ssr: false });
 const NetworkGraph = dynamic(() => import("./teasers/NetworkGraph"), { ssr: false });
 
-type StationComp = React.ComponentType<{ className?: string }>;
+type StationComp = ComponentType<{ className?: string }>;
 
 const STATIONS: { label: string; Comp: StationComp }[] = [
   { label: "01 · AUTOMATION", Comp: SignalFlow   },

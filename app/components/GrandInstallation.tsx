@@ -85,10 +85,10 @@ const KEYFRAMES = `
                        50%     { transform: translateY(-4px); opacity: 0.88 } }
   @keyframes gi-pulse { 0%,100% { opacity: 0.28; transform: scale(1) } 50% { opacity: 0.82; transform: scale(1.08) } }
   @keyframes gi-node  { 0%,100% { opacity: 0.72 } 50% { opacity: 1 } }
-  @keyframes gi-scan  { 0% { transform: translateY(-4px) opacity: 0 }
+  @keyframes gi-scan  { 0% { transform: translateY(-4px); opacity: 0 }
                         5% { opacity: 0.06 }
                         95% { opacity: 0.06 }
-                        100% { transform: translateY(284px) opacity: 0 } }
+                        100% { transform: translateY(284px); opacity: 0 } }
   @keyframes gi-orbit { 0%,100% { transform: translate(0px, 0px) } 50% { transform: translate(1.5px, -1.5px) } }
   @keyframes gi-net   { 0%,100% { opacity: 0.35 } 50% { opacity: 0.85 } }
 `;
