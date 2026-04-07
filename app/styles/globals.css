@@ -82,3 +82,103 @@ body {
 .prose-content code { @apply font-mono text-xs bg-stone-200 text-stone-700 px-1.5 py-0.5 rounded; }
 .prose-content a  { @apply text-amber-800 hover:text-amber-700 transition-colors underline underline-offset-2; }
 .prose-content hr { @apply border-stone-300 my-8; }
+
+/* ── Named theme-aware utilities (used by Navigation, GrandInstallation) ── */
+.nav-fade {
+  background: linear-gradient(to bottom, rgba(244,239,231,0.96) 0%, rgba(244,239,231,0) 100%);
+}
+[data-theme="dark"] .nav-fade {
+  background: linear-gradient(to bottom, rgba(8,8,8,0.97) 0%, rgba(8,8,8,0) 100%);
+}
+
+.grand-vignette {
+  background: linear-gradient(to right, #f4efe7 0%, transparent 7%, transparent 93%, #f4efe7 100%);
+}
+[data-theme="dark"] .grand-vignette {
+  background: linear-gradient(to right, #080808 0%, transparent 7%, transparent 93%, #080808 100%);
+}
+
+/* ── Dark-palette overrides for hardcoded Tailwind arbitrary-value classes ─
+   Applied when [data-theme="dark"] is on <html>. These have higher
+   specificity than Tailwind utilities so they win the cascade cleanly.     */
+
+/* — Backgrounds — */
+[data-theme="dark"] .bg-\[\#f4efe7\]     { background-color: var(--color-background); }
+[data-theme="dark"] .bg-\[\#ede7db\]     { background-color: var(--color-surface); }
+[data-theme="dark"] .bg-\[\#ece6da\]     { background-color: var(--color-surface); }
+[data-theme="dark"] .bg-\[\#e8e2d6\]     { background-color: var(--color-border-subtle); }
+[data-theme="dark"] .bg-\[\#e2dcd0\]     { background-color: #1a1a1a; }
+[data-theme="dark"] .bg-\[\#d6cfc0\]     { background-color: var(--color-border); }
+[data-theme="dark"] .bg-\[\#8a6520\]     { background-color: var(--color-accent); }
+
+/* — Background / opacity variants — */
+[data-theme="dark"] .bg-\[\#ede7db\]\/95 { background-color: rgb(17 17 17 / 0.95); }
+[data-theme="dark"] .bg-\[\#ede7db\]\/90 { background-color: rgb(17 17 17 / 0.90); }
+[data-theme="dark"] .bg-\[\#ede7db\]\/86 { background-color: rgb(17 17 17 / 0.86); }
+[data-theme="dark"] .bg-\[\#ede7db\]\/80 { background-color: rgb(17 17 17 / 0.80); }
+
+/* — ExhibitRoom panel gradient fill — */
+[data-theme="dark"] .from-\[\#f0ece4\],
+[data-theme="dark"] .from-\[\#f0ece3\],
+[data-theme="dark"] .from-\[\#efebe3\],
+[data-theme="dark"] .from-\[\#eeebe4\] {
+  --tw-gradient-from: #0d0d0d;
+  --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-to, rgb(0 0 0 / 0));
+}
+[data-theme="dark"] .via-\[\#ede9e1\],
+[data-theme="dark"] .via-\[\#ece8e0\] {
+  --tw-gradient-via: #111111;
+  --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-via), var(--tw-gradient-to, rgb(0 0 0 / 0));
+}
+[data-theme="dark"] .to-\[\#e9e4dc\],
+[data-theme="dark"] .to-\[\#e8e3db\],
+[data-theme="dark"] .to-\[\#e9e4dd\] { --tw-gradient-to: #141414; }
+
+/* — Decorative column gradient stops — */
+[data-theme="dark"] .via-\[\#c4bca8\],
+[data-theme="dark"] .via-\[\#c8c2b6\] {
+  --tw-gradient-via: #2a2a2a;
+  --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-via), var(--tw-gradient-to, rgb(0 0 0 / 0));
+}
+
+/* — Primary text — */
+[data-theme="dark"] .text-\[\#1a1510\]   { color: var(--color-text-primary); }
+[data-theme="dark"] .text-\[\#5a5040\]   { color: var(--color-text-secondary); }
+[data-theme="dark"] .text-\[\#7d6d59\]   { color: var(--color-text-secondary); }
+
+/* — Secondary / muted text — */
+[data-theme="dark"] .text-\[\#7a6e60\]   { color: var(--color-text-secondary); }
+[data-theme="dark"] .text-\[\#8a7060\]   { color: #8a8070; }
+[data-theme="dark"] .text-\[\#9a8e7e\]   { color: #7a7468; }
+[data-theme="dark"] .text-\[\#a09486\]   { color: #6a6460; }
+[data-theme="dark"] .text-\[\#a09080\]   { color: #6a6460; }
+[data-theme="dark"] .text-\[\#b8b0a2\]   { color: #5a5448; }
+[data-theme="dark"] .text-\[\#b0a898\]   { color: #6a6058; }
+[data-theme="dark"] .text-\[\#c4bdb0\]   { color: #4a4438; }
+
+/* — Accent text: dark brass on paper → bright brass on dark — */
+[data-theme="dark"] .text-\[\#8a6520\]   { color: var(--color-accent); }
+
+/* — Borders — */
+[data-theme="dark"] .border-\[\#d6cfc0\]  { border-color: var(--color-border); }
+[data-theme="dark"] .border-\[\#e8e2d6\]  { border-color: var(--color-border-subtle); }
+[data-theme="dark"] .border-\[\#e2dcd0\]  { border-color: #1a1a1a; }
+[data-theme="dark"] .border-\[\#e8e2d6\]  { border-color: var(--color-border-subtle); }
+
+/* — Hover states — */
+[data-theme="dark"] .hover\:bg-\[\#e8e2d6\]:hover     { background-color: #1e1e1e; }
+[data-theme="dark"] .hover\:border-\[\#d6cfc0\]:hover  { border-color: #2a2a2a; }
+[data-theme="dark"] .hover\:text-\[\#5a4a38\]:hover    { color: var(--color-accent); }
+[data-theme="dark"] .hover\:text-\[\#8a6520\]:hover    { color: var(--color-accent); }
+[data-theme="dark"] .hover\:text-\[\#1a1510\]:hover    { color: var(--color-text-primary); }
+
+/* — PersonaToggle active pill — */
+[data-theme="dark"] .text-\[\#f4efe7\]   { color: var(--color-background); }
+
+/* — Prose: project pages — */
+[data-theme="dark"] .prose-content       { color: var(--color-text-secondary); }
+[data-theme="dark"] .prose-content h2    { color: var(--color-text-primary); }
+[data-theme="dark"] .prose-content h3    { color: var(--color-text-primary); }
+[data-theme="dark"] .prose-content p,
+[data-theme="dark"] .prose-content li    { color: var(--color-text-secondary); }
+

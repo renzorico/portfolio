@@ -10,11 +10,7 @@ export default function Navigation() {
 
   return (
     <nav
-      className="fixed top-0 left-0 right-0 z-50 flex items-center justify-between px-6 py-4 md:px-10"
-      style={{
-        background:
-          "linear-gradient(to bottom, rgba(244,239,231,0.96) 0%, rgba(244,239,231,0) 100%)",
-      }}
+      className="nav-fade fixed top-0 left-0 right-0 z-50 flex items-center justify-between px-6 py-4 md:px-10"
     >
       <Link
         href="/"

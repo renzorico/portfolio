@@ -128,11 +128,7 @@ export default function GrandInstallation({
     <div className={clsx("relative w-full", className)} style={{ maxWidth: 780 }}>
       {/* Left + right vignette to blend into bg */}
       <div
-        className="absolute inset-0 pointer-events-none z-10"
-        style={{
-          background:
-            "linear-gradient(to right, #f4efe7 0%, transparent 7%, transparent 93%, #f4efe7 100%)",
-        }}
+        className="grand-vignette absolute inset-0 pointer-events-none z-10"
       />
 
       <svg
