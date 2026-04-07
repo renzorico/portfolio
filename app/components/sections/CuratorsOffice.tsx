@@ -31,8 +31,7 @@ export default function CuratorsOffice({
     <section
       id="curators-office"
       ref={ref}
-      className="relative overflow-hidden py-24 px-6 md:px-10 bg-[#f4efe7]"
-      style={{ borderTop: "1px solid #e8e2d6" }}
+      className="relative overflow-hidden py-24 px-6 md:px-10 bg-[#f4efe7] border-t border-[#e8e2d6]"
     >
       <div
         aria-hidden="true"
@@ -130,8 +129,7 @@ export default function CuratorsOffice({
                 <Link
                   key={project.id}
                   href={project.href}
-                  className="flex items-center gap-4 py-3.5 group transition-colors duration-200"
-                  style={{ borderBottom: "1px solid #e8e2d6" }}
+                  className="flex items-center gap-4 py-3.5 group transition-colors duration-200 border-b border-[#e8e2d6]"
                 >
                   <span className="font-['Geist_Mono',monospace] text-[9px] text-[#c4bdb0] tracking-widest w-4 flex-shrink-0">
                     {project.index}
@@ -151,8 +149,7 @@ export default function CuratorsOffice({
 
             {/* On the desk */}
             <div
-              className="mt-8 p-5 rounded-sm bg-[#ede7db]"
-              style={{ border: "1px solid #d6cfc0" }}
+              className="mt-8 p-5 rounded-sm bg-[#ede7db] border border-[#d6cfc0]"
             >
               <p className="font-['Geist_Mono',monospace] text-[8px] tracking-[0.25em] uppercase text-[#b8b0a2] mb-2.5">
                 ON THE DESK

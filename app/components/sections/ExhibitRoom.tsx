@@ -179,8 +179,7 @@ export default function ExhibitRoom({ project, index, isActive = false, onActive
       id={`room-0${index + 1}`}
       ref={ref}
       data-room-id={project.id}
-      className="relative overflow-hidden py-20 md:py-24 px-6 md:px-10"
-      style={{ borderTop: "1px solid #e8e2d6" }}
+      className="relative overflow-hidden py-20 md:py-24 px-6 md:px-10 border-t border-[#e8e2d6]"
     >
       <div
         aria-hidden="true"
@@ -473,8 +472,7 @@ export default function ExhibitRoom({ project, index, isActive = false, onActive
 
               {/* Exhibit plaque */}
               <div
-                className="px-4 py-3 flex items-center justify-between"
-                style={{ borderTop: "1px solid #e8e2d6" }}
+                className="px-4 py-3 flex items-center justify-between border-t border-[#e8e2d6]"
               >
                 <span className="font-['Geist_Mono',monospace] text-[8px] tracking-[0.2em] uppercase text-[#8a7060]">
                   {roomCopy?.teaserLabel ?? project.id} · {project.detail.year}

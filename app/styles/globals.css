@@ -83,6 +83,52 @@ body {
 .prose-content a  { @apply text-amber-800 hover:text-amber-700 transition-colors underline underline-offset-2; }
 .prose-content hr { @apply border-stone-300 my-8; }
 
+/* ── Masterpiece room section background gradient ─────────────────────────── */
+.masterpiece-bg {
+  background:
+    radial-gradient(circle at 15% 18%, rgba(138,101,32,0.06), transparent 0 18%),
+    linear-gradient(180deg, #ede7db 0%, #f0ebe4 55%, #f4efe7 100%);
+}
+[data-theme="dark"] .masterpiece-bg {
+  background:
+    radial-gradient(circle at 15% 18%, rgba(196,154,82,0.06), transparent 0 18%),
+    linear-gradient(180deg, #111111 0%, #0d0d0d 55%, #080808 100%);
+}
+
+/* ── Teaser SVG CSS-class overrides ─────────────────────────────────────── */
+
+/* SignalFlow */
+[data-theme="dark"] .sf-edge              { stroke: #2a2a2a !important; }
+[data-theme="dark"] .node-rect            { fill: #111111 !important; stroke: #2a2a2a !important; }
+[data-theme="dark"] .node-rect-active     { fill: #1a1000 !important; }
+[data-theme="dark"] .node-label           { fill: #6a6060 !important; }
+[data-theme="dark"] .edge-label           { fill: var(--color-accent) !important; }
+
+/* NetworkGraph */
+[data-theme="dark"] .net-edge             { stroke: #2a2a2a !important; }
+[data-theme="dark"] .net-node             { fill: #111111 !important; stroke: #2a2a2a !important; }
+[data-theme="dark"] .net-node-active      { fill: #1a1000 !important; }
+[data-theme="dark"] .net-hub              { fill: #1a1a1a !important; stroke: #2a2a2a !important; }
+[data-theme="dark"] .net-hub-active       { fill: #1a1000 !important; }
+
+/* PolicyGrid */
+[data-theme="dark"] .grid-label           { fill: #5a5448 !important; }
+[data-theme="dark"] .col-label            { fill: #4a4438 !important; }
+
+/* TextFlow */
+[data-theme="dark"] .topic-label          { fill: #8a8070 !important; }
+
+/* ── GrandInstallation SVG structural overrides ──────────────────────────── */
+/* Targets SVG presentation attributes only (inline styles are handled in JS) */
+[data-theme="dark"] .gi-svg line          { stroke: #2a2a2a; }
+[data-theme="dark"] .gi-svg text          { fill: #5a5040 !important; }
+
+/* ── FloorPlan SVG structural overrides ──────────────────────────────────── */
+[data-theme="dark"] .floorplan-svg text   { fill: #4a4438 !important; }
+[data-theme="dark"] .floorplan-svg line   { stroke: #2a2a2a; }
+[data-theme="dark"] .floorplan-svg polygon { stroke: #2a2a2a; fill: rgba(240,235,224,0.015); }
+[data-theme="dark"] .floorplan-svg rect   { stroke: #2a2a2a; }
+
 /* ── Named theme-aware utilities (used by Navigation, GrandInstallation) ── */
 .nav-fade {
   background: linear-gradient(to bottom, rgba(244,239,231,0.96) 0%, rgba(244,239,231,0) 100%);
@@ -181,4 +227,3 @@ body {
 [data-theme="dark"] .prose-content h3    { color: var(--color-text-primary); }
 [data-theme="dark"] .prose-content p,
 [data-theme="dark"] .prose-content li    { color: var(--color-text-secondary); }
-

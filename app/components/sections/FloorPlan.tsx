@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { motion, useReducedMotion } from "framer-motion";
-import { useInView } from "@/app/lib/hooks";
+import { useInView, useTheme } from "@/app/lib/hooks";
 import { projects } from "@/app/data/portfolio-projects";
 import { useTour } from "@/app/lib/tour-context";
 
@@ -86,6 +86,14 @@ export default function FloorPlan({
   const [routeBeaconId, setRouteBeaconId] = useState<string | null>(null);
   const { startWalkAt } = useTour();
   const reduceMotion = useReducedMotion();
+  const isDark = useTheme() === "dark";
+  const C = {
+    circleInactive: isDark ? "#1e1e1e" : "#e8e2d6",
+    circleActive:   isDark ? "#c49a52" : "#8a6520",
+    strokeInactive: isDark ? "#2a2a2a" : "#c8c2b6",
+    dotActive:      isDark ? "#080808" : "#f4efe7",
+    dotInactive:    isDark ? "#8a8070" : "#8a7060",
+  };
 
   function scrollToRoom(projectId: string) {
     const idx = projects.findIndex((p) => p.id === projectId);
@@ -120,8 +128,7 @@ export default function FloorPlan({
   return (
     <section
       id="floor-plan"
-      className="relative overflow-hidden bg-[#f4efe7] py-24 px-6 md:px-10"
-      style={{ borderTop: "1px solid #e8e2d6" }}
+      className="relative overflow-hidden bg-[#f4efe7] py-24 px-6 md:px-10 border-t border-[#e8e2d6]"
     >
       <div
         aria-hidden="true"
@@ -169,7 +176,7 @@ export default function FloorPlan({
             <svg
               viewBox={`0 0 ${W} ${H}`}
               width="100%"
-              className="block"
+              className="floorplan-svg block"
               aria-label="Collection floor plan — projects positioned by scale, method, and exhibit depth"
             >
               <polygon
@@ -325,15 +332,15 @@ export default function FloorPlan({
                       cx={space.x}
                       cy={space.y}
                       r={isHovered ? 9 : isActive ? 8 : 6.5}
-                      fill={isHovered || isActive ? "#8a6520" : "#e8e2d6"}
-                      stroke={isHovered || isActive ? "#8a6520" : "#c8c2b6"}
+                      fill={isHovered || isActive ? C.circleActive : C.circleInactive}
+                      stroke={isHovered || isActive ? C.circleActive : C.strokeInactive}
                       strokeWidth="1.4"
                     />
                     <circle
                       cx={space.x}
                       cy={space.y}
                       r={isHovered || isActive ? 3 : 2}
-                      fill={isHovered || isActive ? "#f4efe7" : "#8a7060"}
+                      fill={isHovered || isActive ? C.dotActive : C.dotInactive}
                       opacity={0.9}
                     />
                     <text

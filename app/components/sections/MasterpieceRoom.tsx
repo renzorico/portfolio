@@ -39,10 +39,9 @@ export default function MasterpieceRoom({
       id={`room-0${index + 1}`}
       ref={ref}
       data-room-id={project.id}
-      className="relative overflow-hidden px-6 py-20 md:px-10 md:py-24"
-      style={{ borderTop: "1px solid #e8e2d6" }}
+      className="relative overflow-hidden px-6 py-20 md:px-10 md:py-24 border-t border-[#e8e2d6]"
     >
-      <div className="absolute inset-0 bg-[radial-gradient(circle_at_15%_18%,rgba(138,101,32,0.06),transparent_0_18%),linear-gradient(180deg,#ede7db_0%,#f0ebe4_55%,#f4efe7_100%)]" />
+      <div className="masterpiece-bg absolute inset-0" />
       <div
         aria-hidden="true"
         className="absolute inset-0 opacity-[0.08]"

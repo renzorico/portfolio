@@ -1,6 +1,7 @@
 "use client";
 
 import clsx from "clsx";
+import { useTheme } from "@/app/lib/hooks";
 
 // ─── Zone 1: Pipeline (x 0–136) ──────────────────────────────────────────
 const PIPE_NODES = [
@@ -123,6 +124,8 @@ export default function GrandInstallation({
   const civicOpacity = getZoneOpacity(focusZone, "civic");
   const geographyOpacity = getZoneOpacity(focusZone, "geography");
   const networkOpacity = getZoneOpacity(focusZone, "network");
+  const isDark = useTheme() === "dark";
+  const nodeFill = isDark ? "rgba(17,17,17,0.92)" : "rgba(237,231,219,0.92)";
 
   return (
     <div className={clsx("relative w-full", className)} style={{ maxWidth: 780 }}>
@@ -134,7 +137,7 @@ export default function GrandInstallation({
       <svg
         viewBox="0 0 760 280"
         width="100%"
-        className="block"
+        className="gi-svg block"
         aria-label="Collection overview — five project visual languages in one composition"
       >
         <defs>
@@ -185,7 +188,7 @@ export default function GrandInstallation({
                 <rect
                   x={node.nx} y={node.ny} width={NW} height={NH} rx={3}
                   style={{
-                    fill: "rgba(237,231,219,0.92)",
+                    fill: nodeFill,
                     stroke: "#8a6520",
                     strokeWidth: 1,
                   }}
@@ -361,7 +364,7 @@ export default function GrandInstallation({
               key={`nn-${ni}`}
               cx={node.x} cy={node.y} r={node.r}
               style={{
-                fill: node.hub ? "rgba(237,231,219,0.92)" : "rgba(138,101,32,0.2)",
+                fill: node.hub ? nodeFill : (isDark ? "rgba(196,154,82,0.18)" : "rgba(138,101,32,0.2)"),
                 stroke: "#8a6520",
                 strokeWidth: node.hub ? 1 : 0.7,
                 animation: `gi-net ${2.2 + ni * 0.2}s ease-in-out infinite`,
